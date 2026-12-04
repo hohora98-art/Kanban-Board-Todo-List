@@ -251,6 +251,7 @@ textarea {
   color: inherit;
 }
 
+/* 모달 모아보기 페이지 */
 .modal-preview {
   display: flex;
   flex-wrap: wrap;
@@ -260,6 +261,7 @@ textarea {
   padding: 40px 20px;
 }
 
+/* 모달 공통 */
 .modal_detailed-view,
 .modal_delet,
 .modal_add,
@@ -267,8 +269,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 360px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 360px;
   padding: 30px 0;
   border: 2px solid var(--color-modal-border);
   border-radius: 20px;
@@ -386,6 +388,7 @@ textarea {
   text-decoration: line-through;
 }
 
+/* 상세 보기 모달 */
 .modal_detailed-view__info {
   display: flex;
   flex-direction: column;
@@ -438,6 +441,59 @@ textarea {
   color: var(--color-badge-high-text);
 }
 
+/* 태그 색 */
+:root {
+  --color-tag-schedule-bg: #ffefe9;
+  --color-tag-schedule-border: #ffb99f;
+  --color-tag-schedule-text: #ad7662;
+  --color-tag-supplies-bg: #edffe9;
+  --color-tag-supplies-border: #9acf8f;
+  --color-tag-supplies-text: #74a669;
+  --color-tag-high-bg: #fcecef;
+  --color-tag-high-border: #c06b76;
+  --color-tag-high-text: #ae3f4d;
+}
+
+:root[data-theme="dark"] {
+  --color-tag-transport-bg: #343554;
+  --color-tag-transport-border: #c5b3ed;
+  --color-tag-transport-text: #c5b3ed;
+  --color-tag-schedule-bg: #423341;
+  --color-tag-schedule-border: #f4bc94;
+  --color-tag-schedule-text: #f4bc94;
+  --color-tag-supplies-bg: #14243c;
+  --color-tag-supplies-border: #a7dfcd;
+  --color-tag-supplies-text: #a7dfcd;
+  --color-tag-high-bg: var(--color-badge-high-bg);
+  --color-tag-high-border: var(--color-badge-high-text);
+  --color-tag-high-text: var(--color-badge-high-text);
+}
+
+:root[data-theme="dark"] .modal_detailed-view__badge--transport {
+  border-color: var(--color-tag-transport-border);
+  background-color: var(--color-tag-transport-bg);
+  color: var(--color-tag-transport-text);
+}
+
+.modal_detailed-view__badge--schedule {
+  border-color: var(--color-tag-schedule-border);
+  background-color: var(--color-tag-schedule-bg);
+  color: var(--color-tag-schedule-text);
+}
+
+.modal_detailed-view__badge--supplies {
+  border-color: var(--color-tag-supplies-border);
+  background-color: var(--color-tag-supplies-bg);
+  color: var(--color-tag-supplies-text);
+}
+
+.modal_detailed-view__badge--high {
+  border: 1px solid var(--color-tag-high-border);
+  background-color: var(--color-tag-high-bg);
+  color: var(--color-tag-high-text);
+}
+
+/* 모달 버튼 */
 .modal_detailed-view__buttons,
 .modal_delet__buttons,
 .modal_add__buttons,
@@ -473,9 +529,10 @@ textarea {
   font-weight: 500;
 }
 
+/* 삭제 모달 */
 .modal_delet {
   gap: 40px;
-  width: 360px;
+  max-width: 360px;
   padding: 30px 40px;
   border: 1px solid var(--color-delete-modal-border);
 }
@@ -547,6 +604,7 @@ textarea {
   color: var(--color-text-strong);
 }
 
+/* 할 일 추가 · 수정 모달 */
 .modal_add__heading {
   display: flex;
   flex-direction: column;
@@ -670,13 +728,17 @@ textarea {
 }
 
 .modal_add__priority-item:has(input:checked) {
-  color: var(--color-text-strong);
-  background-color: var(--color-modal-bg);
+  color: var(--color-button-save-text);
+  background-color: var(--color-button-save-bg);
 }
 
-.modal_add__priority-item:has(input:focus-visible) {
+:root[data-theme="dark"] .modal_add__priority-item:has(input:checked) {
+  color: var(--color-field-bg);
+}
+
+.modal_add__priority-options:has(input:focus-visible) {
   outline: 2px solid var(--color-modal-title);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 .commonbutton_delete {
@@ -685,9 +747,10 @@ textarea {
   font-weight: 500;
 }
 
+/* 날짜 설정 모달 */
 .modal_day {
-  width: 390px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 390px;
   border: 1px solid var(--color-date-border);
   border-radius: 24px 24px 0 0;
   background-color: var(--color-date-modal-bg);
@@ -927,6 +990,7 @@ textarea {
   color: var(--color-date-apply-text);
 }
 
+/* 국가 선택 모달 */
 .modal_kr__heading {
   display: flex;
   flex-direction: column;
@@ -1067,7 +1131,7 @@ textarea {
 
 .modal_kr__item:has(input:focus-visible) {
   outline: 2px solid var(--color-modal-title);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 .modal_kr {
@@ -1114,6 +1178,7 @@ textarea {
   background-color: var(--color-filter-selected-bg);
 }
 
+/* 날짜 설정 모달 - 모바일 손잡이 */
 .modal_day::before {
   content: "";
   display: block;
@@ -1124,6 +1189,7 @@ textarea {
   background-color: var(--color-date-border);
 }
 
+/* 상세 보기 · 추가 모달 버튼 크기 */
 .modal_detailed-view__buttons,
 .modal_add__buttons {
   gap: 10px;
@@ -1138,6 +1204,7 @@ textarea {
   font-size: 10px;
 }
 
+/* 라이트 · 다크 아이콘 */
 .dark_icon {
   display: none;
 }
@@ -1150,6 +1217,7 @@ textarea {
   display: inline;
 }
 
+/* 반응형 (768px 이상) */
 @media (min-width: 768px) {
   .modal_add__row {
     flex-direction: row;
@@ -1160,7 +1228,7 @@ textarea {
   .modal_delet,
   .modal_add,
   .modal_kr {
-    width: 580px;
+    max-width: 580px;
   }
 
   .modal_detailed-view__info {
@@ -1183,7 +1251,7 @@ textarea {
   }
 
   .modal_delet {
-    width: 480px;
+    max-width: 480px;
     padding: 30px 50px;
   }
 
@@ -1196,7 +1264,7 @@ textarea {
   }
 
   .modal_day {
-    width: 760px;
+    max-width: 760px;
     border-radius: 24px;
   }
 
