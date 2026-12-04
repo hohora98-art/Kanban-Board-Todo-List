@@ -1,3 +1,1337 @@
+:root {
+  /* 두 모드에서 유지되는 색상 */
+  --color-white: #ffffff;
+  --color-brand-blue: #5dabdc;
+  --color-brand-gold: #e4b42a;
+  --color-action-bg: #ffe14a;
+  --color-action-text: #183a50;
+  --color-action-icon: #172c38;
+  --color-progress-ring: #83bcd3;
+  --color-progress-todo-bg: #83bcd3;
+  --color-progress-todo-text: #183452;
+  --color-date: #2389c1;
+  --color-on-button: #ffffff;
+}
+
+/* 기본: 라이트모드 */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  /* 배경 */
+  --color-bg: #f3f8ff;
+  --color-surface: #fffefc;
+  --color-card: #ffffff;
+  --color-surface-soft: #edf2f6;
+  --color-info-panel: #82c5ee;
+  /* 텍스트 */
+  --color-text: #183452;
+  --color-text-muted: #526d86;
+  --color-card-title: #0b2c4f;
+  --color-card-description: #7a8fa6;
+  --color-placeholder: #91abc7;
+  /* 테두리·구분선 */
+  --color-border: #d6e3ec;
+  --color-divider: #e1f0fd;
+  /* 강조·버튼 */
+  --color-primary: #176f98;
+  --color-button-bg: #176f98;
+  --color-progress-doing-bg: #388fb6;
+  --color-progress-done-bg: #176f98;
+  /* 검색·필터 */
+  --color-search-border: #d9edff;
+  --color-filter-bg: #f7fbff;
+  --color-filter-border: #d9eaf9;
+  --color-filter-text: #7d8da2;
+  --color-filter-chip-bg: #f1f8fe;
+  --color-filter-chip-text: #6f8198;
+  --color-filter-selected-bg: #39bdf4;
+  /* 여행지 표시 */
+  --color-destination-bg: #ffed8e;
+  --color-destination-text: #3a482e;
+  --color-destination-icon: #4f4c26;
+  /* 할 일 보드·카테고리 */
+  --color-board-bg: #d7efff;
+  --color-ticket-border: #0ea5e9;
+  --color-category-bg: #e9f7ff;
+  --color-category-text: #1687b8;
+  --color-category-border: #bde9fe;
+  /* 배지 */
+  --color-badge-high-bg: #ddf6fa;
+  --color-badge-high-text: #404455;
+  --color-badge-low-bg: #e7fcf3;
+  --color-badge-low-text: #0aa676;
+  --color-badge-low-border: #8decc3;
+}
+
+/* 다크모드 */
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* 배경 */
+  --color-bg: #0f1c2a;
+  --color-surface: #172838;
+  --color-card: #172838;
+  --color-surface-soft: #1e3346;
+  --color-info-panel: #122231;
+  /* 텍스트 */
+  --color-text: #e8f0f7;
+  --color-text-muted: #a7bed0;
+  --color-card-title: #e8f0f7;
+  --color-card-description: #a7bed0;
+  --color-placeholder: #a7bed0;
+  /* 테두리·구분선 */
+  --color-border: #375065;
+  --color-divider: #375065;
+  /* 강조·버튼 */
+  --color-primary: #7cc7e7;
+  --color-button-bg: #236d90;
+  --color-progress-doing-bg: #226784;
+  --color-progress-done-bg: #236d90;
+  /* 검색·필터 */
+  --color-search-border: #375065;
+  --color-filter-bg: #1e3346;
+  --color-filter-border: #375065;
+  --color-filter-text: #a7bed0;
+  --color-filter-chip-bg: #1e3346;
+  --color-filter-chip-text: #a7bed0;
+  --color-filter-selected-bg: #236d90;
+  /* 여행지 표시 */
+  --color-destination-bg: #393323;
+  --color-destination-text: #7dcdf3;
+  --color-destination-icon: #7dcdf3;
+  /* 할 일 보드·카테고리 */
+  --color-board-bg: #122231;
+  --color-ticket-border: #236d90;
+  --color-category-bg: #1e3346;
+  --color-category-text: #7cc7e7;
+  --color-category-border: #375065;
+  /* 배지 */
+  --color-badge-high-bg: #452a37;
+  --color-badge-high-text: #ff9fab;
+  --color-badge-low-bg: #173d35;
+  --color-badge-low-text: #6ee7b7;
+  --color-badge-low-border: #6ee7b7;
+}
+
+:root {
+  /* 테마가 바뀌어도 유지되는 색 */
+  --color-button-save-bg: #078bcc;
+  --color-button-save-text: #f1f7ff;
+  --color-button-danger-bg: #c85a50;
+  --color-button-danger-text: #f1f7ff;
+  --color-checklist-check: #28b9f2;
+  --color-status-label: #7da1ba;
+  --color-country-badge-bg: #e6f3fb;
+  --color-country-badge-text: #0077aa;
+  --color-country-radio-selected-bg: #0077aa;
+  --color-country-radio-check: #ffffff;
+  --color-country-radio-border: #8aaabc;
+  /* 공통 모달 · 입력창 · 버튼 */
+  --color-modal-bg: #ffffff;
+  --color-modal-border: #82c5ee;
+  --color-modal-title: #078bcc;
+  --color-modal-close: #526d86;
+  --color-field-bg: #eff8ff;
+  --color-field-text: #183452;
+  --color-text-strong: #17354d;
+  --color-text-muted: #526d86;
+  --color-button-border: #c9dded;
+  --color-button-cancel-bg: #fffefc;
+  /* 새 할 일 추가 */
+  --color-task-title-icon: #0ea5e9;
+  --color-task-select-icon: #244d76;
+  --color-task-checklist-text: #9aaac1;
+  --color-task-checklist-remove-bg: #fffefc;
+  --color-task-button-delete-bg: #c9edff;
+  --color-status-todo-dot: #078bcc;
+  --color-status-in-progress-dot: #ffe14a;
+  --color-status-done-dot: #7de2be;
+  --color-priority-low-dot: var(--color-status-done-dot);
+  --color-priority-medium-dot: var(--color-status-in-progress-dot);
+  --color-priority-high-dot: #f15a6b;
+  /* 여행 날짜 설정 */
+  --color-date-modal-bg: #fffefc;
+  --color-date-border: #c9dded;
+  --color-date-text: var(--color-field-text);
+  --color-date-text-muted: #526d86;
+  --color-date-range-bg: #def3ff;
+  --color-date-summary-bg: var(--color-date-range-bg);
+  --color-date-summary-text: #285fa3;
+  --color-date-selected-bg: #1762dc;
+  --color-date-selected-text: #ffffff;
+  --color-date-apply-bg: var(--color-date-selected-bg);
+  --color-date-apply-text: #f1f7ff;
+  --color-date-cancel-bg: #ffffff;
+  /* 여행 국가 선택 */
+  --color-country-card-bg: #f7fbfe;
+  --color-country-card-border: #cce3f0;
+  --color-country-label: #516f84;
+  --color-country-selection-count: #516f84;
+  --color-country-separator: #516f84;
+  --color-country-radio-bg: #fffefc;
+  --color-destination-chip-bg: #ffed8e;
+  --color-destination-chip-text: #3a482e;
+  --color-destination-chip-icon: #3a482e;
+  /* 삭제 확인 */
+  --color-delete-modal-border: var(--color-modal-border);
+  --color-delete-warning-bg: #fff0eb;
+  --color-delete-warning-icon: #c85a50;
+  --color-delete-description: #71788d;
+  --color-delete-cancel-bg: #ffffff;
+  --color-delete-cancel-border: #e6e9f1;
+}
+
+:root[data-theme="dark"] {
+  /* 공통 모달 · 입력창 · 버튼 */
+  --color-modal-bg: #172838;
+  --color-modal-border: #326b8d;
+  --color-modal-title: #326b8d;
+  --color-modal-close: #326b8d;
+  --color-field-bg: #0c172a;
+  --color-field-text: #f1f7ff;
+  --color-text-strong: #f1f7ff;
+  --color-text-muted: #7da1ba;
+  --color-button-border: #36506e;
+  --color-button-cancel-bg: #14243c;
+  /* 새 할 일 추가 */
+  --color-task-title-icon: #326b8d;
+  --color-task-select-icon: #326b8d;
+  --color-task-checklist-text: #7da1ba;
+  --color-task-checklist-remove-bg: #36506e;
+  --color-task-button-delete-bg: #36506e;
+  --color-status-todo-dot: #4786a5;
+  --color-status-in-progress-dot: #544422;
+  --color-status-done-dot: #1d4e45;
+  --color-priority-high-dot: #812b3e;
+  /* 여행 날짜 설정 */
+  --color-date-modal-bg: #14243c;
+  --color-date-border: #36506e;
+  --color-date-text-muted: #b3c9e3;
+  --color-date-range-bg: #203e5b;
+  --color-date-summary-text: #9bd4ff;
+  --color-date-selected-bg: #91ccff;
+  --color-date-selected-text: #102b51;
+  --color-date-apply-text: #102b51;
+  --color-date-cancel-bg: #14243c;
+  /* 여행 국가 선택 */
+  --color-country-card-bg: #0c172a;
+  --color-country-card-border: #326b8d;
+  --color-country-label: #f1f7ff;
+  --color-country-selection-count: #7da1ba;
+  --color-country-radio-bg: #36506e;
+  --color-destination-chip-bg: #393323;
+  --color-destination-chip-text: #e8f0f7;
+  --color-destination-chip-icon: #7dcdf3;
+  /* 삭제 확인 */
+  --color-delete-modal-border: #37536b;
+  --color-delete-warning-bg: #432b35;
+  --color-delete-warning-icon: #ff929d;
+  --color-delete-description: #7da1ba;
+  --color-delete-cancel-bg: #172838;
+  --color-delete-cancel-border: #37536b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* 모달 모아보기 페이지 */
+.modal-preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 40px 20px;
+}
+
+/* 모달 공통 */
+.modal_detailed-view,
+.modal_delet,
+.modal_add,
+.modal_kr {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 360px;
+  padding: 30px 0;
+  border: 2px solid var(--color-modal-border);
+  border-radius: 20px;
+  background-color: var(--color-modal-bg);
+  color: var(--color-field-text);
+}
+
+.modal_detailed-view__header,
+.modal_add__header,
+.modal_kr__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 25px 20px;
+  border-bottom: 1px dashed var(--color-modal-border);
+}
+
+.modal_detailed-view__title,
+.modal_add__title,
+.modal_kr__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-modal-title);
+}
+
+.modal_detailed-view__close,
+.modal_add__close,
+.modal_kr__close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+.modal_detailed-view__body,
+.modal_add__body,
+.modal_kr__body {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 0 25px;
+}
+
+.modal_detailed-view__group,
+.modal_add__group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modal_detailed-view__label,
+.modal_add__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.modal_detailed-view__field,
+.modal_add__field {
+  padding: 12px 14px;
+  border: 1px solid var(--color-modal-border);
+  border-radius: 11px;
+  background-color: var(--color-field-bg);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.modal_detailed-view__field--text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.modal_detailed-view__checklist,
+.modal_add__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  list-style: none;
+}
+
+.modal_detailed-view__check-item,
+.modal_add__check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal_detailed-view__check-item input,
+.modal_add__check-item input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.modal_detailed-view__check-item label,
+.modal_add__check-item label {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--color-text-strong);
+}
+
+.modal_detailed-view__check-item input:checked + label,
+.modal_add__check-item input:checked + label {
+  color: var(--color-task-checklist-text);
+  text-decoration: line-through;
+}
+
+/* 상세 보기 모달 */
+.modal_detailed-view__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 25px 20px;
+  border-bottom: 1px solid var(--color-modal-border);
+}
+
+.modal_detailed-view__badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.modal_detailed-view__updated {
+  margin: 0;
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.modal_detailed-view__badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 25px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.modal_detailed-view__badge--category {
+  border: 1px solid var(--color-category-border);
+  background-color: var(--color-category-bg);
+  color: var(--color-category-text);
+}
+
+.modal_detailed-view__badge--low {
+  border: 1px solid var(--color-badge-low-border);
+  background-color: var(--color-badge-low-bg);
+  color: var(--color-badge-low-text);
+}
+
+.modal_detailed-view__badge--date {
+  background-color: var(--color-badge-high-bg);
+  color: var(--color-badge-high-text);
+}
+
+/* 태그 색 */
+:root {
+  --color-tag-schedule-bg: #ffefe9;
+  --color-tag-schedule-border: #ffb99f;
+  --color-tag-schedule-text: #ad7662;
+  --color-tag-supplies-bg: #edffe9;
+  --color-tag-supplies-border: #9acf8f;
+  --color-tag-supplies-text: #74a669;
+  --color-tag-high-bg: #fcecef;
+  --color-tag-high-border: #c06b76;
+  --color-tag-high-text: #ae3f4d;
+}
+
+:root[data-theme="dark"] {
+  --color-tag-transport-bg: #343554;
+  --color-tag-transport-border: #c5b3ed;
+  --color-tag-transport-text: #c5b3ed;
+  --color-tag-schedule-bg: #423341;
+  --color-tag-schedule-border: #f4bc94;
+  --color-tag-schedule-text: #f4bc94;
+  --color-tag-supplies-bg: #14243c;
+  --color-tag-supplies-border: #a7dfcd;
+  --color-tag-supplies-text: #a7dfcd;
+  --color-tag-high-bg: var(--color-badge-high-bg);
+  --color-tag-high-border: var(--color-badge-high-text);
+  --color-tag-high-text: var(--color-badge-high-text);
+}
+
+:root[data-theme="dark"] .modal_detailed-view__badge--transport {
+  border-color: var(--color-tag-transport-border);
+  background-color: var(--color-tag-transport-bg);
+  color: var(--color-tag-transport-text);
+}
+
+.modal_detailed-view__badge--schedule {
+  border-color: var(--color-tag-schedule-border);
+  background-color: var(--color-tag-schedule-bg);
+  color: var(--color-tag-schedule-text);
+}
+
+.modal_detailed-view__badge--supplies {
+  border-color: var(--color-tag-supplies-border);
+  background-color: var(--color-tag-supplies-bg);
+  color: var(--color-tag-supplies-text);
+}
+
+.modal_detailed-view__badge--high {
+  border: 1px solid var(--color-tag-high-border);
+  background-color: var(--color-tag-high-bg);
+  color: var(--color-tag-high-text);
+}
+
+/* 모달 버튼 */
+.modal_detailed-view__buttons,
+.modal_delet__buttons,
+.modal_add__buttons,
+.modal_kr__buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.commonbutton_ {
+  padding: 10px 35px;
+  border: 1px solid var(--color-button-border);
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.commonbutton_cancel {
+  background-color: var(--color-button-cancel-bg);
+  font-weight: 500;
+}
+
+.commonbutton_save {
+  background-color: var(--color-button-save-bg);
+  color: var(--color-button-save-text);
+  font-weight: 700;
+}
+
+.commonbutton_danger {
+  border-color: var(--color-button-danger-bg);
+  background-color: var(--color-button-danger-bg);
+  color: var(--color-button-danger-text);
+  font-weight: 500;
+}
+
+/* 삭제 모달 */
+.modal_delet {
+  gap: 40px;
+  max-width: 360px;
+  padding: 30px 40px;
+  border: 1px solid var(--color-delete-modal-border);
+}
+
+.modal_delet__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.modal_delet__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 12px;
+  background-color: var(--color-delete-warning-bg);
+  color: var(--color-delete-warning-icon);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.modal_delet__text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  line-height: 1.5;
+  color: var(--color-text-strong);
+}
+
+.modal_delet__title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.modal_delet__name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.modal_delet__notice {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-delete-description);
+}
+
+.modal_delet__buttons {
+  gap: 10px;
+}
+
+.modal_delet .commonbutton_ {
+  width: 100px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.modal_delet .commonbutton_cancel {
+  border-color: var(--color-delete-cancel-border);
+  background-color: var(--color-delete-cancel-bg);
+  color: var(--color-text-strong);
+}
+
+/* 할 일 추가 · 수정 모달 */
+.modal_add__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal_add__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.modal_add__body {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-modal-border);
+}
+
+.modal_add__label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal_add__count {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.modal_add__input {
+  width: 100%;
+  height: 47px;
+  line-height: 1.5;
+  color: var(--color-field-text);
+}
+
+.modal_add__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.modal_add__remove {
+  padding: 2px 3px;
+  border: 1px solid var(--color-button-border);
+  border-radius: 13px;
+  background-color: var(--color-task-checklist-remove-bg);
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.modal_add__row {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.modal_add__row .modal_add__group {
+  flex: 1;
+}
+
+.modal_add__priority {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+}
+
+.modal_add__priority legend {
+  margin-bottom: 7px;
+}
+
+.modal_add__priority-options {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--color-modal-border);
+  border-radius: 11px;
+}
+
+.modal_add__priority-item {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 47px;
+  background-color: var(--color-field-bg);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-status-label);
+}
+
+.modal_add__priority-item + .modal_add__priority-item {
+  border-left: 1px solid var(--color-modal-border);
+}
+
+.modal_add__priority-item input {
+  position: absolute;
+  opacity: 0;
+}
+
+.modal_add__priority-item::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.modal_add__priority-item--low::before {
+  background-color: var(--color-priority-low-dot);
+}
+
+.modal_add__priority-item--medium::before {
+  background-color: var(--color-priority-medium-dot);
+}
+
+.modal_add__priority-item--high::before {
+  background-color: var(--color-priority-high-dot);
+}
+
+.modal_add__priority-item:has(input:checked) {
+  color: var(--color-button-save-text);
+  background-color: var(--color-button-save-bg);
+}
+
+:root[data-theme="dark"] .modal_add__priority-item:has(input:checked) {
+  color: var(--color-field-bg);
+}
+
+.modal_add__priority-options:has(input:focus-visible) {
+  outline: 2px solid var(--color-modal-title);
+  outline-offset: 2px;
+}
+
+.commonbutton_delete {
+  background-color: var(--color-task-button-delete-bg);
+  color: var(--color-text-strong);
+  font-weight: 500;
+}
+
+/* 날짜 설정 모달 */
+.modal_day {
+  width: 100%;
+  max-width: 390px;
+  border: 1px solid var(--color-date-border);
+  border-radius: 24px 24px 0 0;
+  background-color: var(--color-date-modal-bg);
+  color: var(--color-date-text);
+}
+
+.modal_day__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 20px;
+}
+
+.modal_day__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal_day__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 33px;
+}
+
+.modal_day__close {
+  width: 40px;
+  height: 40px;
+  font-size: 26px;
+  color: var(--color-date-text-muted);
+}
+
+.modal_day__desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-date-text-muted);
+}
+
+.modal_day__inputs {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+
+.modal_day__field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal_day__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-date-text-muted);
+}
+
+.modal_day__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 15px;
+  border: 1px solid var(--color-date-border);
+  border-radius: 12px;
+  background-color: var(--color-field-bg);
+  font-size: 14px;
+  color: var(--color-date-text);
+}
+
+.modal_day__calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 346px;
+  padding: 0 20px 12px;
+  overflow: auto;
+}
+
+.modal_day__months {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modal_day__month {
+  flex: 1;
+  width: 100%;
+}
+
+.modal_day__month caption {
+  padding-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal_day__month th {
+  padding-bottom: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-date-text-muted);
+}
+
+.modal_day__month td {
+  height: 42px;
+  padding: 2px 0;
+  text-align: center;
+}
+
+.modal_day__date {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  font-size: 14px;
+  color: var(--color-date-text);
+  cursor: pointer;
+}
+
+.modal_day__date--range {
+  background-color: var(--color-date-range-bg);
+}
+
+.modal_day__date--start,
+.modal_day__date--end {
+  font-weight: 700;
+  color: var(--color-date-selected-text);
+}
+
+.modal_day__date--start::before,
+.modal_day__date--end::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-color: var(--color-date-range-bg);
+}
+
+.modal_day__date--start::before {
+  right: 0;
+}
+
+.modal_day__date--end::before {
+  left: 0;
+}
+
+.modal_day__date--start::after,
+.modal_day__date--end::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  border-radius: 50%;
+  background-color: var(--color-date-selected-bg);
+}
+
+.modal_day__date--start,
+.modal_day__date--end {
+  z-index: 0;
+}
+
+.modal_day__date--start::before,
+.modal_day__date--end::before,
+.modal_day__date--start::after,
+.modal_day__date--end::after {
+  z-index: -1;
+}
+
+.modal_day__guide {
+  display: none;
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-date-text-muted);
+}
+
+.modal_day__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: var(--color-date-summary-bg);
+  color: var(--color-date-summary-text);
+  font-size: 13px;
+}
+
+.modal_day__summary p {
+  margin: 0;
+}
+
+.modal_day__nights {
+  font-size: 14px;
+}
+
+.modal_day__nights strong {
+  font-size: 18px;
+}
+
+.modal_day__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 20px 20px;
+  border-top: 1px solid var(--color-date-border);
+}
+
+.modal_day__caption {
+  display: none;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-date-text-muted);
+}
+
+.modal_day__buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.modal_day .commonbutton_ {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.commonbutton_day-cancel {
+  background-color: var(--color-date-cancel-bg);
+  color: var(--color-date-text);
+}
+
+.commonbutton_apply {
+  background-color: var(--color-date-apply-bg);
+  color: var(--color-date-apply-text);
+}
+
+/* 국가 선택 모달 */
+.modal_kr__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal_kr__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.modal_kr__body {
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-modal-border);
+}
+
+.modal_kr__current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-country-label);
+}
+
+.modal_kr__chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 100px;
+  background-color: var(--color-destination-chip-bg);
+  font-size: 11px;
+  color: var(--color-destination-chip-text);
+}
+
+.modal_kr__countries {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modal_kr__legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.modal_kr__separator {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-country-separator);
+}
+
+.modal_kr__count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-country-selection-count);
+}
+
+.modal_kr__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.modal_kr__item {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 49px;
+  padding: 0 8px;
+  border: 1px solid var(--color-country-card-border);
+  border-radius: 10px;
+  background-color: var(--color-country-card-bg);
+}
+
+.modal_kr__item input {
+  position: absolute;
+  opacity: 0;
+}
+
+.modal_kr__code {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 29px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--color-country-badge-bg);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-country-badge-text);
+}
+
+.modal_kr__name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.modal_kr__item::after {
+  content: "";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+  border: 1px solid var(--color-country-radio-border);
+  border-radius: 50%;
+  background-color: var(--color-country-radio-bg);
+}
+
+.modal_kr__item:has(input:checked)::after {
+  content: "✓";
+  width: 16px;
+  height: 16px;
+  margin: 1px;
+  border-color: var(--color-country-radio-selected-bg);
+  background-color: var(--color-country-radio-selected-bg);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-country-radio-check);
+}
+
+.modal_kr__item:has(input:focus-visible) {
+  outline: 2px solid var(--color-modal-title);
+  outline-offset: 2px;
+}
+
+.modal_kr {
+  position: relative;
+}
+
+.modal_kr__search {
+  display: none;
+  position: absolute;
+  top: 68px;
+  left: 304px;
+  width: 258px;
+  height: 31px;
+  padding: 4px 4px 4px 6px;
+  border: 1px solid var(--color-filter-border);
+  border-radius: 50px;
+  background-color: var(--color-filter-bg);
+  align-items: center;
+  gap: 8px;
+}
+
+.modal_kr__search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-filter-bg);
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.modal_kr__search-input::placeholder {
+  color: var(--color-filter-chip-text);
+}
+
+.modal_kr__search-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--color-filter-selected-bg);
+}
+
+/* 날짜 설정 모달 - 모바일 손잡이 */
+.modal_day::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background-color: var(--color-date-border);
+}
+
+/* 상세 보기 · 추가 모달 버튼 크기 */
+.modal_detailed-view__buttons,
+.modal_add__buttons {
+  gap: 10px;
+}
+
+.modal_detailed-view .commonbutton_,
+.modal_add .commonbutton_ {
+  width: 72px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+  font-size: 10px;
+}
+
+/* 라이트 · 다크 아이콘 */
+.dark_icon {
+  display: none;
+}
+
+:root[data-theme="dark"] .right_icon {
+  display: none;
+}
+
+:root[data-theme="dark"] .dark_icon {
+  display: inline;
+}
+
+/* 반응형 (768px 이상) */
+@media (min-width: 768px) {
+  .modal_add__row {
+    flex-direction: row;
+    gap: 7px;
+  }
+
+  .modal_detailed-view,
+  .modal_delet,
+  .modal_add,
+  .modal_kr {
+    max-width: 580px;
+  }
+
+  .modal_detailed-view__info {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .modal_detailed-view__badges {
+    justify-content: flex-start;
+    width: auto;
+  }
+
+  .modal_detailed-view__updated {
+    font-size: 11px;
+  }
+
+  .modal_detailed-view__badge {
+    padding: 5px 10px;
+  }
+
+  .modal_delet {
+    max-width: 480px;
+    padding: 30px 50px;
+  }
+
+  .modal_delet__title {
+    font-size: 25px;
+  }
+
+  .modal_delet .commonbutton_ {
+    font-size: 15px;
+  }
+
+  .modal_day {
+    max-width: 760px;
+    border-radius: 24px;
+  }
+
+  .modal_day::before {
+    display: none;
+  }
+
+  .modal_day__header {
+    padding: 28px 32px 20px;
+  }
+
+  .modal_day__title {
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .modal_day__inputs {
+    gap: 16px;
+    padding: 0 32px 24px;
+  }
+
+  .modal_day__calendar {
+    height: auto;
+    padding: 0 32px;
+    overflow: visible;
+  }
+
+  .modal_day__months {
+    flex-direction: row;
+  }
+
+  .modal_day__guide {
+    display: block;
+  }
+
+  .modal_day__summary {
+    margin: 20px 32px 24px;
+  }
+
+  .modal_day__actions {
+    justify-content: space-between;
+    padding: 20px 32px;
+  }
+
+  .modal_day__caption {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .modal_kr__search {
+    display: flex;
+  }
+
+  .modal_detailed-view__buttons,
+  .modal_add__buttons {
+    gap: 20px;
+  }
+
+  .modal_detailed-view .commonbutton_,
+  .modal_add .commonbutton_ {
+    width: auto;
+    height: auto;
+    padding: 10px 35px;
+    border-radius: 13px;
+    font-size: 14px;
+  }
+}
+
 /* 전체 화면 배치 */
 
 .container {
