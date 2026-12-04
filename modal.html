@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body class="modal-preview">
+    <!-- 상세 보기 모달 -->
     <section class="modal_detailed-view">
       <header class="modal_detailed-view__header">
         <h2 class="modal_detailed-view__title">
@@ -16,14 +17,12 @@
             src="./image/icon/icon-list.svg"
             alt=""
             width="20"
-            height="19"
           />
           <img
             class="dark_icon"
             src="./image/icon/icon-list-dark.svg"
             alt=""
             width="20"
-            height="19"
           />
           여행자 보험 가입하기
         </h2>
@@ -37,14 +36,12 @@
             src="./image/icon/icon-close.svg"
             alt=""
             width="13"
-            height="13"
           />
           <img
             class="dark_icon"
             src="./image/icon/icon-close-dark.svg"
             alt=""
             width="13"
-            height="13"
           />
         </button>
       </header>
@@ -112,6 +109,8 @@
         </button>
       </div>
     </section>
+
+    <!-- 삭제 모달 -->
     <section class="modal_delet">
       <div class="modal_delet__content">
         <p class="modal_delet__icon">!</p>
@@ -134,6 +133,8 @@
         </button>
       </div>
     </section>
+
+    <!-- 할 일 추가 모달 -->
     <form class="modal_add">
       <header class="modal_add__header">
         <div class="modal_add__heading">
@@ -143,14 +144,12 @@
               src="./image/icon/icon-list.svg"
               alt=""
               width="20"
-              height="19"
             />
             <img
               class="dark_icon"
               src="./image/icon/icon-list-dark.svg"
               alt=""
               width="20"
-              height="19"
             />
             할 일 추가
           </h2>
@@ -164,14 +163,12 @@
             src="./image/icon/icon-close.svg"
             alt=""
             width="13"
-            height="13"
           />
           <img
             class="dark_icon"
             src="./image/icon/icon-close-dark.svg"
             alt=""
             width="13"
-            height="13"
           />
         </button>
       </header>
@@ -284,6 +281,7 @@
       </div>
     </form>
 
+    <!-- 할 일 수정 모달 -->
     <form class="modal_add modal_add--edit">
       <header class="modal_add__header">
         <div class="modal_add__heading">
@@ -293,14 +291,12 @@
               src="./image/icon/icon-list.svg"
               alt=""
               width="20"
-              height="19"
             />
             <img
               class="dark_icon"
               src="./image/icon/icon-list-dark.svg"
               alt=""
               width="20"
-              height="19"
             />
             할 일 수정
           </h2>
@@ -314,14 +310,12 @@
             src="./image/icon/icon-close.svg"
             alt=""
             width="13"
-            height="13"
           />
           <img
             class="dark_icon"
             src="./image/icon/icon-close-dark.svg"
             alt=""
             width="13"
-            height="13"
           />
         </button>
       </header>
@@ -441,6 +435,7 @@
       </div>
     </form>
 
+    <!-- 날짜 설정 모달 -->
     <section class="modal_day">
       <header class="modal_day__header">
         <div class="modal_day__title-row">
@@ -774,6 +769,7 @@
       </div>
     </section>
 
+    <!-- 국가 선택 모달 -->
     <form class="modal_kr">
       <header class="modal_kr__header">
         <div class="modal_kr__heading">
@@ -783,26 +779,19 @@
               src="./image/icon/icon-globe.svg"
               alt=""
               width="21"
-              height="21"
             />
             <img
               class="dark_icon"
               src="./image/icon/icon-globe-dark.svg"
               alt=""
               width="21"
-              height="21"
             />
             여행 국가 선택
           </h2>
           <p class="modal_kr__desc">여행할 국가를 한 곳 선택해 주세요.</p>
         </div>
         <div class="modal_kr__search">
-          <img
-            src="./image/icon/icon-plane-dark.svg"
-            alt=""
-            width="36"
-            height="15"
-          />
+          <img src="./image/icon/icon-plane-dark.svg" alt="" width="36" />
           <input
             class="modal_kr__search-input"
             type="text"
@@ -815,12 +804,7 @@
             type="button"
             aria-label="검색"
           >
-            <img
-              src="./image/icon/icon-search.svg"
-              alt=""
-              width="11"
-              height="11"
-            />
+            <img src="./image/icon/icon-search.svg" alt="" width="11" />
           </button>
         </div>
         <button class="modal_kr__close" type="button" aria-label="닫기">
@@ -829,14 +813,12 @@
             src="./image/icon/icon-close.svg"
             alt=""
             width="13"
-            height="13"
           />
           <img
             class="dark_icon"
             src="./image/icon/icon-close-dark.svg"
             alt=""
             width="13"
-            height="13"
           />
         </button>
       </header>
@@ -850,14 +832,12 @@
               src="./image/icon/icon-pin.svg"
               alt=""
               width="14"
-              height="14"
             />
             <img
               class="dark_icon"
               src="./image/icon/icon-pin-dark.svg"
               alt=""
               width="14"
-              height="14"
             />
             오사카 · 교토 JP
           </span>
@@ -923,5 +903,6 @@
         </button>
       </div>
     </form>
+    <script src="./js/modal.js"></script>
   </body>
 </html>
