@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>여행 할 일 목록</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- 왼쪽 여행 정보 사이드바 -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="./images/logo.png" alt="캐리어" />
+        </div>
+
+        <section class="exchange">
+          <h2>환율 계산기</h2>
+          <p>JPY 10,000 ≈ KRW 82,491.63</p>
+          <button type="button" aria-label="환율 계산기 열기">›</button>
+        </section>
+
+        <section class="weather">
+          <h2>오사카 날씨</h2>
+          <div class="weather-info">
+            <p>18°C 맑음</p>
+            <span aria-hidden="true">☀</span>
+          </div>
+          <p>16°C / 24°C</p>
+        </section>
+
+        <section class="calendar">
+          <h2>2026년 1월</h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">일</th>
+                <th scope="col">월</th>
+                <th scope="col">화</th>
+                <th scope="col">수</th>
+                <th scope="col">목</th>
+                <th scope="col">금</th>
+                <th scope="col">토</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>5</td>
+                <td>6</td>
+                <td>7</td>
+                <td>8</td>
+                <td>9</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>12</td>
+                <td>13</td>
+                <td>14</td>
+                <td>15</td>
+                <td class="travel-day">16</td>
+                <td class="travel-day">17</td>
+              </tr>
+              <tr>
+                <td class="travel-day">18</td>
+                <td class="travel-day">19</td>
+                <td class="travel-day">20</td>
+                <td>21</td>
+                <td>22</td>
+                <td>23</td>
+                <td>24</td>
+              </tr>
+              <tr>
+                <td>25</td>
+                <td>26</td>
+                <td>27</td>
+                <td>28</td>
+                <td>29</td>
+                <td>30</td>
+                <td>31</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>6.16 - 6.20 · 여행 일정</p>
+        </section>
+
+        <section class="destination">
+          <h2>다음 여행, 어디로?</h2>
+          <p>지도를 보며 여행지를 골라보세요.</p>
+          <img src="./images/world-map.png" alt="세계 지도" />
+          <button type="button">여행지 둘러보기 →</button>
+        </section>
+      </aside>
+
+      <!-- 오른쪽 메인 화면 -->
+      <main class="main">
+        <header class="trip-header">
+          <div class="trip-info">
+            <h1>오사카 · 교토 JP</h1>
+            <p>2025년 6월 16일 ~ 6월 20일 (4박 5일)</p>
+          </div>
+
+          <button type="button" id="themeBtn" aria-label="다크 모드 전환">
+            ☾
+          </button>
+        </header>
+
+        <!-- 준비 진행 상황 -->
+        <section class="progress">
+          <div class="progress-circle">
+            <span>0%</span>
+          </div>
+
+          <div class="progress-info">
+            <h2>진행 현황</h2>
+            <p>전체 0개 중 0개 완료</p>
+          </div>
+
+          <div class="stats">
+            <span class="total-count">전체 0</span>
+            <span class="todo-count">할 일 0</span>
+            <span class="doing-count">진행 중 0</span>
+            <span class="done-count">완료 0</span>
+          </div>
+        </section>
+
+        <!-- 검색 및 필터 -->
+        <section class="toolbar">
+          <div class="search">
+            <input
+              type="search"
+              aria-label="할 일 검색"
+              placeholder="할 일 제목 또는 상세 내용을 검색하세요."
+            />
+          </div>
+
+          <div class="category-filter">
+            <button type="button">전체</button>
+            <button type="button">교통 · 이동</button>
+            <button type="button">숙소</button>
+            <button type="button">여행 일정</button>
+            <button type="button">준비물</button>
+          </div>
+
+          <div class="priority-filter">
+            <select aria-label="우선순위 선택">
+              <option value="all">전체 우선순위</option>
+              <option value="high">높음</option>
+              <option value="middle">중간</option>
+              <option value="low">낮음</option>
+            </select>
+          </div>
+
+          <button type="button" class="add-btn">+ 새 할 일</button>
+        </section>
+
+        <!-- 할 일 목록: 처음에는 카드 없이 추가 버튼만 표시 -->
+        <div class="todo-board">
+          <section class="todo">
+            <h2>할 일 <span>0</span></h2>
+            <button type="button" class="add-task-btn">+ 할 일 추가</button>
+            <div class="task-list"></div>
+          </section>
+
+          <section class="doing">
+            <h2>진행 중 <span>0</span></h2>
+            <button type="button" class="add-task-btn">+ 할 일 추가</button>
+            <div class="task-list"></div>
+          </section>
+
+          <section class="done">
+            <h2>완료 <span>0</span></h2>
+            <button type="button" class="add-task-btn">+ 할 일 추가</button>
+            <div class="task-list"></div>
+          </section>
+        </div>
+
+        <!-- 하단 D-day 표시 -->
+        <footer class="dday-list">
+          <span class="day0">D-DAY 25.6.16</span>
+          <span class="day1">D-1 25.6.15</span>
+          <span class="day2">D-2 25.6.14</span>
+          <span class="day3">D-3 25.6.13</span>
+          <span class="day4">D-4 25.6.12</span>
+          <span class="day5">D-5 25.6.11</span>
+          <span class="day6">D-6 25.6.10</span>
+          <span class="day7">D-7 25.6.09</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
