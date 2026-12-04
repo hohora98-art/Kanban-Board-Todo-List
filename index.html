@@ -4,33 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>여행 할 일 목록</title>
+
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css" />
   </head>
 
   <body>
     <div class="container">
       <!-- 왼쪽 여행 정보 사이드바 -->
-      <aside class="sidebar">
-        <div class="logo">
-          <img src="./images/logo.png" alt="캐리어" />
+      <aside class="sidebar side_bar">
+        <!-- 캐리어싸 로고 -->
+        <div class="logo side_logo">
+          <a href="./index.html"> 캐리어<span>싸</span> </a>
         </div>
 
-        <section class="exchange">
+        <!-- 환율 계산기 -->
+        <section class="exchange side_card side_exchange">
           <h2>환율 계산기</h2>
-          <p>JPY 10,000 ≈ KRW 82,491.63</p>
+          <p>₩ KRW</p>
           <button type="button" aria-label="환율 계산기 열기">›</button>
         </section>
 
-        <section class="weather">
-          <h2>오사카 날씨</h2>
-          <div class="weather-info">
+        <!-- 날씨 -->
+        <section class="weather side_card side_weather">
+          <h2>대한민국 날씨</h2>
+
+          <div class="weather-info side_weather_info">
             <p>18°C 맑음</p>
             <span aria-hidden="true">☀</span>
           </div>
+
           <p>16°C / 24°C</p>
         </section>
 
-        <section class="calendar">
-          <h2>2026년 1월</h2>
+        <!-- 여행 달력 -->
+        <section class="calendar side_card side_calendar">
+          <h2>2027년 1월</h2>
 
           <table>
             <thead>
@@ -51,57 +60,78 @@
                 <td></td>
                 <td></td>
                 <td></td>
+                <td></td>
                 <td>1</td>
                 <td>2</td>
-                <td>3</td>
               </tr>
+
               <tr>
+                <td>3</td>
                 <td>4</td>
                 <td>5</td>
                 <td>6</td>
                 <td>7</td>
                 <td>8</td>
                 <td>9</td>
+              </tr>
+
+              <tr>
                 <td>10</td>
+                <td class="travel-day side_travel_day">11</td>
+                <td class="travel-day side_travel_day">12</td>
+                <td class="travel-day side_travel_day">13</td>
+                <td class="travel-day side_travel_day">14</td>
+                <td class="travel-day side_travel_day">15</td>
+                <td>16</td>
               </tr>
+
               <tr>
-                <td>11</td>
-                <td>12</td>
-                <td>13</td>
-                <td>14</td>
-                <td>15</td>
-                <td class="travel-day">16</td>
-                <td class="travel-day">17</td>
-              </tr>
-              <tr>
-                <td class="travel-day">18</td>
-                <td class="travel-day">19</td>
-                <td class="travel-day">20</td>
+                <td>17</td>
+                <td>18</td>
+                <td>19</td>
+                <td>20</td>
                 <td>21</td>
                 <td>22</td>
                 <td>23</td>
-                <td>24</td>
               </tr>
+
               <tr>
+                <td>24</td>
                 <td>25</td>
                 <td>26</td>
                 <td>27</td>
                 <td>28</td>
                 <td>29</td>
                 <td>30</td>
+              </tr>
+
+              <tr>
                 <td>31</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
               </tr>
             </tbody>
           </table>
-
-          <p>6.16 - 6.20 · 여행 일정</p>
         </section>
 
-        <section class="destination">
-          <h2>다음 여행, 어디로?</h2>
-          <p>지도를 보며 여행지를 골라보세요.</p>
-          <img src="./images/world-map.png" alt="세계 지도" />
-          <button type="button">여행지 둘러보기 →</button>
+        <!-- 여행지 지도 -->
+        <section class="destination side_card side_destination">
+          <h2>여행지 둘러보기</h2>
+          <p>지도를 클릭해보세요</p>
+
+          <a
+            class="side_map"
+            href="https://www.google.com/maps"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span aria-hidden="true">🌐</span>
+            <p>세계 지도</p>
+          </a>
         </section>
       </aside>
 
@@ -167,7 +197,7 @@
           <button type="button" class="add-btn">+ 새 할 일</button>
         </section>
 
-        <!-- 할 일 목록: 처음에는 카드 없이 추가 버튼만 표시 -->
+        <!-- 할 일 목록 -->
         <div class="todo-board">
           <section class="todo">
             <h2>할 일 <span>0</span></h2>
