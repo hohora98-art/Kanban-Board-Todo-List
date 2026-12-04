@@ -32,26 +32,40 @@
 
   background-color: var(--side_bg);
 
-  /* 구름 배경 이미지 */
-
-  background-image:
-    url("../image/Union.webp"), url("../image/Union.webp"),
-    url("../image/Union-1.webp");
-
-  background-repeat: no-repeat;
-
-  background-position:
-    left 105px,
-    left bottom 80px,
-    right bottom;
-
-  background-size:
-    85px auto,
-    85px auto,
-    80px auto;
+  position: relative;
+  overflow: hidden;
 
   color: var(--side_text);
   font-family: Arial, sans-serif;
+}
+
+/* 구름 배경 */
+
+.side_cloud {
+  position: absolute;
+}
+
+.side_cloud1 {
+  top: 118px;
+  left: -32px;
+}
+
+.side_cloud2 {
+  bottom: 80px;
+  left: -60px;
+}
+
+.side_cloud3 {
+  right: -20px;
+  bottom: 0;
+}
+
+/* 로고와 카드는 구름보다 위에 표시 */
+
+.side_logo,
+.side_card {
+  position: relative;
+  z-index: 1;
 }
 
 /* 캐리어싸 로고 */
@@ -200,11 +214,11 @@
   margin-top: 4px;
 }
 
-/* 임시 지도 영역 */
+/* 지도 영역 */
 
 .side_map {
   height: 95px;
-  margin-top: 8px;
+  margin-top: 14px;
 
   display: flex;
   flex-direction: column;
@@ -215,13 +229,8 @@
   cursor: pointer;
 }
 
-.side_map span {
-  font-size: 48px;
-  line-height: 1;
-}
-
-.side_map p {
-  font-size: 11px;
+.side_map svg {
+  display: block;
 }
 
 .side_map img {
