@@ -10,39 +10,6 @@
 
   <body>
     <main class="main_content">
-      <!-- 모바일 목록 선택 버튼 -->
-      <div class="mobile_todo_tabs" role="tablist">
-        <button
-          type="button"
-          class="mobile_tab active"
-          data-tab="pending"
-          role="tab"
-          aria-selected="true"
-        >
-          할 일
-        </button>
-
-        <button
-          type="button"
-          class="mobile_tab"
-          data-tab="progress"
-          role="tab"
-          aria-selected="false"
-        >
-          진행 중
-        </button>
-
-        <button
-          type="button"
-          class="mobile_tab"
-          data-tab="completed"
-          role="tab"
-          aria-selected="false"
-        >
-          완료
-        </button>
-      </div>
-
       <section class="todo_container">
         <!-- 할 일 -->
         <div class="todo_column pending_column">
@@ -66,6 +33,39 @@
             </span>
             <h2>할 일</h2>
             <span class="count pending_count">0</span>
+          </div>
+
+          <!-- 모바일 목록 선택 버튼 -->
+          <div class="mobile_todo_tabs" role="tablist">
+            <button
+              type="button"
+              class="mobile_tab active"
+              data-tab="pending"
+              role="tab"
+              aria-selected="true"
+            >
+              할 일
+            </button>
+
+            <button
+              type="button"
+              class="mobile_tab"
+              data-tab="progress"
+              role="tab"
+              aria-selected="false"
+            >
+              진행 중
+            </button>
+
+            <button
+              type="button"
+              class="mobile_tab"
+              data-tab="completed"
+              role="tab"
+              aria-selected="false"
+            >
+              완료
+            </button>
           </div>
 
           <div class="todo_list pending_list" id="pendingList">
@@ -104,6 +104,39 @@
             <span class="count progress_count">0</span>
           </div>
 
+          <!-- 모바일 목록 선택 버튼 -->
+          <div class="mobile_todo_tabs" role="tablist">
+            <button
+              type="button"
+              class="mobile_tab active"
+              data-tab="pending"
+              role="tab"
+              aria-selected="true"
+            >
+              할 일
+            </button>
+
+            <button
+              type="button"
+              class="mobile_tab"
+              data-tab="progress"
+              role="tab"
+              aria-selected="false"
+            >
+              진행 중
+            </button>
+
+            <button
+              type="button"
+              class="mobile_tab"
+              data-tab="completed"
+              role="tab"
+              aria-selected="false"
+            >
+              완료
+            </button>
+          </div>
+
           <div class="todo_list progress_list" id="progressList">
             <p class="empty_message">진행 중인 할 일이 없습니다.</p>
           </div>
@@ -140,12 +173,46 @@
             <span class="count completed_count">0</span>
           </div>
 
+          <!-- 모바일 목록 선택 버튼 -->
+          <div class="mobile_todo_tabs" role="tablist">
+            <button
+              type="button"
+              class="mobile_tab active"
+              data-tab="pending"
+              role="tab"
+              aria-selected="true"
+            >
+              할 일
+            </button>
+
+            <button
+              type="button"
+              class="mobile_tab"
+              data-tab="progress"
+              role="tab"
+              aria-selected="false"
+            >
+              진행 중
+            </button>
+
+            <button
+              type="button"
+              class="mobile_tab"
+              data-tab="completed"
+              role="tab"
+              aria-selected="false"
+            >
+              완료
+            </button>
+          </div>
+
           <div class="todo_list completed_list" id="completedList">
             <p class="empty_message">완료된 할 일이 없습니다.</p>
           </div>
         </div>
       </section>
     </main>
+
     <script src="taskbar.js"></script>
   </body>
 </html>

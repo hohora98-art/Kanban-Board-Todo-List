@@ -9,6 +9,7 @@
 body {
   font-family: "Noto Sans KR", sans-serif;
   background-color: #fffefc;
+  color: #0e294a;
 }
 
 /* 사이드바 공간 */
@@ -278,7 +279,7 @@ body {
   color: #0aa676;
 }
 
-/* 중간 */
+/* 보통 */
 .priority_medium {
   background-color: #fff8dc;
   border: 1px solid #f7e7a9;
@@ -525,6 +526,8 @@ body {
     width: 100%;
     min-width: 0;
     max-width: 100%;
+    padding: 30px;
+    border-bottom: 1px dashed #91ccff;
   }
 
   /* 기본 활성 리스트 */
@@ -558,7 +561,6 @@ body {
     flex-direction: column;
   }
 
-  /* 리스트 스크롤 */
   .todo_list {
     width: 100%;
     min-width: 0;
