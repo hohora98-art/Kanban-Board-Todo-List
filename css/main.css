@@ -1,0 +1,1421 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  background-color: #f3f8ff;
+  color: #0e294a;
+}
+.container {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+}
+h1 {
+  display: none;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 48px;
+}
+
+/* 사이드바 전체 영역 */
+.side_card {
+  margin-bottom: 16px;
+}
+.side_bar {
+  --side_bg: #82c5ee;
+  --side_card_bg: #ffffff;
+  --side_text: #263c4a;
+  --side_muted: #7b8993;
+  --side_primary: #216f90;
+  --side_logo_color: #123c66;
+
+  width: 260px;
+  flex-shrink: 0;
+
+  padding: 48px 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  background-color: var(--side_bg);
+
+  position: relative;
+  overflow: hidden;
+
+  color: var(--side_text);
+  font-family: Arial, sans-serif;
+}
+
+/* 구름 배경 */
+
+.side_cloud {
+  position: absolute;
+}
+
+.side_cloud1 {
+  top: 118px;
+  left: -32px;
+}
+
+.side_cloud2 {
+  bottom: 80px;
+  left: -60px;
+}
+
+.side_cloud3 {
+  right: -20px;
+  bottom: 0;
+}
+
+/* 로고와 카드는 구름보다 위에 표시 */
+
+.side_logo,
+.side_card {
+  position: relative;
+  z-index: 1;
+}
+
+/* 캐리어싸 로고 */
+
+.side_logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.side_logo a {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -3px;
+  color: var(--side_logo_color);
+}
+
+.side_logo span {
+  color: #ffffff;
+}
+
+/* 사이드바 카드 공통 */
+
+.side_card {
+  width: 100%;
+  padding: 14px;
+
+  background-color: var(--side_card_bg);
+  border-radius: 15px;
+}
+
+.side_card h2 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.side_card p {
+  font-size: 11px;
+  color: var(--side_muted);
+}
+
+/* 환율 계산기 */
+
+.side_exchange {
+  min-height: 68px;
+  position: relative;
+}
+
+.side_exchange p {
+  margin-top: 6px;
+}
+
+.side_exchange button {
+  position: absolute;
+  top: 20px;
+  right: 12px;
+
+  font-size: 20px;
+  color: var(--side_muted);
+  cursor: pointer;
+}
+
+/* 날씨 */
+
+.side_weather {
+  min-height: 108px;
+}
+
+.side_weather h2 {
+  font-size: 14px;
+}
+
+.side_weather_info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.side_weather_info p {
+  font-size: 21px;
+  font-weight: 700;
+  color: #506b7d;
+}
+
+.side_weather_info span {
+  font-size: 32px;
+  color: #506b7d;
+  line-height: 1;
+}
+
+/* 여행 달력 */
+
+.side_calendar {
+  min-height: 240px;
+}
+
+.side_calendar h2 {
+  margin-bottom: 8px;
+}
+
+.side_calendar table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.side_calendar th {
+  height: 24px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--side_muted);
+  text-align: center;
+}
+
+.side_calendar td {
+  height: 25px;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* 선택된 여행 날짜 */
+
+.side_calendar .side_travel_day {
+  background-color: var(--side_primary);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+/* 여행지 둘러보기 */
+
+.side_destination {
+  min-height: 158px;
+}
+
+.side_destination p {
+  margin-top: 4px;
+}
+
+/* 지도 영역 */
+
+.side_map {
+  height: 95px;
+  margin-top: 14px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: #9ebbc9;
+  cursor: pointer;
+}
+
+.side_map svg {
+  display: block;
+}
+
+.side_map img {
+  width: 100%;
+  height: auto;
+}
+
+/* 헤더 */
+.trip-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18.94px;
+}
+.only-mobile-show-logo {
+  display: none;
+}
+.trip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+}
+#themeBtn {
+  width: 45px;
+  height: 42px;
+  background-color: #d5f1ff;
+  border: 1px solid #f6fdff;
+  border-radius: 12px;
+}
+.trip-location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 142px;
+  height: 28px;
+  padding: 6px;
+  background: #ffed8e;
+  color: #3a482e;
+  border-radius: 15px;
+}
+.trip-location .location-text {
+  font-size: 13px;
+  font-weight: 600;
+}
+.location-text .dot::before {
+  content: "\00B7"; /* 또는 "·" 직접 입력 가능 */
+  margin: 0 4px;
+}
+.select-travel-date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.select-travel-date .date-btn span {
+  color: #2389c1;
+  font-size: 15px;
+  font-weight: 600;
+}
+.location-btn,
+.date-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+/* 공통 전환 효과 (부드러운 애니메이션) */
+.trip-location,
+.date-btn {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* 1. 위치 배지(.trip-location) 호버 및 포커스 효과 */
+.trip-location:hover {
+  background-color: #ffe252;
+  transform: translateY(-1px);
+  /* box-shadow: 0 3px 8px rgba(58, 72, 46, 0.12);  */
+}
+
+/* 키보드 Tab으로 버튼에 접근했을 때 명확한 테두리 표시 */
+.location-btn:focus-visible,
+.date-btn:focus-visible {
+  outline: 2px solid #2389c1;
+  outline-offset: 3px;
+  border-radius: 15px;
+}
+
+/* 2. 날짜 선택 버튼(.date-btn) 호버 효과 */
+.date-btn {
+  padding: 6px 10px; /* 호버 시 배경이 예쁘게 잡히도록 여유 공간 확보 */
+  border-radius: 10px;
+}
+
+.date-btn:hover {
+  background-color: rgba(
+    35,
+    137,
+    193,
+    0.1
+  ); /* 연한 하늘색 배경이 은은하게 나타남 */
+}
+
+.date-btn:hover span {
+  text-decoration: underline; /* 밑줄로 클릭 가능함을 한 번 더 강조 */
+  text-underline-offset: 4px;
+}
+
+/* 3. 클릭하는 순간 살짝 눌리는 손맛(:active) */
+.trip-location:active,
+.date-btn:active {
+  transform: translateY(0);
+}
+
+/* 진행률 */
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  border: 1.5px solid #d9edff;
+  border-radius: 15px;
+  background-color: #fff;
+  margin-bottom: 16px;
+}
+
+.progress-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* 원형 차트 영역 */
+.progress-circle {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+.progress-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-circle circle {
+  fill: none;
+  stroke-width: 9;
+}
+
+.circle-bg {
+  stroke: #f4f7fa;
+}
+
+.circle-bar {
+  stroke-dasharray: 264;
+  stroke-dashoffset: 264;
+  transition:
+    stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+/* 단계별 게이지 색상 */
+.bar-todo {
+  stroke: #e3eff8;
+}
+.bar-doing {
+  stroke: #54a1d1;
+}
+.bar-done {
+  stroke: #186c96;
+}
+
+/* 100% 도달 시 전체 진한 색 적용 */
+.progress-circle.is-complete .bar-todo,
+.progress-circle.is-complete .bar-doing {
+  opacity: 0;
+}
+
+/* 중앙 퍼센트 숫자 */
+.progress-percent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: 700;
+  color: #186c96;
+}
+.progress-info p:first-child {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #183a50;
+}
+
+.progress-info p:last-child {
+  font-size: 13px;
+  color: #6f8198;
+}
+
+.progress-todo-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.status-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+/* 데스크탑 화면(1025px 이상)에서만 hover 적용 */
+@media (min-width: 1025px) {
+  .status-btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* 뱃지별 배경 및 글자색 */
+.status-btn:nth-child(1) {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+.status-btn:nth-child(2) {
+  background-color: #82b9d9;
+  color: #fff;
+}
+.status-btn:nth-child(3) {
+  background-color: #4696c4;
+  color: #fff;
+}
+.status-btn:nth-child(4) {
+  background-color: #186c96;
+  color: #fff;
+}
+
+/* 툴바 */
+.toolbar {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.search-plus-filter {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid #d9edff;
+  border-radius: 15px;
+  padding: 12px 16px;
+  background-color: #fff;
+}
+
+/* 툴바 */
+.toolbar {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+/* 검색 + 필터 박스 */
+.search-plus-filter {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid #d9edff;
+  border-radius: 15px;
+  padding: 12px 16px;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+/* 검색 영역 */
+.search {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid #d9edff;
+  border-radius: 15px;
+  background-color: #f7fbff;
+  box-sizing: border-box;
+}
+.search svg {
+  flex-shrink: 0;
+}
+.vertical-bar::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 16px;
+  background-color: #e6f1fc;
+}
+.search-message {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #d9eaf9;
+  border-radius: 50px;
+  color: #6f8198;
+  font-size: 12px;
+  outline: none;
+  background-color: transparent;
+}
+
+/* 카테고리 필터 버튼 목록 */
+.category-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.category-filter li button {
+  border: none;
+  border-radius: 50px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.category-filter li:first-child button {
+  background: #39bdf4;
+  color: #fff;
+}
+.category-filter li ~ li button {
+  background: #f1f8fe;
+  color: #6f8198;
+}
+
+/* 우선순위 셀렉트 박스 */
+.priority-filter {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+}
+.priority-filter::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 24px;
+  background-color: #e6f1fc;
+}
+.priority-filter select {
+  padding: 6px 10px;
+  border: 1px solid #d9edff;
+  border-radius: 8px;
+  color: #6f8198;
+  font-size: 13px;
+  background-color: #fff;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+/* 새 할 일 버튼 */
+.add-todo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 140px;
+  max-width: 180px;
+  min-height: 48px;
+  border: none;
+  border-radius: 15px;
+  background-color: #ffe14a;
+  color: #183a50;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.add-new-todo-icon::before {
+  content: "+";
+  display: block;
+}
+
+/* 태블릿 */
+@media (min-width: 769px) {
+  .search {
+    max-width: 280px;
+  }
+  .priority-filter::before {
+    display: none;
+  }
+  .add-todo-btn {
+    max-width: 100%;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  h1 {
+    display: flex;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2592c5;
+  }
+  .useful_info {
+    background-color: #82c5ee;
+    border-radius: 20px;
+    padding: 20px 20px 4px 20px;
+  }
+  .sidebar {
+    order: 2;
+    width: 100%;
+    padding: 0 15px 20px 15px;
+    --side_bg: none;
+  }
+  .side_bar {
+    border-radius: 20px;
+  }
+  .side_card {
+    margin-bottom: 16px;
+  }
+  .side_cloud {
+    display: none;
+  }
+  .side_logo {
+    display: none;
+  }
+  main {
+    order: 1;
+    padding: 24px 16px;
+  }
+  .trip-header {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 18px;
+  }
+  .only-mobile-show-logo {
+    display: inline-block;
+    align-items: center;
+    order: 1;
+  }
+  .only-mobile-show-logo svg {
+    width: 140px;
+    height: auto;
+  }
+
+  .only-mobile-show-logo .mobile-logo-light {
+    display: block;
+  }
+  .only-mobile-show-logo .mobile-logo-dark {
+    display: none;
+  }
+  #themeBtn {
+    order: 2;
+    margin-left: auto;
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    padding: 25px 15px;
+  }
+  .progress-todo-status {
+    /* width: 100%;
+    flex-wrap: nowrap;
+    grid-area: 6px; */
+  }
+
+  .trip-info {
+    order: 3;
+    width: 100%;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .search-plus-filter {
+    padding: 20px 16px;
+  }
+
+  .add-todo-btn {
+    max-width: 100%;
+  }
+  .priority-filter::before {
+    display: none;
+  }
+}
+
+/* taskbar */
+/* 기본 설정 */
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+} */
+
+/* 사이드바 공간
+.main_content {
+  margin-left: 260px;
+  padding: 48px 35px;
+} */
+
+/* 전체 */
+.todo_container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* 리스트 영역 */
+.todo_column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 헤더 */
+.todo_header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  height: 30px;
+}
+
+/* 헤더 아이콘 */
+.todo_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+
+/* 헤더 타이틀 */
+.todo_header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0e294a;
+}
+
+/* 헤더 숫자 */
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* 할 일 */
+.pending_icon {
+  color: #0ea5e9;
+}
+
+.pending_count {
+  color: #0ea5e9;
+  background-color: #e0f3ff;
+}
+
+.pending_list {
+  background-color: #d7efff;
+  border: 2px solid #98daf7;
+}
+
+/* 진행 중 */
+.progress_icon {
+  color: #f59e0b;
+}
+
+.progress_count {
+  color: #f59e0b;
+  background-color: #fff4c9;
+}
+
+.progress_list {
+  background-color: #fff8de;
+  border: 2px solid #f7e7a9;
+}
+
+/* 완료 */
+.completed_icon {
+  color: #10b981;
+}
+
+.completed_count {
+  color: #10b981;
+  background-color: #d3fbe8;
+}
+
+.completed_list {
+  background-color: #effff7;
+  border: 2px solid #b7e1cc;
+}
+
+/* 리스트 박스 */
+.todo_list {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 200px;
+  max-height: 60vh;
+  padding: 14px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+/* 빈 리스트 */
+.todo_list .empty_message {
+  margin: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: #91abc7;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* 내용 작성된 카드 */
+/* 카드 기본 설정 */
+.task_card {
+  width: 100%;
+  flex-shrink: 0;
+  position: relative;
+  background-color: #ffffff;
+  border: 2px solid;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.task_card::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 2px solid var(--ticket-border);
+  background-color: var(--ticket-bg);
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.task_card::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 2px solid var(--ticket-border);
+  background-color: var(--ticket-bg);
+  border-radius: 50%;
+  z-index: 3;
+}
+
+/* 작성 예정 */
+.pending_list .task_card {
+  --ticket-border: #0ea5e9;
+  --ticket-bg: #d7efff;
+  border-color: #0ea5e9;
+}
+
+/* 작성 중 */
+.progress_list .task_card {
+  --ticket-border: #f59e0b;
+  --ticket-bg: #fff8de;
+  border-color: #f59e0b;
+}
+
+/* 완료 */
+.completed_list .task_card {
+  --ticket-border: #10b981;
+  --ticket-bg: #effff7;
+  border-color: #10b981;
+}
+
+/* 카드 상단 */
+.task_top {
+  padding: 9px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pending_list .task_top {
+  border-bottom: 1px dashed #0ea5e9;
+}
+
+.progress_list .task_top {
+  border-bottom: 1px dashed #f59e0b;
+}
+
+.completed_list .task_top {
+  border-bottom: 1px dashed #10b981;
+}
+
+.task_tags {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* 카테고리, 우선순위 태그 */
+.category_tag,
+.priority_tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* 카테고리 태그 */
+/* 교통·이동 */
+.category_transport {
+  background-color: #f9e9ff;
+  border: 1px solid #d49ce9;
+  color: #975eab;
+}
+
+/* 숙소 */
+.category_accommodation {
+  background-color: #e9f7ff;
+  border: 1px solid #bde9fe;
+  color: #1687b8;
+}
+
+/* 여행 일정 */
+.category_itinerary {
+  background-color: #ffefe9;
+  border: 1px solid #ffb99f;
+  color: #ad7662;
+}
+
+/* 준비물 */
+.category_supplies {
+  background-color: #edffe9;
+  border: 1px solid #9acf8f;
+  color: #74a669;
+}
+
+/* 우선순위 태그 */
+/* 낮음 */
+.priority_low {
+  background-color: #e7fcf3;
+  border: 1px solid #8decc3;
+  color: #0aa676;
+}
+
+/* 보통 */
+.priority_medium {
+  background-color: #fff8dc;
+  border: 1px solid #f7e7a9;
+  color: #cfa400;
+}
+
+/* 높음 */
+.priority_high {
+  background-color: #fcecef;
+  border: 1px solid #c06b76;
+  color: #ae3f4d;
+}
+
+/* 수정, 삭제 버튼 */
+/* 기본 설정 */
+.task_actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.edit_button,
+.delete_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* 수정 버튼 */
+.edit_button {
+  color: #526d86;
+}
+
+/* 삭제 버튼 */
+.delete_button {
+  color: #526d86;
+}
+
+.task_actions svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 카드 컨텐츠 */
+.task_content {
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task_title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0b2c4f;
+}
+
+/* 체크리스트 */
+.task_checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.task_checklist label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #7a8fa6;
+  cursor: pointer;
+}
+
+.task_checklist input:checked + span {
+  color: #a0b2c3;
+  text-decoration: line-through;
+}
+
+/* 카드 하단 */
+.task_bottom {
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pending_list .task_bottom {
+  border-top: 1px solid #0ea5e9;
+}
+
+.progress_list .task_bottom {
+  border-top: 1px solid #f59e0b;
+}
+
+.completed_list .task_bottom {
+  border-top: 1px solid #10b981;
+}
+
+/* 완료예정일, 디데이 태그 */
+.deadline_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 완료예정일, 디데이 */
+.task_date,
+.dday_text {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* 디데이7 */
+.dday_7 {
+  background-color: #f7e9fe;
+  color: #772e9c;
+}
+
+/* 디데이 6 */
+.dday_6 {
+  background-color: #ddf6fa;
+  color: #3a7179;
+}
+
+/* 디데이 5 */
+.dday_5 {
+  background-color: #e4f4e8;
+  color: #4e7959;
+}
+
+/* 디데이 4 */
+.dday_4 {
+  background-color: #fbf5c0;
+  color: #736f48;
+}
+
+/* 디데이 3 */
+.dday_3 {
+  background-color: #feddac;
+  color: #746246;
+}
+
+/* 디데이 2 */
+.dday_2 {
+  background-color: #fea722;
+  color: #fff1db;
+}
+
+/* 디데이 1 */
+.dday_1 {
+  background-color: #fe703e;
+  color: #ffede7;
+}
+
+/* 디데이 */
+.dday_0 {
+  background-color: #f44432;
+  color: #fff1f0;
+}
+
+/* 진행상태 */
+.task_status {
+  font-size: 10px;
+  font-weight: 600;
+  color: #2b4a6a;
+}
+
+/* 모바일 목록 버튼 */
+.mobile_todo_tabs {
+  display: none;
+}
+
+/* taskbar 모바일 반응형(768px 미만) */
+@media screen and (max-width: 767px) {
+  /* 전체 */
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* 사이드바 제거
+  .main_content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 20px 20px;
+  } */
+
+  /* 모바일 목록 버튼 */
+  .mobile_todo_tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    width: 225px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  /* 비활성 버튼 */
+  .mobile_tab {
+    width: 100%;
+    min-width: 0;
+    padding: 5px 5px;
+    border: 1px solid #c8cdd1;
+    border-radius: 50px;
+    background-color: #ffffff;
+    color: #c8cdd1;
+  }
+
+  /* 기본 활성 버튼 - 할 일 */
+  .mobile_tab[data-tab="pending"] {
+    background-color: #0ea5e9;
+    color: #ffffff;
+  }
+
+  /* 활성 버튼 - 진행 중 */
+  .mobile_tab.is-active[data-tab="progress"] {
+    background-color: #f59e0b;
+    color: #ffffff;
+  }
+
+  /* 활성 버튼 - 완료 */
+  .mobile_tab.is-active[data-tab="completed"] {
+    background-color: #10b981;
+    color: #ffffff;
+  }
+
+  /* 리스트 */
+  .todo_container {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    padding: 30px 0;
+    border-bottom: 1px dashed #91ccff;
+  }
+
+  /* 기본 활성 리스트 */
+  .todo_container .pending_column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 기본 비활성 리스트 */
+  .todo_container .progress_column,
+  .todo_container .completed_column {
+    display: none;
+  }
+
+  .todo_container .todo_column.is-active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .todo_column {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  /* 선택한 목록만 표시 */
+  .todo_column .mobile_active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .todo_list {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 200px;
+    max-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 카드 기본 설정 */
+  .task_card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 0;
+  }
+
+  /* 카드 상단 */
+  .task_top {
+    padding: 8px 12px;
+  }
+
+  .category_tag,
+  .priority_tag {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+
+  .task_actions {
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .edit_button,
+  .delete_button {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* 카드 컨텐츠 */
+  .task_title {
+    width: 100%;
+    min-width: 0;
+    font-size: 17px;
+    word-break: keep-all;
+    overflow: anywhere;
+  }
+
+  /* 체크리스트 */
+  .task_checklist label {
+    min-width: 0;
+    gap: 6px;
+    font-size: 15px;
+    word-break: keep-all;
+    overflow: anywhere;
+  }
+
+  .task_checklist input {
+    flex-shrink: 0;
+  }
+
+  /* 카드 하단 */
+  .task_bottom {
+    padding: 8px 12px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .deadline_tag {
+    gap: 4px;
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+
+  .task_date,
+  .dday_text {
+    font-size: 10px;
+  }
+
+  .task_status {
+    max-width: 110px;
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  /* 빈 리스트 */
+  .todo_list .empty_message {
+    font-size: 14px;
+  }
+}
