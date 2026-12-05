@@ -4,13 +4,48 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>캐리어싸</title>
+    <link rel="stylesheet" href="reset.css" />
     <link rel="stylesheet" href="taskbar.css" />
   </head>
+
   <body>
     <main class="main_content">
+      <!-- 모바일 목록 선택 버튼 -->
+      <div class="mobile_todo_tabs" role="tablist">
+        <button
+          type="button"
+          class="mobile_tab active"
+          data-tab="pending"
+          role="tab"
+          aria-selected="true"
+        >
+          할 일
+        </button>
+
+        <button
+          type="button"
+          class="mobile_tab"
+          data-tab="progress"
+          role="tab"
+          aria-selected="false"
+        >
+          진행 중
+        </button>
+
+        <button
+          type="button"
+          class="mobile_tab"
+          data-tab="completed"
+          role="tab"
+          aria-selected="false"
+        >
+          완료
+        </button>
+      </div>
+
       <section class="todo_container">
         <!-- 할 일 -->
-        <div class="todo_column">
+        <div class="todo_column pending_column">
           <div class="todo_header">
             <span class="todo_icon pending_icon">
               <svg
@@ -39,7 +74,7 @@
         </div>
 
         <!-- 진행 중 -->
-        <div class="todo_column">
+        <div class="todo_column progress_column">
           <div class="todo_header">
             <span class="todo_icon progress_icon">
               <svg
@@ -75,7 +110,7 @@
         </div>
 
         <!-- 완료 -->
-        <div class="todo_column">
+        <div class="todo_column completed_column">
           <div class="todo_header">
             <span class="todo_icon completed_icon">
               <svg
