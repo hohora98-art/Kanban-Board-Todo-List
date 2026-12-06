@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const statusNames = {
     pending: "할 일",
-    progress: "작성 중",
+    progress: "진행 중",
     done: "완료",
   };
 
@@ -351,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </option>
 
             <option value="progress" ${task.status === "progress" ? "selected" : ""}>
-              작성 중
+              진행 중
             </option>
 
             <option value="done" ${task.status === "done" ? "selected" : ""}>
@@ -541,7 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
           진행 상태
           <select name="status">
             <option value="pending">할 일</option>
-            <option value="progress">작성 중</option>
+            <option value="progress">진행 중</option>
             <option value="done">완료</option>
           </select>
         </label>
