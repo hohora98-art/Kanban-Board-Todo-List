@@ -1,0 +1,291 @@
+:root {
+  /* 두 모드에서 유지되는 색상 */
+  --color-white: #ffffff;
+  --color-brand-blue: #5dabdc;
+  --color-brand-gold: #e4b42a;
+  --color-action-bg: #ffe14a;
+  --color-action-text: #183a50;
+  --color-action-icon: #172c38;
+  --color-progress-ring: #83bcd3;
+  --color-progress-todo-bg: #83bcd3;
+  --color-progress-todo-text: #183452;
+  --color-date: #2389c1;
+  --color-on-button: #ffffff;
+}
+
+/* 기본: 라이트모드 */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  /* 배경 */
+  --color-bg: #f3f8ff;
+  --color-surface: #fffefc;
+  --color-card: #ffffff;
+  --color-surface-soft: #edf2f6;
+  --color-info-panel: #82c5ee;
+  /* 텍스트 */
+  --color-text: #183452;
+  --color-text-muted: #526d86;
+  --color-card-title: #0b2c4f;
+  --color-card-description: #7a8fa6;
+  --color-placeholder: #91abc7;
+  /* 테두리·구분선 */
+  --color-border: #d6e3ec;
+  --color-divider: #e1f0fd;
+  /* 강조·버튼 */
+  --color-primary: #176f98;
+  --color-button-bg: #176f98;
+  --color-progress-doing-bg: #388fb6;
+  --color-progress-done-bg: #176f98;
+  /* 검색·필터 */
+  --color-search-border: #d9edff;
+  --color-filter-bg: #f7fbff;
+  --color-filter-border: #d9eaf9;
+  --color-filter-text: #7d8da2;
+  --color-filter-chip-bg: #f1f8fe;
+  --color-filter-chip-text: #6f8198;
+  --color-filter-selected-bg: #39bdf4;
+  /* 여행지 표시 */
+  --color-destination-bg: #ffed8e;
+  --color-destination-text: #3a482e;
+  --color-destination-icon: #4f4c26;
+  /* 할 일 보드·카테고리 */
+  --color-board-bg: #d7efff;
+  --color-ticket-border: #0ea5e9;
+  --color-category-bg: #e9f7ff;
+  --color-category-text: #1687b8;
+  --color-category-border: #bde9fe;
+  /* 배지 */
+  --color-badge-high-bg: #ddf6fa;
+  --color-badge-high-text: #404455;
+  --color-badge-low-bg: #e7fcf3;
+  --color-badge-low-text: #0aa676;
+  --color-badge-low-border: #8decc3;
+}
+
+/* 다크모드 */
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* 배경 */
+  --color-bg: #0f1c2a;
+  --color-surface: #172838;
+  --color-card: #172838;
+  --color-surface-soft: #1e3346;
+  --color-info-panel: #122231;
+  /* 텍스트 */
+  --color-text: #e8f0f7;
+  --color-text-muted: #a7bed0;
+  --color-card-title: #e8f0f7;
+  --color-card-description: #a7bed0;
+  --color-placeholder: #a7bed0;
+  /* 테두리·구분선 */
+  --color-border: #375065;
+  --color-divider: #375065;
+  /* 강조·버튼 */
+  --color-primary: #7cc7e7;
+  --color-button-bg: #236d90;
+  --color-progress-doing-bg: #226784;
+  --color-progress-done-bg: #236d90;
+  /* 검색·필터 */
+  --color-search-border: #375065;
+  --color-filter-bg: #1e3346;
+  --color-filter-border: #375065;
+  --color-filter-text: #a7bed0;
+  --color-filter-chip-bg: #1e3346;
+  --color-filter-chip-text: #a7bed0;
+  --color-filter-selected-bg: #236d90;
+  /* 여행지 표시 */
+  --color-destination-bg: #393323;
+  --color-destination-text: #7dcdf3;
+  --color-destination-icon: #7dcdf3;
+  /* 할 일 보드·카테고리 */
+  --color-board-bg: #122231;
+  --color-ticket-border: #236d90;
+  --color-category-bg: #1e3346;
+  --color-category-text: #7cc7e7;
+  --color-category-border: #375065;
+  /* 배지 */
+  --color-badge-high-bg: #452a37;
+  --color-badge-high-text: #ff9fab;
+  --color-badge-low-bg: #173d35;
+  --color-badge-low-text: #6ee7b7;
+  --color-badge-low-border: #6ee7b7;
+}
+
+:root {
+  /* 테마가 바뀌어도 유지되는 색 */
+  --color-button-save-bg: #078bcc;
+  --color-button-save-text: #f1f7ff;
+  --color-button-danger-bg: #c85a50;
+  --color-button-danger-text: #f1f7ff;
+  --color-checklist-check: #28b9f2;
+  --color-status-label: #7da1ba;
+  --color-country-badge-bg: #e6f3fb;
+  --color-country-badge-text: #0077aa;
+  --color-country-radio-selected-bg: #0077aa;
+  --color-country-radio-check: #ffffff;
+  --color-country-radio-border: #8aaabc;
+  /* 공통 모달 · 입력창 · 버튼 */
+  --color-modal-bg: #ffffff;
+  --color-modal-border: #82c5ee;
+  --color-modal-title: #078bcc;
+  --color-modal-close: #526d86;
+  --color-field-bg: #eff8ff;
+  --color-field-text: #183452;
+  --color-text-strong: #17354d;
+  --color-text-muted: #526d86;
+  --color-button-border: #c9dded;
+  --color-button-cancel-bg: #fffefc;
+  /* 새 할 일 추가 */
+  --color-task-title-icon: #0ea5e9;
+  --color-task-select-icon: #244d76;
+  --color-task-checklist-text: #9aaac1;
+  --color-task-checklist-remove-bg: #fffefc;
+  --color-task-button-delete-bg: #c9edff;
+  --color-status-todo-dot: #078bcc;
+  --color-status-in-progress-dot: #ffe14a;
+  --color-status-done-dot: #7de2be;
+  --color-priority-low-dot: var(--color-status-done-dot);
+  --color-priority-medium-dot: var(--color-status-in-progress-dot);
+  --color-priority-high-dot: #f15a6b;
+  /* 여행 날짜 설정 */
+  --color-date-modal-bg: #fffefc;
+  --color-date-border: #c9dded;
+  --color-date-text: var(--color-field-text);
+  --color-date-text-muted: #526d86;
+  --color-date-range-bg: #def3ff;
+  --color-date-summary-bg: var(--color-date-range-bg);
+  --color-date-summary-text: #285fa3;
+  --color-date-selected-bg: #1762dc;
+  --color-date-selected-text: #ffffff;
+  --color-date-apply-bg: var(--color-date-selected-bg);
+  --color-date-apply-text: #f1f7ff;
+  --color-date-cancel-bg: #ffffff;
+  /* 여행 국가 선택 */
+  --color-country-card-bg: #f7fbfe;
+  --color-country-card-border: #cce3f0;
+  --color-country-label: #516f84;
+  --color-country-selection-count: #516f84;
+  --color-country-separator: #516f84;
+  --color-country-radio-bg: #fffefc;
+  --color-destination-chip-bg: #ffed8e;
+  --color-destination-chip-text: #3a482e;
+  --color-destination-chip-icon: #3a482e;
+  /* 삭제 확인 */
+  --color-delete-modal-border: var(--color-modal-border);
+  --color-delete-warning-bg: #fff0eb;
+  --color-delete-warning-icon: #c85a50;
+  --color-delete-description: #71788d;
+  --color-delete-cancel-bg: #ffffff;
+  --color-delete-cancel-border: #e6e9f1;
+}
+
+:root[data-theme="dark"] {
+  /* 공통 모달 · 입력창 · 버튼 */
+  --color-modal-bg: #172838;
+  --color-modal-border: #326b8d;
+  --color-modal-title: #326b8d;
+  --color-modal-close: #326b8d;
+  --color-field-bg: #0c172a;
+  --color-field-text: #f1f7ff;
+  --color-text-strong: #f1f7ff;
+  --color-text-muted: #7da1ba;
+  --color-button-border: #36506e;
+  --color-button-cancel-bg: #14243c;
+  /* 새 할 일 추가 */
+  --color-task-title-icon: #326b8d;
+  --color-task-select-icon: #326b8d;
+  --color-task-checklist-text: #7da1ba;
+  --color-task-checklist-remove-bg: #36506e;
+  --color-task-button-delete-bg: #36506e;
+  --color-status-todo-dot: #4786a5;
+  --color-status-in-progress-dot: #544422;
+  --color-status-done-dot: #1d4e45;
+  --color-priority-high-dot: #812b3e;
+  /* 여행 날짜 설정 */
+  --color-date-modal-bg: #14243c;
+  --color-date-border: #36506e;
+  --color-date-text-muted: #b3c9e3;
+  --color-date-range-bg: #203e5b;
+  --color-date-summary-text: #9bd4ff;
+  --color-date-selected-bg: #91ccff;
+  --color-date-selected-text: #102b51;
+  --color-date-apply-text: #102b51;
+  --color-date-cancel-bg: #14243c;
+  /* 여행 국가 선택 */
+  --color-country-card-bg: #0c172a;
+  --color-country-card-border: #326b8d;
+  --color-country-label: #f1f7ff;
+  --color-country-selection-count: #7da1ba;
+  --color-country-radio-bg: #36506e;
+  --color-destination-chip-bg: #393323;
+  --color-destination-chip-text: #e8f0f7;
+  --color-destination-chip-icon: #7dcdf3;
+  /* 삭제 확인 */
+  --color-delete-modal-border: #37536b;
+  --color-delete-warning-bg: #432b35;
+  --color-delete-warning-icon: #ff929d;
+  --color-delete-description: #7da1ba;
+  --color-delete-cancel-bg: #172838;
+  --color-delete-cancel-border: #37536b;
+}
+
+/* 태그 색 */
+:root {
+  --color-tag-schedule-bg: #ffefe9;
+  --color-tag-schedule-border: #ffb99f;
+  --color-tag-schedule-text: #ad7662;
+  --color-tag-supplies-bg: #edffe9;
+  --color-tag-supplies-border: #9acf8f;
+  --color-tag-supplies-text: #74a669;
+  --color-tag-high-bg: #fcecef;
+  --color-tag-high-border: #c06b76;
+  --color-tag-high-text: #ae3f4d;
+}
+
+:root[data-theme="dark"] {
+  --color-tag-transport-bg: #343554;
+  --color-tag-transport-border: #c5b3ed;
+  --color-tag-transport-text: #c5b3ed;
+  --color-tag-schedule-bg: #423341;
+  --color-tag-schedule-border: #f4bc94;
+  --color-tag-schedule-text: #f4bc94;
+  --color-tag-supplies-bg: #14243c;
+  --color-tag-supplies-border: #a7dfcd;
+  --color-tag-supplies-text: #a7dfcd;
+  --color-tag-high-bg: var(--color-badge-high-bg);
+  --color-tag-high-border: var(--color-badge-high-text);
+  --color-tag-high-text: var(--color-badge-high-text);
+}
+
+:root[data-theme="dark"] .modal_detailed-view__badge--transport {
+  border-color: var(--color-tag-transport-border);
+  background-color: var(--color-tag-transport-bg);
+  color: var(--color-tag-transport-text);
+}
+
+.modal_detailed-view__badge--schedule {
+  border-color: var(--color-tag-schedule-border);
+  background-color: var(--color-tag-schedule-bg);
+  color: var(--color-tag-schedule-text);
+}
+
+.modal_detailed-view__badge--supplies {
+  border-color: var(--color-tag-supplies-border);
+  background-color: var(--color-tag-supplies-bg);
+  color: var(--color-tag-supplies-text);
+}
+
+.modal_detailed-view__badge--high {
+  border: 1px solid var(--color-tag-high-border);
+  background-color: var(--color-tag-high-bg);
+  color: var(--color-tag-high-text);
+}
+
+:root[data-theme="dark"] .right_icon {
+  display: none;
+}
+
+:root[data-theme="dark"] .dark_icon {
+  display: inline;
+}
