@@ -529,10 +529,6 @@ main {
   background-color: #f7fbff;
   box-sizing: border-box;
 }
-/* 검색창 포커스 시 바깥 박스 강조 */
-.search:focus-within {
-  border: 2px solid #183a50;
-}
 .search svg {
   flex-shrink: 0;
 }
