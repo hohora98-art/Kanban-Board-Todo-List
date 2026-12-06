@@ -648,9 +648,6 @@ main {
 
 /* 태블릿 */
 @media (min-width: 769px) {
-  /* .search {
-    max-width: 280px;
-  } */
   .priority-filter::before {
     display: none;
   }
@@ -727,11 +724,6 @@ main {
     align-items: center;
     padding: 25px 15px;
   }
-  /* .progress-todo-status {
-    width: 100%;
-    flex-wrap: nowrap;
-    grid-area: 6px;
-  } */
 
   .trip-info {
     order: 3;
@@ -752,19 +744,6 @@ main {
 }
 
 /* taskbar */
-/* 기본 설정 */
-/* * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-} */
-
-/* 사이드바 공간
-.main_content {
-  margin-left: 260px;
-  padding: 48px 35px;
-} */
-
 /* 전체 */
 .todo_container {
   display: grid;
@@ -931,14 +910,14 @@ main {
   z-index: 3;
 }
 
-/* 작성 예정 */
+/* 할 일 */
 .pending_list .task_card {
   --ticket-border: #0ea5e9;
   --ticket-bg: #d7efff;
   border-color: #0ea5e9;
 }
 
-/* 작성 중 */
+/* 진행 중 */
 .progress_list .task_card {
   --ticket-border: #f59e0b;
   --ticket-bg: #fff8de;
@@ -1219,15 +1198,6 @@ main {
     overflow-x: hidden;
   }
 
-  /* 사이드바 제거
-  .main_content {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    margin-left: 0;
-    padding: 20px 20px;
-  } */
-
   /* 모바일 목록 버튼 */
   .mobile_todo_tabs {
     display: grid;
@@ -1418,40 +1388,6 @@ main {
   position: relative;
 }
 
-/* 국가 / 날짜 선택 모달 */
-.modal_kr,
-.modal_day {
-  display: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 1000;
-}
-
-/* ==========================================
-   2. 할 일 추가 모달 배경
-========================================== */
-
-.task-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.task-modal-backdrop .modal_add {
-  display: block;
-  position: relative;
-  z-index: 2001;
-  width: min(100%, 560px);
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
 /* ==========================================
    3. 체크리스트 추가 버튼
 ========================================== */
@@ -1475,21 +1411,6 @@ main {
 }
 
 /* ==========================================
-   4. 여행 날짜 선택 표시
-========================================== */
-
-.modal_day__date.selected {
-  background: #2389c1;
-  color: #ffffff;
-  border-radius: 50%;
-}
-
-.modal_day__date.selected-range {
-  background: #e5f4ff;
-  color: #2389c1;
-}
-
-/* ==========================================
    할 일 추가 / 수정 모달
 ========================================== */
 
@@ -1503,6 +1424,7 @@ main {
   background-color: #ffffff;
   color: #0e294a;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
 }
 
 .task_modal::backdrop {
@@ -1680,11 +1602,6 @@ main {
   .modal_footer {
     padding-left: 18px;
     padding-right: 18px;
-  }
-
-  .modal_kr,
-  .modal_day {
-    max-width: calc(100vw - 30px);
   }
 
   .task-modal-backdrop {

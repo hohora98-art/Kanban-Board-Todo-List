@@ -441,19 +441,7 @@
                       />
                     </svg>
 
-                    <!-- <img
-                      class="right_icon"
-                      src="./image/icon/icon-globe.svg"
-                      alt=""
-                      width="21"
-                    />
-                    <img
-                      class="dark_icon"
-                      src="./image/icon/icon-globe-dark.svg"
-                      alt=""
-                      width="21"
-                    /> -->
-                    여행 국가 선택
+                    <!-- 여행 국가 선택 -->
                   </h2>
                   <p class="country-select-dropdown__desc">
                     여행할 국가를 한 곳 선택해 주세요.
@@ -1426,7 +1414,7 @@
                 type="search"
                 class="search-message"
                 aria-label="할 일 검색"
-                placeholder="어디로 여행 가시나요?"
+                placeholder="할 일 제목 또는 상세 내용을 검색하세요."
               />
               <button
                 type="button"
@@ -1492,8 +1480,41 @@
 
         <section class="main_content">
           <section class="todo_container">
+            <!-- 모바일 목록 선택 버튼 -->
+            <div class="mobile_todo_tabs" role="tablist">
+              <button
+                type="button"
+                class="mobile_tab active"
+                data-tab="pending"
+                role="tab"
+                aria-selected="true"
+              >
+                할 일
+              </button>
+
+              <button
+                type="button"
+                class="mobile_tab"
+                data-tab="progress"
+                role="tab"
+                aria-selected="false"
+              >
+                진행 중
+              </button>
+
+              <button
+                type="button"
+                class="mobile_tab"
+                data-tab="done"
+                role="tab"
+                aria-selected="false"
+              >
+                완료
+              </button>
+            </div>
+
             <!-- 할 일 -->
-            <div class="todo_column pending_column">
+            <div class="todo_column pending_column active">
               <div class="todo_header">
                 <span class="todo_icon pending_icon">
                   <svg
@@ -1516,39 +1537,6 @@
                 <span class="count pending_count">0</span>
               </div>
 
-              <!-- 모바일 목록 선택 버튼 -->
-              <div class="mobile_todo_tabs" role="tablist">
-                <button
-                  type="button"
-                  class="mobile_tab active"
-                  data-tab="pending"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  할 일
-                </button>
-
-                <button
-                  type="button"
-                  class="mobile_tab"
-                  data-tab="progress"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  진행 중
-                </button>
-
-                <button
-                  type="button"
-                  class="mobile_tab"
-                  data-tab="done"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  완료
-                </button>
-              </div>
-              <!-- 할 일 목록 패널-->
               <div
                 class="todo_list pending_list"
                 id="pendingList"
@@ -1556,25 +1544,6 @@
                 aria-labelledby="tab-pending"
               >
                 <!-- 현재 할 일 카드들 -->
-              </div>
-              <div
-                class="todo_list progress_list"
-                id="progressList"
-                role="tabpanel"
-                aria-labelledby="tab-progress"
-              >
-                <!-- 진행 중 카드들 -->
-              </div>
-              <div
-                class="todo_list completed_list"
-                id="completedList"
-                role="tabpanel"
-                aria-labelledby="tab-completed"
-              >
-                <p class="empty_message">완료된 할 일이 없습니다.</p>
-              </div>
-              <div class="todo_list pending_list" id="pendingList_first">
-                <p class="empty_message">작성된 할 일이 없습니다.</p>
               </div>
             </div>
 
@@ -1609,40 +1578,12 @@
                 <span class="count progress_count">0</span>
               </div>
 
-              <!-- 모바일 목록 선택 버튼 -->
-              <div class="mobile_todo_tabs" role="tablist">
-                <button
-                  type="button"
-                  class="mobile_tab active"
-                  data-tab="pending"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  할 일
-                </button>
-
-                <button
-                  type="button"
-                  class="mobile_tab"
-                  data-tab="progress"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  진행 중
-                </button>
-
-                <button
-                  type="button"
-                  class="mobile_tab"
-                  data-tab="done"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  완료
-                </button>
-              </div>
-
-              <div class="todo_list progress_list" id="progressList">
+              <div
+                class="todo_list progress_list"
+                id="progressList"
+                role="tabpanel"
+                aria-labelledby="tab-progress"
+              >
                 <p class="empty_message">진행 중인 할 일이 없습니다.</p>
               </div>
             </div>
@@ -1678,40 +1619,12 @@
                 <span class="count completed_count">0</span>
               </div>
 
-              <!-- 모바일 목록 선택 버튼 -->
-              <div class="mobile_todo_tabs" role="tablist">
-                <button
-                  type="button"
-                  class="mobile_tab active"
-                  data-tab="pending"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  할 일
-                </button>
-
-                <button
-                  type="button"
-                  class="mobile_tab"
-                  data-tab="progress"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  진행 중
-                </button>
-
-                <button
-                  type="button"
-                  class="mobile_tab"
-                  data-tab="done"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  완료
-                </button>
-              </div>
-
-              <div class="todo_list completed_list" id="completedList">
+              <div
+                class="todo_list completed_list"
+                id="completedList"
+                role="tabpanel"
+                aria-labelledby="tab-completed"
+              >
                 <p class="empty_message">완료된 할 일이 없습니다.</p>
               </div>
             </div>
