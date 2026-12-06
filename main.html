@@ -606,6 +606,35 @@
                 aria-label="할 일 검색"
                 placeholder="할 일 제목 또는 상세 내용을 검색하세요."
               />
+              <button
+                type="button"
+                class="search_btn"
+                id="searchBtn"
+                aria-label="여행지 검색"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7.59645 4.60438C7.59645 6.25712 6.25663 7.59694 4.60389 7.59694C2.95114 7.59694 1.61133 6.25712 1.61133 4.60438C1.61133 2.95163 2.95114 1.61182 4.60389 1.61182C6.25663 1.61182 7.59645 2.95163 7.59645 4.60438Z"
+                    stroke-width="1.62375"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="white"
+                  />
+                  <path
+                    d="M6.90625 6.90625L9.66861 9.66861"
+                    stroke-width="1.62375"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="white"
+                  />
+                </svg>
+              </button>
             </div>
 
             <!-- 카테고리 필터 -->
@@ -628,7 +657,7 @@
               <select aria-label="우선순위 선택" id="priority-select">
                 <option value="all">전체 우선순위</option>
                 <option value="high">높음</option>
-                <option value="middle">중간</option>
+                <option value="middle">보통</option>
                 <option value="low">낮음</option>
               </select>
             </div>
@@ -694,7 +723,7 @@
                 <button
                   type="button"
                   class="mobile_tab"
-                  data-tab="completed"
+                  data-tab="done"
                   role="tab"
                   aria-selected="false"
                   aria-controls="completedList"
@@ -764,7 +793,40 @@
                 <span class="count progress_count">0</span>
               </div>
 
-              <div class="todo_list progress_list" id="progressList_ing">
+              <!-- 모바일 목록 선택 버튼 -->
+              <div class="mobile_todo_tabs" role="tablist">
+                <button
+                  type="button"
+                  class="mobile_tab active"
+                  data-tab="pending"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  할 일
+                </button>
+
+                <button
+                  type="button"
+                  class="mobile_tab"
+                  data-tab="progress"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  진행 중
+                </button>
+
+                <button
+                  type="button"
+                  class="mobile_tab"
+                  data-tab="done"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  완료
+                </button>
+              </div>
+
+              <div class="todo_list progress_list" id="progressList">
                 <p class="empty_message">진행 중인 할 일이 없습니다.</p>
               </div>
             </div>
@@ -800,7 +862,40 @@
                 <span class="count completed_count">0</span>
               </div>
 
-              <div class="todo_list completed_list" id="completedList_last">
+              <!-- 모바일 목록 선택 버튼 -->
+              <div class="mobile_todo_tabs" role="tablist">
+                <button
+                  type="button"
+                  class="mobile_tab active"
+                  data-tab="pending"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  할 일
+                </button>
+
+                <button
+                  type="button"
+                  class="mobile_tab"
+                  data-tab="progress"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  진행 중
+                </button>
+
+                <button
+                  type="button"
+                  class="mobile_tab"
+                  data-tab="done"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  완료
+                </button>
+              </div>
+
+              <div class="todo_list completed_list" id="completedList">
                 <p class="empty_message">완료된 할 일이 없습니다.</p>
               </div>
             </div>
@@ -808,5 +903,7 @@
         </div>
       </main>
     </div>
+
+    <script src="./js/main.js"></script>
   </body>
 </html>
