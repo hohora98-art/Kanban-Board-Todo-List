@@ -3,9 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>여행 할 일 목록</title>
+    <title>캐리어싸</title>
     <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+    <link rel="stylesheet" href="./css/dropdown.css" />
     <link rel="stylesheet" href="./css/main.css" />
+    <script src="./js/main.js" defer></script>
+    <script src="./js/dropdown.js" defer></script>
   </head>
 
   <body>
@@ -371,6 +375,7 @@
           </a>
 
           <div class="trip-info">
+            <!-- 나라/도시설정 -->
             <div class="trip-location">
               <button
                 type="button"
@@ -406,6 +411,194 @@
                 </span>
               </button>
             </div>
+            <!-- 국가 선택 드롭다운 옵션창 -->
+            <form class="country-select-dropdown">
+              <header class="country-select-dropdown__header">
+                <div class="country-select-dropdown__heading">
+                  <h2 class="country-select-dropdown__title">
+                    <svg
+                      class="right_icon"
+                      width="23"
+                      height="23"
+                      viewBox="0 0 23 23"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M21.8242 11.3252C21.8242 17.1242 17.1232 21.8252 11.3242 21.8252C5.52523 21.8252 0.824219 17.1242 0.824219 11.3252C0.824219 5.52621 5.52523 0.825195 11.3242 0.825195C17.1232 0.825195 21.8242 5.52621 21.8242 11.3252Z"
+                        stroke-width="1.65"
+                        stroke="#078BCC"
+                      />
+                      <path
+                        d="M15.9915 11.3252C15.9915 17.1242 13.9022 21.8252 11.3249 21.8252C8.74754 21.8252 6.6582 17.1242 6.6582 11.3252C6.6582 5.52621 8.74754 0.825195 11.3249 0.825195C13.9022 0.825195 15.9915 5.52621 15.9915 11.3252Z"
+                        stroke-width="1.65"
+                        stroke="#078BCC"
+                      />
+                      <path
+                        d="M0.824219 11.3252H21.8242"
+                        stroke-width="1.65"
+                        stroke="#078BCC"
+                      />
+                    </svg>
+
+                    <!-- <img
+                      class="right_icon"
+                      src="./image/icon/icon-globe.svg"
+                      alt=""
+                      width="21"
+                    />
+                    <img
+                      class="dark_icon"
+                      src="./image/icon/icon-globe-dark.svg"
+                      alt=""
+                      width="21"
+                    /> -->
+                    여행 국가 선택
+                  </h2>
+                  <p class="country-select-dropdown__desc">
+                    여행할 국가를 한 곳 선택해 주세요.
+                  </p>
+                </div>
+                <div class="country-select-dropdown__search">
+                  <img
+                    src="./image/icon/icon-plane-dark.svg"
+                    alt=""
+                    width="36"
+                  />
+                  <input
+                    class="country-select-dropdown__search-input"
+                    type="text"
+                    name="keyword"
+                    placeholder="어디로 여행가시나요?"
+                    aria-label="여행지 검색"
+                  />
+                  <button
+                    class="country-select-dropdown__search-button"
+                    type="button"
+                    aria-label="검색"
+                  >
+                    <img src="./image/icon/icon-search.svg" alt="" width="11" />
+                  </button>
+                </div>
+                <button
+                  class="country-select-dropdown__close"
+                  type="button"
+                  aria-label="닫기"
+                >
+                  <img
+                    class="right_icon"
+                    src="./image/icon/icon-close.svg"
+                    alt=""
+                    width="13"
+                  />
+                  <img
+                    class="dark_icon"
+                    src="./image/icon/icon-close-dark.svg"
+                    alt=""
+                    width="13"
+                  />
+                </button>
+              </header>
+
+              <div class="country-select-dropdown__body">
+                <p class="country-select-dropdown__current">
+                  현재 여행지
+                  <span class="country-select-dropdown__chip">
+                    <svg
+                      class="right-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M6.99935 1.16699C5.91638 1.16699 4.87777 1.5972 4.112 2.36297C3.34622 3.12875 2.91602 4.16736 2.91602 5.25033C2.91602 8.34199 6.99935 12.2503 6.99935 12.2503C6.99935 12.2503 11.0827 8.34199 11.0827 5.25033C11.0827 4.16736 10.6525 3.12875 9.8867 2.36297C9.12093 1.5972 8.08232 1.16699 6.99935 1.16699ZM6.99935 7.00033C6.53522 7.00033 6.0901 6.81595 5.76191 6.48776C5.43372 6.15957 5.24935 5.71445 5.24935 5.25033C5.24935 4.7862 5.43372 4.34108 5.76191 4.01289C6.0901 3.6847 6.53522 3.50033 6.99935 3.50033C7.46348 3.50033 7.9086 3.6847 8.23679 4.01289C8.56497 4.34108 8.74935 4.7862 8.74935 5.25033C8.74935 5.71445 8.56497 6.15957 8.23679 6.48776C7.9086 6.81595 7.46348 7.00033 6.99935 7.00033Z"
+                        fill="#3A482E"
+                      />
+                    </svg>
+
+                    <!-- <img
+                      class="right_icon"
+                      src="./image/icon/icon-pin.svg"
+                      alt=""
+                      width="14"
+                    />
+                    <img
+                      class="dark_icon"
+                      src="./image/icon/icon-pin-dark.svg"
+                      alt=""
+                      width="14"
+                    /> -->
+                    오사카 · 교토 JP
+                  </span>
+                </p>
+
+                <fieldset class="country-select-dropdown__countries">
+                  <legend class="country-select-dropdown__legend">
+                    국가
+                    <span class="country-select-dropdown__separator">·</span>
+                    <span class="country-select-dropdown__count">1개 선택</span>
+                  </legend>
+                  <div class="country-select-dropdown__list">
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="JP" checked />
+                      <span class="country-select-dropdown__code">JP</span>
+                      <span class="country-select-dropdown__name">일본</span>
+                    </label>
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="KR" />
+                      <span class="country-select-dropdown__code">KR</span>
+                      <span class="country-select-dropdown__name"
+                        >대한민국</span
+                      >
+                    </label>
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="TW" />
+                      <span class="country-select-dropdown__code">TW</span>
+                      <span class="country-select-dropdown__name">대만</span>
+                    </label>
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="VN" />
+                      <span class="country-select-dropdown__code">VN</span>
+                      <span class="country-select-dropdown__name">베트남</span>
+                    </label>
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="TH" />
+                      <span class="country-select-dropdown__code">TH</span>
+                      <span class="country-select-dropdown__name">태국</span>
+                    </label>
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="SG" />
+                      <span class="country-select-dropdown__code">SG</span>
+                      <span class="country-select-dropdown__name"
+                        >싱가포르</span
+                      >
+                    </label>
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="US" />
+                      <span class="country-select-dropdown__code">US</span>
+                      <span class="country-select-dropdown__name">미국</span>
+                    </label>
+                    <label class="country-select-dropdown__item">
+                      <input type="radio" name="country" value="FR" />
+                      <span class="country-select-dropdown__code">FR</span>
+                      <span class="country-select-dropdown__name">프랑스</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="country-select-dropdown__buttons">
+                <button class="commonbutton_ commonbutton_cancel" type="button">
+                  취소
+                </button>
+                <button class="commonbutton_ commonbutton_save" type="submit">
+                  저장
+                </button>
+              </div>
+            </form>
+            <!-- 여행 날짜 설정 -->
             <div class="select-travel-date">
               <button type="button" class="date-btn">
                 <svg
@@ -430,6 +623,635 @@
                 </svg>
                 <span>여행 날짜를 선택해주세요</span>
               </button>
+            </div>
+            <!-- 날짜 설정 드롭다운 옵션창 -->
+            <div class="travel-day-dropdown">
+              <header class="travel-day-dropdown__header">
+                <div class="travel-day-dropdown__title-row">
+                  <h2 class="travel-day-dropdown__title">여행 날짜 설정</h2>
+                  <button
+                    class="travel-day-dropdown__close"
+                    type="button"
+                    aria-label="닫기"
+                  >
+                    ×
+                  </button>
+                </div>
+                <p class="travel-day-dropdown__desc">언제 떠나실 예정인가요?</p>
+              </header>
+
+              <div class="travel-day-dropdown__inputs">
+                <div class="travel-day-dropdown__field">
+                  <label class="travel-day-dropdown__label" for="day-start"
+                    >출발일</label
+                  >
+                  <input
+                    class="travel-day-dropdown__input"
+                    type="text"
+                    id="day-start"
+                    value="2025.06.16 (월)"
+                    readonly
+                  />
+                </div>
+                <div class="travel-day-dropdown__field">
+                  <label class="travel-day-dropdown__label" for="day-end"
+                    >도착일</label
+                  >
+                  <input
+                    class="travel-day-dropdown__input"
+                    type="text"
+                    id="day-end"
+                    value="2025.06.20 (금)"
+                    readonly
+                  />
+                </div>
+              </div>
+
+              <div class="travel-day-dropdown__calendar">
+                <div class="travel-day-dropdown__months">
+                  <table class="travel-day-dropdown__month">
+                    <caption>
+                      2025년 6월
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">일</th>
+                        <th scope="col">월</th>
+                        <th scope="col">화</th>
+                        <th scope="col">수</th>
+                        <th scope="col">목</th>
+                        <th scope="col">금</th>
+                        <th scope="col">토</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            1
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            2
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            3
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            4
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            5
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            6
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            7
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            8
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            9
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            10
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            11
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            12
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            13
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            14
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            15
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date travel-day-dropdown__date--start"
+                            type="button"
+                          >
+                            16
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date travel-day-dropdown__date--range"
+                            type="button"
+                          >
+                            17
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date travel-day-dropdown__date--range"
+                            type="button"
+                          >
+                            18
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date travel-day-dropdown__date--range"
+                            type="button"
+                          >
+                            19
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date travel-day-dropdown__date--end"
+                            type="button"
+                          >
+                            20
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            21
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            22
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            23
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            24
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            25
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            26
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            27
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            28
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            29
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            30
+                          </button>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <table class="travel-day-dropdown__month">
+                    <caption>
+                      2025년 7월
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">일</th>
+                        <th scope="col">월</th>
+                        <th scope="col">화</th>
+                        <th scope="col">수</th>
+                        <th scope="col">목</th>
+                        <th scope="col">금</th>
+                        <th scope="col">토</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            1
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            2
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            3
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            4
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            5
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            6
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            7
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            8
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            9
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            10
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            11
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            12
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            13
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            14
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            15
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            16
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            17
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            18
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            19
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            20
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            21
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            22
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            23
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            24
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            25
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            26
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            27
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            28
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            29
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            30
+                          </button>
+                        </td>
+                        <td>
+                          <button
+                            class="travel-day-dropdown__date"
+                            type="button"
+                          >
+                            31
+                          </button>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="travel-day-dropdown__guide">
+                  출발일과 도착일을 차례로 선택해 주세요.
+                </p>
+              </div>
+
+              <div class="travel-day-dropdown__summary">
+                <p>선택한 여행 기간</p>
+                <p class="travel-day-dropdown__nights">
+                  <strong>4</strong>박 <strong>5</strong>일
+                </p>
+              </div>
+
+              <div class="travel-day-dropdown__actions">
+                <p class="travel-day-dropdown__caption">TRAVEL DATES</p>
+                <div class="travel-day-dropdown__buttons">
+                  <button
+                    class="commonbutton_ commonbutton_day-cancel"
+                    type="button"
+                  >
+                    취소
+                  </button>
+                  <button
+                    class="commonbutton_ commonbutton_apply"
+                    type="button"
+                  >
+                    적용
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -726,8 +1548,32 @@
                   완료
                 </button>
               </div>
-
-              <div class="todo_list pending_list" id="pendingList">
+              <!-- 할 일 목록 패널-->
+              <div
+                class="todo_list pending_list"
+                id="pendingList"
+                role="tabpanel"
+                aria-labelledby="tab-pending"
+              >
+                <!-- 현재 할 일 카드들 -->
+              </div>
+              <div
+                class="todo_list progress_list"
+                id="progressList"
+                role="tabpanel"
+                aria-labelledby="tab-progress"
+              >
+                <!-- 진행 중 카드들 -->
+              </div>
+              <div
+                class="todo_list completed_list"
+                id="completedList"
+                role="tabpanel"
+                aria-labelledby="tab-completed"
+              >
+                <p class="empty_message">완료된 할 일이 없습니다.</p>
+              </div>
+              <div class="todo_list pending_list" id="pendingList_first">
                 <p class="empty_message">작성된 할 일이 없습니다.</p>
               </div>
             </div>
@@ -873,7 +1719,5 @@
         </section>
       </main>
     </div>
-
-    <script src="./js/main.js"></script>
   </body>
 </html>
