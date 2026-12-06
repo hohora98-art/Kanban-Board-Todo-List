@@ -124,7 +124,7 @@
         </div>
 
         <h1>현지 유용한 정보</h1>
-        <div class="useful_info">
+        <section class="useful_info">
           <!-- 환율 계산기 -->
           <section class="exchange side_card side_exchange">
             <h2>환율 계산기</h2>
@@ -252,7 +252,7 @@
               </span>
             </a>
           </section>
-        </div>
+        </section>
       </aside>
 
       <!-- 오른쪽 메인 화면 -->
@@ -452,7 +452,7 @@
           </button>
         </header>
 
-        <div class="progress">
+        <section class="progress">
           <div class="progress-status">
             <div class="progress-circle">
               <svg viewBox="0 0 100 100">
@@ -487,7 +487,7 @@
               완료 <span data-count="done">0</span>
             </li>
           </ul>
-        </div>
+        </section>
 
         <!-- 검색 및 필터 -->
         <div class="toolbar">
@@ -604,7 +604,7 @@
                 type="search"
                 class="search-message"
                 aria-label="할 일 검색"
-                placeholder="할 일 제목 또는 상세 내용을 검색하세요."
+                placeholder="어디로 여행 가시나요?"
               />
               <button
                 type="button"
@@ -637,7 +637,7 @@
               </button>
             </div>
 
-            <!-- 카테고리 필터 -->
+            <!-- 카테고리 필터 (목록 구조 및 선택 상태 표시) -->
             <ul class="category-filter">
               <li><button type="button" aria-pressed="true">전체</button></li>
               <li>
@@ -654,7 +654,7 @@
 
             <!-- 우선순위 필터 -->
             <div class="priority-filter">
-              <select aria-label="우선순위 선택" id="priority-select">
+              <select aria-label="우선순위 선택" id="">
                 <option value="all">전체 우선순위</option>
                 <option value="high">높음</option>
                 <option value="middle">보통</option>
@@ -668,7 +668,7 @@
           </button>
         </div>
 
-        <div class="main_content">
+        <section class="main_content">
           <section class="todo_container">
             <!-- 할 일 -->
             <div class="todo_column pending_column">
@@ -702,8 +702,6 @@
                   data-tab="pending"
                   role="tab"
                   aria-selected="true"
-                  aria-controls="pendingList"
-                  id="tab-pending"
                 >
                   할 일
                 </button>
@@ -714,8 +712,6 @@
                   data-tab="progress"
                   role="tab"
                   aria-selected="false"
-                  aria-controls="progressList"
-                  id="tab-progress"
                 >
                   진행 중
                 </button>
@@ -726,38 +722,12 @@
                   data-tab="done"
                   role="tab"
                   aria-selected="false"
-                  aria-controls="completedList"
-                  id="tab-completed"
                 >
                   완료
                 </button>
               </div>
-              //<!-- 할 일 목록 패널-->
-              <div
-                class="todo_list pending_list"
-                id="pendingList"
-                role="tabpanel"
-                aria-labelledby="tab-pending"
-              >
-                <!-- 현재 할 일 카드들 -->
-              </div>
-              <div
-                class="todo_list progress_list"
-                id="progressList"
-                role="tabpanel"
-                aria-labelledby="tab-progress"
-              >
-                <!-- 진행 중 카드들 -->
-              </div>
-              <div
-                class="todo_list completed_list"
-                id="completedList"
-                role="tabpanel"
-                aria-labelledby="tab-completed"
-              >
-                <p class="empty_message">완료된 할 일이 없습니다.</p>
-              </div>
-              <div class="todo_list pending_list" id="pendingList_first">
+
+              <div class="todo_list pending_list" id="pendingList">
                 <p class="empty_message">작성된 할 일이 없습니다.</p>
               </div>
             </div>
@@ -900,7 +870,7 @@
               </div>
             </div>
           </section>
-        </div>
+        </section>
       </main>
     </div>
 
