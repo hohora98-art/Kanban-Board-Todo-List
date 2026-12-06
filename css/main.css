@@ -6,21 +6,18 @@
 
 body {
   font-family: "Noto Sans KR", sans-serif;
-  background-color: #f3f8ff;
+  background-color: #fffefc;
   color: #0e294a;
 }
 .container {
   width: 100%;
-  /* min-width: 1440px; */
   min-height: 100vh;
   margin: 0 auto;
   display: flex;
 }
-
 h1 {
   display: none;
 }
-
 main {
   flex: 1;
   min-width: 0;
@@ -54,6 +51,7 @@ main {
   overflow: hidden;
 
   color: var(--side_text);
+  font-family: Arial, sans-serif;
 }
 
 /* 구름 배경 */
@@ -400,22 +398,27 @@ main {
 }
 
 .circle-bg {
-  stroke: #f4f7fa;
+  fill: none;
+  stroke: #e5e7eb;
+  stroke-width: 8;
 }
 
 .circle-bar {
+  fill: none;
+  stroke-width: 8;
   stroke-dasharray: 264;
   stroke-dashoffset: 264;
   transition:
     stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.3s ease;
 }
+
+/* 진행 중, 할 일은 원형 프로그레스에서 제외 */
+.bar-doing,
 .bar-todo {
-  stroke: #e3eff8;
+  display: none;
 }
-.bar-doing {
-  stroke: #54a1d1;
-}
+
 .bar-done {
   stroke: #186c96;
 }
@@ -543,12 +546,25 @@ main {
 .search-message {
   width: 100%;
   min-width: 0;
-  padding: 6px 4px;
+  padding: 6px 8px;
   border: none;
   color: #6f8198;
   font-size: 12px;
   outline: none;
   background-color: transparent;
+}
+
+/* 검색 버튼 */
+.search_btn {
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50px;
+  background-color: #39bdf4;
+  cursor: pointer;
 }
 
 /* 카테고리 필터 버튼 목록 */
@@ -630,9 +646,9 @@ main {
 
 /* 태블릿 */
 @media (min-width: 769px) {
-  .search {
-    /* max-width: 280px; */
-  }
+  /* .search {
+    max-width: 280px;
+  } */
   .priority-filter::before {
     display: none;
   }
@@ -1232,7 +1248,7 @@ main {
   }
 
   /* 기본 활성 버튼 - 할 일 */
-  .mobile_tab[data-tab="pending"] {
+  .mobile_tab.is-active[data-tab="pending"] {
     background-color: #0ea5e9;
     color: #ffffff;
   }
@@ -1244,7 +1260,7 @@ main {
   }
 
   /* 활성 버튼 - 완료 */
-  .mobile_tab.is-active[data-tab="completed"] {
+  .mobile_tab.is-active[data-tab="done"] {
     background-color: #10b981;
     color: #ffffff;
   }
@@ -1388,5 +1404,347 @@ main {
   /* 빈 리스트 */
   .todo_list .empty_message {
     font-size: 14px;
+  }
+}
+
+/* ==========================================
+   1. 모달 드롭다운 위치
+========================================== */
+
+.trip-location,
+.select-travel-date {
+  position: relative;
+}
+
+/* 국가 / 날짜 선택 모달 */
+.modal_kr,
+.modal_day {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1000;
+}
+
+/* ==========================================
+   2. 할 일 추가 모달 배경
+========================================== */
+
+.task-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.task-modal-backdrop .modal_add {
+  display: block;
+  position: relative;
+  z-index: 2001;
+  width: min(100%, 560px);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ==========================================
+   3. 체크리스트 추가 버튼
+========================================== */
+
+.add-checklist-item {
+  margin-top: 10px;
+  padding: 7px 12px;
+  border: 1px dashed #82c5ee;
+  border-radius: 6px;
+  background: transparent;
+  color: #2389c1;
+  cursor: pointer;
+}
+
+.checklist-text-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+/* ==========================================
+   4. 여행 날짜 선택 표시
+========================================== */
+
+.modal_day__date.selected {
+  background: #2389c1;
+  color: #ffffff;
+  border-radius: 50%;
+}
+
+.modal_day__date.selected-range {
+  background: #e5f4ff;
+  color: #2389c1;
+}
+
+/* ==========================================
+   할 일 추가 / 수정 모달
+========================================== */
+
+.task_modal {
+  width: min(90%, 480px);
+  max-height: 85vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #82c5ee;
+  border-radius: 18px;
+  background-color: #ffffff;
+  color: #0e294a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.task_modal::backdrop {
+  background-color: rgba(15, 35, 60, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.task_form {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+
+.modal_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #d9edff;
+}
+
+.modal_title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.modal_close {
+  border: none;
+  background: transparent;
+  font-size: 27px;
+  color: #71869b;
+  cursor: pointer;
+}
+
+.modal_body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  overflow-y: auto;
+}
+
+.modal_body > label,
+.checklist_input_area > label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modal_body input,
+.modal_body select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #b9dff5;
+  border-radius: 8px;
+  background-color: #f5fbff;
+  color: #263c4a;
+  font-size: 13px;
+  outline: none;
+}
+
+.modal_body input:focus,
+.modal_body select:focus {
+  border-color: #39bdf4;
+}
+
+.checklist_input_area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist_input_list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.checklist_input_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background-color: #eff8ff;
+  font-size: 13px;
+}
+
+.checklist_remove_button {
+  border: none;
+  background: transparent;
+  color: #e16b75;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.checklist_add_area {
+  display: flex;
+  gap: 8px;
+}
+
+.checklist_add_area input {
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist_add_button {
+  padding: 0 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #d7efff;
+  color: #1687b8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal_footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #d9edff;
+}
+
+.modal_footer button {
+  min-width: 85px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal_cancel {
+  background-color: #edf3f8;
+  color: #64788b;
+}
+
+.modal_submit {
+  background-color: #39bdf4;
+  color: #ffffff;
+}
+
+.modal_footer button:hover,
+.checklist_add_button:hover {
+  transform: translateY(-2px);
+}
+
+.modal_footer button,
+.checklist_add_button {
+  transition: transform 0.2s ease;
+}
+
+/* 필터 선택 상태 */
+.category-filter button.is-active {
+  background-color: #39bdf4;
+  color: #ffffff;
+}
+
+/* 모바일 모달 */
+@media (max-width: 767px) {
+  .task_modal {
+    width: calc(100% - 30px);
+    max-height: 90vh;
+    border-radius: 15px;
+  }
+
+  .modal_header,
+  .modal_body,
+  .modal_footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .modal_kr,
+  .modal_day {
+    max-width: calc(100vw - 30px);
+  }
+
+  .task-modal-backdrop {
+    padding: 12px;
+  }
+
+  .task-modal-backdrop .modal_add {
+    width: 100%;
+    max-height: 90vh;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* PC에서는 모바일 탭 숨기기 */
+.mobile_todo_tabs {
+  display: none;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  /* 모바일 탭 표시 */
+  .mobile_todo_tabs {
+    display: flex;
+  }
+
+  /* 기본적으로 모든 목록 숨기기 */
+  .todo_column {
+    display: none;
+  }
+
+  /* active 클래스가 있는 목록만 표시 */
+  .todo_column.active {
+    display: flex;
+  }
+
+  /* 탭 버튼 기본 스타일 */
+  .mobile_tab {
+    flex: 1;
+    background-color: #e5e7eb;
+    color: #6b7280;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* 할 일 활성화 */
+  .mobile_tab[data-tab="pending"].active {
+    background-color: #0ea5e9;
+    color: white;
+  }
+
+  /* 진행 중 활성화 */
+  .mobile_tab[data-tab="progress"].active {
+    background-color: #f59e0b;
+    color: white;
+  }
+
+  /* 완료 활성화 */
+  .mobile_tab[data-tab="done"].active {
+    background-color: #10b981;
+    color: white;
   }
 }
