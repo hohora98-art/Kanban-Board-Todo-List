@@ -135,12 +135,24 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================
 
   function showModal(modal) {
+    const dim = modal.closest(".modal_dim");
+
+    if (dim) {
+      dim.classList.remove("is_hidden");
+    }
+
     modal.style.display = "flex";
     document.body.style.overflow = "hidden";
   }
 
   function hideModal(modal) {
     modal.style.display = "none";
+
+    const dim = modal.closest(".modal_dim");
+
+    if (dim) {
+      dim.classList.add("is_hidden");
+    }
 
     const openedModal = document.querySelector(
       ".modal_detailed-view[style*='flex'], " +
