@@ -8,16 +8,21 @@ const modalDeleteBtn = modalDim?.querySelector(".commonbutton_danger");
 
 let targetTaskCard = null;
 
-// 상단 및 각 구역의 카운트 숫자를 현재 화면에 남은 카드 기준으로 재계산하는 함수
+// 상단 및 각 구역의 카운트 숫자를 현재 화면에 보이는 카드 기준으로 재계산
 function refreshDomCounts() {
-  const pending = document.querySelectorAll(".pending_list .task_card").length;
-  const progress = document.querySelectorAll(
-    ".progress_list .task_card",
-  ).length;
-  // 완료 목록 클래스명이 done_list 또는 completed_list 둘 중 무엇이든 대응
-  const done = document.querySelectorAll(
+  // 실제 화면에 보이는 카드만 카운트
+  const getVisibleCount = (selector) => {
+    return [...document.querySelectorAll(selector)].filter((card) => {
+      return card.getClientRects().length > 0;
+    }).length;
+  };
+
+  const pending = getVisibleCount(".pending_list .task_card");
+  const progress = getVisibleCount(".progress_list .task_card");
+  const done = getVisibleCount(
     ".done_list .task_card, .completed_list .task_card",
-  ).length;
+  );
+
   const total = pending + progress + done;
 
   // 각 구역 헤더 숫자 업데이트
@@ -29,16 +34,19 @@ function refreshDomCounts() {
   if (progressEl) progressEl.textContent = progress;
   if (completedEl) completedEl.textContent = done;
 
-  // 상단 요약 배지([data-count]) 숫자 업데이트
+  // 상단 요약 배지 숫자 업데이트
   document
     .querySelectorAll('[data-count="total"]')
     .forEach((el) => (el.textContent = total));
+
   document
     .querySelectorAll('[data-count="todo"]')
     .forEach((el) => (el.textContent = pending));
+
   document
     .querySelectorAll('[data-count="doing"]')
     .forEach((el) => (el.textContent = progress));
+
   document
     .querySelectorAll('[data-count="done"]')
     .forEach((el) => (el.textContent = done));
