@@ -113,13 +113,13 @@ main {
 }
 
 .side_card h2 {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
 
 .side_card p {
-  font-size: 1em;
+  font-size: 11px;
   color: var(--side_muted);
 }
 
@@ -131,8 +131,7 @@ main {
 }
 
 .side_exchange p {
-  margin-top: 8px;
-  text-align: center;
+  margin-top: 6px;
 }
 
 .side_exchange button {
@@ -149,6 +148,10 @@ main {
 
 .side_weather {
   min-height: 108px;
+}
+
+.side_weather h2 {
+  font-size: 14px;
 }
 
 .side_weather_info {
@@ -1048,7 +1051,8 @@ main {
 }
 
 /* 보통 */
-.priority_medium {
+.priority_medium,
+.modal_detailed-view__badge--medium {
   background-color: #fff8dc;
   border: 1px solid #f7e7a9;
   color: #cfa400;
@@ -1483,5 +1487,13 @@ body::-webkit-scrollbar {
   .mobile_tab[data-tab="done"].active {
     background-color: #10b981;
     color: white;
+  }
+}
+
+@media (max-width: 768px) {
+  .pending_column[hidden],
+  .progress_column[hidden],
+  .completed_column[hidden] {
+    display: none !important;
   }
 }

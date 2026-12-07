@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    updateCounts(filteredTasks);
+    updateCounts();
     updateProgress();
   }
 
@@ -336,28 +336,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. 카드 개수 계산
   // ==========================================
 
-  function updateCounts(filteredTasks) {
-    // 현재 화면에 표시되는 필터링된 목록 기준으로 개수 계산
-    const countTasks = filteredTasks;
+  function updateCounts() {
+    const total = tasks.length;
+    const pending = tasks.filter((task) => task.status === "pending").length;
+    const progress = tasks.filter((task) => task.status === "progress").length;
+    const done = tasks.filter((task) => task.status === "done").length;
 
-    const total = countTasks.length;
+    const pendingCount = document.querySelector(".pending_count");
+    const progressCount = document.querySelector(".progress_count");
+    const completedCount = document.querySelector(".completed_count");
 
-    const pending = countTasks.filter(
-      (task) => task.status === "pending",
-    ).length;
+    if (pendingCount) pendingCount.textContent = pending;
+    if (progressCount) progressCount.textContent = progress;
+    if (completedCount) completedCount.textContent = done;
 
-    const progress = countTasks.filter(
-      (task) => task.status === "progress",
-    ).length;
-
-    const done = countTasks.filter((task) => task.status === "done").length;
-
-    // 각 구역 헤더 숫자 업데이트
-    document.querySelector(".pending_count").textContent = pending;
-    document.querySelector(".progress_count").textContent = progress;
-    document.querySelector(".completed_count").textContent = done;
-
-    // 상단 요약 배지 숫자 업데이트
     document.querySelectorAll('[data-count="total"]').forEach((element) => {
       element.textContent = total;
     });
@@ -426,116 +418,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${year}-${month}-${day}`;
   }
 
-  // 체크리스트 추가
-  modal.querySelector(".checklist_add_button").addEventListener("click", () => {
-    const text = checklistNewInput.value.trim();
-
-    if (!text) {
-      alert("체크리스트 내용을 입력해주세요.");
-      return;
-    }
-
-    modalChecklist.push({
-      text,
-      checked: false,
-    });
-
-    checklistNewInput.value = "";
-    renderModalChecklist();
-    checklistNewInput.focus();
-  });
-
-  // 체크리스트 입력창에서 Enter
-  checklistNewInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      modal.querySelector(".checklist_add_button").click();
-    }
-  });
-
-  // 체크리스트 삭제
-  checklistInputList.addEventListener("click", (event) => {
-    const button = event.target.closest(".checklist_remove_button");
-
-    if (!button) return;
-
-    const index = Number(button.dataset.index);
-
-    modalChecklist.splice(index, 1);
-    renderModalChecklist();
-  });
-
-  // 모달 열기
-  function openModal(task = null) {
-    editingTask = task;
-
-    form.reset();
-
-    modalChecklist = task ? task.checklist.map((item) => ({ ...item })) : [];
-
-    form.elements.title.value = task?.title || "";
-    form.elements.category.value = task?.category || DEFAULT_CATEGORY;
-    form.elements.priority.value = task?.priority || DEFAULT_PRIORITY;
-    form.elements.date.value = task?.date || "";
-    form.elements.status.value = task?.status || DEFAULT_STATUS;
-
-    modal.querySelector(".modal_title").textContent = task
-      ? "할 일 수정"
-      : "새 할 일 추가";
-
-    modal.querySelector(".modal_submit").textContent = task ? "적용" : "저장";
-
-    renderModalChecklist();
-
-    modal.showModal();
-  }
-
-  // 모달 닫기
-  function closeModal() {
-    modal.close();
-    editingTask = null;
-  }
-
-  modal.querySelector(".modal_close").addEventListener("click", closeModal);
-  modal.querySelector(".modal_cancel").addEventListener("click", closeModal);
-
-  // 바깥 영역 클릭 시 닫기
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeModal();
-    }
-  });
-
-  // 모달 저장
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const title = form.elements.title.value.trim();
-
-    if (!title) {
-      alert("할 일 제목을 입력해주세요.");
-      return;
-    }
-
-    if (addButton?.disabled) return;
-
-    if (editingTask) {
-      const current = tasks.find((task) => task.id === editingTask.id);
-      if (JSON.stringify(current) !== JSON.stringify(editingTask)) {
-        alert(
-          "다른 탭에서 이 할 일을 수정하거나 삭제했습니다. 목록을 다시 확인해주세요.",
-        );
-        return;
-      }
-    }
-
-    const task = {
-      id: editingTask ? editingTask.id : createId(),
-      title,
-      category: form.elements.category.value,
-      priority: form.elements.priority.value,
-      date: form.elements.date.value,
-      checklist: modalChecklist.map((item) => ({ ...item })),
   function normalizeTask(task) {
     return {
       ...task,
@@ -672,17 +554,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.querySelector(".search-message");
   const searchBtn = document.querySelector("#searchBtn");
 
-  // 실시간 검색 이벤트
-  searchInput.addEventListener("input", () => {
-    searchKeyword = searchInput.value.trim().toLowerCase();
-
-    // 검색 결과 및 개수 실시간 갱신
-    renderTasks();
-
-    // 검색어 유무에 따라 아이콘 변경
-    searchBtn.classList.toggle("active", searchKeyword !== "");
-  });
-
   // 검색 실행 함수
   function searchDestination() {
     if (!searchInput || !searchBtn) return;
@@ -810,14 +681,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 각 컨테이너 표시 여부 설정
     Object.entries(columns).forEach(([status, column]) => {
-      if (!column) return;
-
       if (isMobile) {
         // 모바일: 선택한 컨테이너만 표시
         column.hidden = status !== tab;
+        column.classList.toggle("active", status === tab);
       } else {
         // PC: 모든 컨테이너 표시
         column.hidden = false;
+        column.classList.add("active");
       }
     });
 
