@@ -130,7 +130,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // 저장 실패시 마지막으로 저장한 목록으로 화면 복구
       console.error(error);
       refreshTasks();
-      alert("저장하지 못했습니다. 최신 목록과 브라우저 저장 공간을 확인해 주세요.");
+      alert(
+        "저장하지 못했습니다. 최신 목록과 브라우저 저장 공간을 확인해 주세요.",
+      );
       return false;
     }
     renderTasks();
@@ -606,7 +608,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (editingTask) {
       const current = tasks.find((task) => task.id === editingTask.id);
       if (JSON.stringify(current) !== JSON.stringify(editingTask)) {
-        alert("다른 탭에서 이 할 일을 수정하거나 삭제했습니다. 목록을 다시 확인해주세요.");
+        alert(
+          "다른 탭에서 이 할 일을 수정하거나 삭제했습니다. 목록을 다시 확인해주세요.",
+        );
         return;
       }
     }
@@ -641,34 +645,34 @@ document.addEventListener("DOMContentLoaded", () => {
   // 10. 카드 수정 및 삭제
   // ==========================================
 
-  document
-    .querySelector(".todo_container")
-    .addEventListener("click", (event) => {
-      const card = event.target.closest(".task_card");
+  // document
+  //   .querySelector(".todo_container")
+  //   .addEventListener("click", (event) => {
+  //     const card = event.target.closest(".task_card");
 
-      if (!card) return;
+  //     if (!card) return;
 
-      const id = card.dataset.id;
-      const task = tasks.find((item) => item.id === id);
+  //     const id = card.dataset.id;
+  //     const task = tasks.find((item) => item.id === id);
 
-      if (!task) return;
+  //     if (!task) return;
 
-      // 수정 버튼
-      if (event.target.closest(".edit_button")) {
-        openModal(task);
-      }
+  //     // 수정 버튼
+  //     if (event.target.closest(".edit_button")) {
+  //       openModal(task);
+  //     }
 
-      // 삭제 버튼
-      if (event.target.closest(".delete_button")) {
-        const confirmed = confirm("이 할 일을 삭제하시겠습니까?");
+  //     // 삭제 버튼
+  //     if (event.target.closest(".delete_button")) {
+  //       const confirmed = confirm("이 할 일을 삭제하시겠습니까?");
 
-        if (!confirmed) return;
+  //       if (!confirmed) return;
 
-        tasks = tasks.filter((item) => item.id !== id);
+  //       tasks = tasks.filter((item) => item.id !== id);
 
-        saveAndRender();
-      }
-    });
+  //       saveAndRender();
+  //     }
+  //   });
 
   // ==========================================
   // 11. 상태 변경 및 체크리스트 처리
