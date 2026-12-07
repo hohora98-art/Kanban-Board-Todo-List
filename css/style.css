@@ -280,7 +280,8 @@ textarea {
 
 .modal_detailed-view__header,
 .modal_add__header,
-.modal_kr__header {
+.modal_kr__header,
+.modal_day__header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -290,7 +291,8 @@ textarea {
 
 .modal_detailed-view__title,
 .modal_add__title,
-.modal_kr__title {
+.modal_kr__title,
+.modal_day__title {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -303,7 +305,8 @@ textarea {
 
 .modal_detailed-view__close,
 .modal_add__close,
-.modal_kr__close {
+.modal_kr__close,
+.modal_day__close {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -337,7 +340,8 @@ textarea {
 }
 
 .modal_detailed-view__field,
-.modal_add__field {
+.modal_add__field,
+.modal_add__calendar {
   padding: 12px 14px;
   border: 1px solid var(--color-modal-border);
   border-radius: 11px;
@@ -379,6 +383,7 @@ textarea {
 .modal_add__check-item label {
   cursor: pointer;
   font-size: 14px;
+  line-height: 1.2;
   color: var(--color-text-strong);
 }
 
@@ -422,6 +427,7 @@ textarea {
   border-radius: 4px;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .modal_detailed-view__badge--category {
@@ -605,7 +611,8 @@ textarea {
 }
 
 /* 할 일 추가 · 수정 모달 */
-.modal_add__heading {
+.modal_add__heading,
+.modal_day__heading {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -642,6 +649,16 @@ textarea {
   color: var(--color-field-text);
 }
 
+.modal_add__date-input {
+  background-image: url("../image/icon/icon-chevron.svg");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+}
+
+:root[data-theme="dark"] .modal_add__date-input {
+  background-image: url("../image/icon/icon-chevron-dark.svg");
+}
+
 .modal_add__input::placeholder {
   color: var(--color-text-muted);
 }
@@ -663,6 +680,14 @@ textarea {
 
 .modal_add__row .modal_add__group {
   flex: 1;
+}
+
+.modal_add__calendar {
+  display: none;
+}
+
+.modal_add__group:focus-within .modal_add__calendar {
+  display: block;
 }
 
 .modal_add__priority {
@@ -749,52 +774,29 @@ textarea {
 
 /* 날짜 설정 모달 */
 .modal_day {
-  width: 100%;
-  max-width: 390px;
-  border: 1px solid var(--color-date-border);
-  border-radius: 24px 24px 0 0;
-  background-color: var(--color-date-modal-bg);
-  color: var(--color-date-text);
-}
-
-.modal_day__header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 20px 20px;
-}
-
-.modal_day__title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.modal_day__title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 33px;
-}
-
-.modal_day__close {
-  width: 40px;
-  height: 40px;
-  font-size: 26px;
-  color: var(--color-date-text-muted);
+  gap: 20px;
+  width: 100%;
+  max-width: 390px;
+  padding: 0 0 30px;
+  border: 2px solid var(--color-modal-border);
+  border-radius: 24px 24px 0 0;
+  background-color: var(--color-modal-bg);
+  color: var(--color-field-text);
 }
 
 .modal_day__desc {
   margin: 0;
   font-size: 14px;
-  color: var(--color-date-text-muted);
+  line-height: 1.5;
+  color: var(--color-text-muted);
 }
 
 .modal_day__inputs {
   display: flex;
   gap: 12px;
-  padding: 0 20px 20px;
+  padding: 0 25px;
 }
 
 .modal_day__field {
@@ -806,19 +808,19 @@ textarea {
 
 .modal_day__label {
   font-size: 12px;
-  font-weight: 700;
-  color: var(--color-date-text-muted);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .modal_day__input {
   width: 100%;
-  height: 52px;
-  padding: 0 15px;
-  border: 1px solid var(--color-date-border);
+  padding: 13px 16px;
+  border: 1px solid var(--color-modal-border);
   border-radius: 12px;
   background-color: var(--color-field-bg);
   font-size: 14px;
-  color: var(--color-date-text);
+  line-height: 1.5;
+  color: var(--color-field-text);
 }
 
 .modal_day__calendar {
@@ -826,7 +828,7 @@ textarea {
   flex-direction: column;
   gap: 14px;
   height: 346px;
-  padding: 0 20px 12px;
+  padding: 0 25px;
   overflow: auto;
 }
 
@@ -836,31 +838,36 @@ textarea {
   gap: 24px;
 }
 
-.modal_day__month {
+.modal_day__month,
+.modal_add__month {
   flex: 1;
   width: 100%;
 }
 
-.modal_day__month caption {
+.modal_day__month caption,
+.modal_add__month caption {
   padding-bottom: 12px;
   font-size: 16px;
   font-weight: 700;
 }
 
-.modal_day__month th {
+.modal_day__month th,
+.modal_add__month th {
   padding-bottom: 12px;
   font-size: 12px;
   font-weight: 400;
-  color: var(--color-date-text-muted);
+  color: var(--color-text-muted);
 }
 
-.modal_day__month td {
+.modal_day__month td,
+.modal_add__month td {
   height: 42px;
   padding: 2px 0;
   text-align: center;
 }
 
-.modal_day__date {
+.modal_day__date,
+.modal_add__date {
   position: relative;
   width: 100%;
   height: 42px;
@@ -874,7 +881,8 @@ textarea {
 }
 
 .modal_day__date--start,
-.modal_day__date--end {
+.modal_day__date--end,
+.modal_add__date--selected {
   font-weight: 700;
   color: var(--color-date-selected-text);
 }
@@ -898,7 +906,8 @@ textarea {
 }
 
 .modal_day__date--start::after,
-.modal_day__date--end::after {
+.modal_day__date--end::after,
+.modal_add__date--selected::after {
   content: "";
   position: absolute;
   top: 0;
@@ -911,14 +920,16 @@ textarea {
 }
 
 .modal_day__date--start,
-.modal_day__date--end {
+.modal_day__date--end,
+.modal_add__date--selected {
   z-index: 0;
 }
 
 .modal_day__date--start::before,
 .modal_day__date--end::before,
 .modal_day__date--start::after,
-.modal_day__date--end::after {
+.modal_day__date--end::after,
+.modal_add__date--selected::after {
   z-index: -1;
 }
 
@@ -926,19 +937,22 @@ textarea {
   display: none;
   margin: 0;
   font-size: 12px;
-  color: var(--color-date-text-muted);
+  line-height: 22px;
+  color: var(--color-text-muted);
 }
 
 .modal_day__summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 16px 20px;
+  gap: 12px;
+  margin: 0 25px;
   padding: 14px 16px;
   border-radius: 12px;
-  background-color: var(--color-date-summary-bg);
+  background-color: var(--color-field-bg);
   color: var(--color-date-summary-text);
   font-size: 13px;
+  line-height: 20px;
 }
 
 .modal_day__summary p {
@@ -946,19 +960,27 @@ textarea {
 }
 
 .modal_day__nights {
-  font-size: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
 }
 
-.modal_day__nights strong {
-  font-size: 18px;
+:root[data-theme="dark"] .modal_day__label,
+:root[data-theme="dark"] .modal_day__summary p {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .modal_day__summary .modal_day__nights {
+  color: var(--color-field-text);
 }
 
 .modal_day__actions {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding: 12px 20px 20px;
-  border-top: 1px solid var(--color-date-border);
+  gap: 12px;
+  padding: 20px 25px 0;
+  border-top: 1px solid var(--color-modal-border);
 }
 
 .modal_day__caption {
@@ -966,28 +988,13 @@ textarea {
   margin: 0;
   font-size: 11px;
   font-weight: 700;
-  color: var(--color-date-text-muted);
+  line-height: 17px;
+  color: var(--color-text-muted);
 }
 
 .modal_day__buttons {
   display: flex;
-  gap: 12px;
-}
-
-.modal_day .commonbutton_ {
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-weight: 500;
-}
-
-.commonbutton_day-cancel {
-  background-color: var(--color-date-cancel-bg);
-  color: var(--color-date-text);
-}
-
-.commonbutton_apply {
-  background-color: var(--color-date-apply-bg);
-  color: var(--color-date-apply-text);
+  gap: 20px;
 }
 
 /* 국가 선택 모달 */
@@ -1265,6 +1272,7 @@ textarea {
 
   .modal_day {
     max-width: 760px;
+    padding: 30px 0;
     border-radius: 24px;
   }
 
@@ -1272,23 +1280,12 @@ textarea {
     display: none;
   }
 
-  .modal_day__header {
-    padding: 28px 32px 20px;
-  }
-
-  .modal_day__title {
-    font-size: 24px;
-    line-height: 36px;
-  }
-
   .modal_day__inputs {
     gap: 16px;
-    padding: 0 32px 24px;
   }
 
   .modal_day__calendar {
     height: auto;
-    padding: 0 32px;
     overflow: visible;
   }
 
@@ -1300,13 +1297,8 @@ textarea {
     display: block;
   }
 
-  .modal_day__summary {
-    margin: 20px 32px 24px;
-  }
-
   .modal_day__actions {
     justify-content: space-between;
-    padding: 20px 32px;
   }
 
   .modal_day__caption {
