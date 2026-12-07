@@ -675,35 +675,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // // 7. 삭제 확인 모달
   // // ========================================
 
-  // const deleteName = deleteModal.querySelector(".modal_delet__name");
+  const deleteName = deleteModal.querySelector(".modal_delet__name");
 
-  // const deleteConfirmButton = deleteModal.querySelector(".commonbutton_danger");
+  const deleteConfirmButton = deleteModal.querySelector(".commonbutton_danger");
 
-  // function openDeleteModal(id) {
-  //   const task = getTask(id);
+  function openDeleteModal(id) {
+    const task = getTask(id);
 
-  //   if (!task) return;
+    if (!task) return;
 
-  //   deleteTaskId = id;
+    deleteTaskId = id;
 
-  //   if (deleteName) {
-  //     deleteName.textContent = task.title;
-  //   }
+    if (deleteName) {
+      deleteName.textContent = task.title;
+    }
 
-  //   showModal(deleteModal);
-  // }
+    showModal(deleteModal);
+  }
 
-  // deleteConfirmButton?.addEventListener("click", () => {
-  //   if (!deleteTaskId) return;
+  deleteConfirmButton?.addEventListener("click", () => {
+    if (!deleteTaskId) return;
 
-  //   window.TriplyTasks.remove(deleteTaskId);
+    window.TriplyTasks.remove(deleteTaskId);
 
-  //   deleteTaskId = null;
+    deleteTaskId = null;
 
-  //   hideModal(deleteModal);
-  //   hideModal(editModal);
-  //   hideModal(detailModal);
-  // });
+    hideModal(deleteModal);
+    hideModal(editModal);
+    hideModal(detailModal);
+  });
 
   // ========================================
   // 모달 닫기 버튼
