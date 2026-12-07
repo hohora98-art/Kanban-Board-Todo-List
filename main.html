@@ -17,7 +17,7 @@
     <script src="./js/storage.js" defer></script>
     <script src="./js/main.js" defer></script>
     <script src="./js/weather.js" defer></script>
-    <script src="./js/modal.js"></script>
+    <script src="./js/modal.js" defer></script>
     <script src="./js/dark.js" defer></script>
     <script src="./js/query.js" defer></script>
   </head>
@@ -1405,12 +1405,15 @@
                 <p class="travel-day-dropdown__caption">TRAVEL DATES</p>
                 <div class="travel-day-dropdown__buttons">
                   <button
-                    class="commonbutton_ commonbutton_cancel"
+                    class="commonbutton_ commonbutton_day-cancel"
                     type="button"
                   >
                     취소
                   </button>
-                  <button class="commonbutton_ commonbutton_save" type="button">
+                  <button
+                    class="commonbutton_ commonbutton_apply"
+                    type="button"
+                  >
                     적용
                   </button>
                 </div>
@@ -1777,7 +1780,6 @@
               <div class="todo_header">
                 <span class="todo_icon pending_icon">
                   <svg
-                    class="right_icon"
                     width="22"
                     height="21"
                     viewBox="0 0 22 21"
@@ -1790,22 +1792,6 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       stroke="#0EA5E9"
-                    />
-                  </svg>
-                  <svg
-                    class="dark_icon"
-                    width="22"
-                    height="21"
-                    viewBox="0 0 22 21"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M1 3.22888L2.06811 4.34332L4.20432 1M7.40863 3.22888H20.2259M1 11.03L2.06811 12.1444L4.20432 8.80107M7.40863 11.03H20.2259M1 18.831L2.06811 19.9455L4.20432 16.6021M7.40863 18.831H20.2259"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#7CC7E7"
                     />
                   </svg>
                 </span>
@@ -2045,19 +2031,38 @@
             name="detail"
             rows="1"
             maxlength="100"
-            placeholder="예: 가성비 좋은 숙소로 알아보기"
+            placeholder="예: 숙소 알아보기"
           ></textarea>
         </div>
 
         <div class="modal_add__group">
           <p class="modal_add__label">체크리스트</p>
-          <ul class="modal_add__field modal_add__checklist">
-            <li class="modal_add__check-item">
-              <input type="checkbox" id="add-check-1" checked />
-              <label for="add-check-1">체크인/체크아웃 시간 확인</label>
-              <button class="modal_add__remove" type="button">삭제</button>
-            </li>
-          </ul>
+
+          <!-- 체크리스트 전체 컨테이너 -->
+          <div class="modal_add__field modal_add__checklist-container">
+            <!-- 추가된 체크리스트 항목이 표시되는 영역 -->
+            <ul class="modal_add__checklist"></ul>
+
+            <!-- 새로운 체크리스트 입력 영역 -->
+            <div class="modal_add__checklist-add">
+              <input
+                class="modal_add__checklist-new-checkbox"
+                type="checkbox"
+                id="add-checklist-new-checkbox"
+                name="checklist-completed"
+                aria-label="새 체크리스트 항목 완료 여부"
+              />
+
+              <input
+                class="modal_add__checklist-new"
+                type="text"
+                id="add-checklist-new"
+                name="checklist-new"
+                placeholder="체크리스트 항목을 입력하세요."
+                maxlength="80"
+              />
+            </div>
+          </div>
         </div>
 
         <div class="modal_add__row">
@@ -2073,8 +2078,9 @@
             >
               <option value="">카테고리 선택</option>
               <option value="transport">교통·이동</option>
-              <option value="stay">숙소</option>
+              <option value="accommodation">숙소</option>
               <option value="supplies">준비물</option>
+              <option value="itinerary">여행 일정</option>
             </select>
           </div>
           <div class="modal_add__group">
@@ -2087,138 +2093,6 @@
               placeholder="YYYY.MM.DD"
               required
             />
-            <div class="modal_add__calendar">
-              <table class="modal_add__month">
-                <caption>
-                  2026년 12월
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">일</th>
-                    <th scope="col">월</th>
-                    <th scope="col">화</th>
-                    <th scope="col">수</th>
-                    <th scope="col">목</th>
-                    <th scope="col">금</th>
-                    <th scope="col">토</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td></td>
-                    <td></td>
-                    <td>
-                      <button class="modal_add__date" type="button">1</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">2</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">3</button>
-                    </td>
-                    <td>
-                      <button
-                        class="modal_add__date modal_add__date--selected"
-                        type="button"
-                      >
-                        4
-                      </button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">5</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">6</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">7</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">8</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">9</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">10</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">11</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">12</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">13</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">14</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">15</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">16</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">17</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">18</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">19</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">20</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">21</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">22</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">23</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">24</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">25</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">26</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">27</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">28</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">29</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">30</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">31</button>
-                    </td>
-                    <td></td>
-                    <td></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </div>
         </div>
 
@@ -2235,7 +2109,7 @@
               class="modal_add__priority-item modal_add__priority-item--medium"
             >
               <input type="radio" name="priority" value="medium" />
-              중간
+              보통
             </label>
             <label
               class="modal_add__priority-item modal_add__priority-item--high"
@@ -2331,13 +2205,32 @@
 
         <div class="modal_add__group">
           <p class="modal_add__label">체크리스트</p>
-          <ul class="modal_add__field modal_add__checklist">
-            <li class="modal_add__check-item">
-              <input type="checkbox" id="edit-check-1" checked />
-              <label for="edit-check-1">체크인/체크아웃 시간 확인</label>
-              <button class="modal_add__remove" type="button">삭제</button>
-            </li>
-          </ul>
+
+          <!-- 체크리스트 전체 컨테이너 -->
+          <div class="modal_add__field modal_add__checklist-container">
+            <!-- 추가된 체크리스트 항목이 표시되는 영역 -->
+            <ul class="modal_add__checklist"></ul>
+
+            <!-- 새로운 체크리스트 입력 영역 -->
+            <div class="modal_add__checklist-add">
+              <input
+                class="modal_add__checklist-new-checkbox"
+                type="checkbox"
+                id="edit-checklist-new-checkbox"
+                name="checklist-completed"
+                aria-label="새 체크리스트 항목 완료 여부"
+              />
+
+              <input
+                class="modal_add__checklist-new"
+                type="text"
+                id="edit-checklist-new"
+                name="checklist-new"
+                placeholder="체크리스트 항목을 입력하세요."
+                maxlength="80"
+              />
+            </div>
+          </div>
         </div>
 
         <div class="modal_add__row">
@@ -2353,8 +2246,9 @@
             >
               <option value="">카테고리 선택</option>
               <option value="transport">교통·이동</option>
-              <option value="stay">숙소</option>
+              <option value="accommodation">숙소</option>
               <option value="supplies">준비물</option>
+              <option value="itinerary">여행 일정</option>
             </select>
           </div>
           <div class="modal_add__group">
@@ -2363,144 +2257,11 @@
             >
             <input
               class="modal_add__field modal_add__input modal_add__date-input"
-              type="text"
-              id="edit-date"
+              type="date"
+              id="add-date"
               name="date"
-              placeholder="YYYY.MM.DD"
               required
             />
-            <div class="modal_add__calendar">
-              <table class="modal_add__month">
-                <caption>
-                  2026년 12월
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">일</th>
-                    <th scope="col">월</th>
-                    <th scope="col">화</th>
-                    <th scope="col">수</th>
-                    <th scope="col">목</th>
-                    <th scope="col">금</th>
-                    <th scope="col">토</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td></td>
-                    <td></td>
-                    <td>
-                      <button class="modal_add__date" type="button">1</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">2</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">3</button>
-                    </td>
-                    <td>
-                      <button
-                        class="modal_add__date modal_add__date--selected"
-                        type="button"
-                      >
-                        4
-                      </button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">5</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">6</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">7</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">8</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">9</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">10</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">11</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">12</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">13</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">14</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">15</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">16</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">17</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">18</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">19</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">20</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">21</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">22</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">23</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">24</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">25</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">26</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <button class="modal_add__date" type="button">27</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">28</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">29</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">30</button>
-                    </td>
-                    <td>
-                      <button class="modal_add__date" type="button">31</button>
-                    </td>
-                    <td></td>
-                    <td></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </div>
         </div>
 
@@ -2517,7 +2278,7 @@
               class="modal_add__priority-item modal_add__priority-item--medium"
             >
               <input type="radio" name="priority" value="medium" />
-              중간
+              보통
             </label>
             <label
               class="modal_add__priority-item modal_add__priority-item--high"

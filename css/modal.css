@@ -69,6 +69,71 @@
   line-height: 1.2;
 }
 
+/* 체크리스트 항목 전체 */
+.modal_add__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* 체크리스트 한 줄 */
+.modal_add__check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* 완료 체크박스 */
+.modal_add__check-item-checkbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #55a9df;
+}
+
+/* 체크리스트 텍스트 입력 */
+.modal_add__check-item-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+/* 입력창 placeholder */
+.modal_add__check-item-input::placeholder {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 삭제 버튼 */
+.modal_add__remove {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  color: #b54747;
+  cursor: pointer;
+}
+
+/* 체크된 항목 */
+.modal_add__check-item-checkbox:checked + .modal_add__check-item-input {
+  color: #a0b2c3;
+  text-decoration: line-through;
+}
+
 .modal_detailed-view__badge {
   line-height: 1.2;
 }
@@ -183,7 +248,9 @@
   color: var(--color-text-muted);
 }
 
-:root[data-theme="dark"] .travel-day-dropdown__summary .travel-day-dropdown__nights {
+:root[data-theme="dark"]
+  .travel-day-dropdown__summary
+  .travel-day-dropdown__nights {
   color: var(--color-field-text);
 }
 
@@ -236,5 +303,389 @@
 
   .travel-day-dropdown__actions {
     padding: 20px 25px 0;
+  }
+}
+
+.trip-location,
+.select-travel-date {
+  position: relative;
+}
+
+/* 할 일 추가/수정 모달 */
+.task_modal {
+  width: min(90%, 480px);
+  height: auto;
+  min-height: 0;
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+
+  border: 1px solid #82c5ee;
+  border-radius: 18px;
+
+  background-color: #ffffff;
+  color: #0e294a;
+
+  overflow: hidden;
+}
+
+.task_form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal_header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #d9edff;
+}
+
+.modal_title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.modal_close {
+  border: none;
+  background: transparent;
+  font-size: 27px;
+  color: #71869b;
+  cursor: pointer;
+}
+
+.modal_body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 22px 24px;
+
+  height: auto;
+  min-height: 0;
+  max-height: 70vh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+}
+
+.modal_body > label,
+.checklist_input_area > label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modal_body input,
+.modal_body select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #b9dff5;
+  border-radius: 8px;
+  background-color: #f5fbff;
+  color: #263c4a;
+  font-size: 13px;
+  outline: none;
+}
+
+.modal_body input:focus,
+.modal_body select:focus {
+  border-color: #39bdf4;
+}
+
+.checklist_input_area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist_input_list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.checklist_input_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background-color: #eff8ff;
+  font-size: 13px;
+}
+
+.checklist_remove_button {
+  border: none;
+  background: transparent;
+  color: #e16b75;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.checklist_add_area {
+  display: flex;
+  gap: 8px;
+}
+
+.checklist_add_area input {
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist_add_button {
+  padding: 0 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #d7efff;
+  color: #1687b8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal_add__buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal_add__buttons button {
+  min-width: 85px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.modal_cancel {
+  background-color: #edf3f8;
+  color: #64788b;
+}
+
+.modal_submit {
+  background-color: #39bdf4;
+  color: #ffffff;
+}
+
+.modal_add__buttons button:hover,
+.checklist_add_button:hover {
+  transform: translateY(-2px);
+}
+
+.modal_add__buttons button,
+.checklist_add_button {
+  transition: transform 0.2s ease;
+}
+
+/* 체크리스트 전체 컨테이너 */
+.modal_add__checklist-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 체크리스트 목록 */
+.modal_add__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* 체크리스트 입력 영역 */
+.modal_add__checklist-add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 체크리스트 항목 기본 상태 */
+.modal_add__check-item label {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    text-decoration 0.2s ease;
+}
+
+/* 체크박스를 선택했을 때 */
+.modal_add__check-item input[type="checkbox"]:checked + label {
+  color: #a0b2c3;
+  text-decoration: line-through;
+}
+
+/* 입력 영역의 체크박스 */
+.modal_add__checklist-new-checkbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #55a9df;
+}
+
+/* 체크리스트 입력창 */
+.modal_add__checklist-new {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.modal_add__checklist-new::placeholder {
+  color: #999;
+}
+
+/* 필터 선택 상태 */
+.category-filter button.is-active {
+  background-color: #39bdf4;
+  color: #ffffff;
+}
+
+/* 모달 공통 레이아웃 */
+.modal_detailed-view,
+.modal_add,
+.modal_delet {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: min(560px, calc(100% - 32px));
+  height: fit-content;
+  max-height: 90vh;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 22px;
+  border: 1px solid var(--color-modal-border, #d8e1ea);
+  border-radius: 18px;
+  background: var(--color-modal-bg, #fff);
+  color: var(--color-field-text, #263c4a);
+  box-shadow: 0 8px 30px rgb(15 35 55 / 24%);
+}
+
+.modal_add__header,
+.modal_add__row,
+.modal_add__label-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal_add__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal_add__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal_add__group {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal_add__label,
+.modal_add__title {
+  color: var(--color-modal-title, #183b5b);
+  font-weight: 700;
+}
+
+.modal_add__field {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--color-modal-border, #d8e1ea);
+  border-radius: 9px;
+  background: var(--color-field-bg, #fff);
+  color: var(--color-field-text, #263c4a);
+  font: inherit;
+}
+
+.modal_add__checklist-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal_add__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.modal_add__check-item,
+.modal_add__checklist-add {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.modal_add__check-item label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.modal_add__checklist-new {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.modal_add__remove {
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #b54747;
+  cursor: pointer;
+}
+
+.modal_add__priority-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .modal_add,
+  .modal_detailed-view,
+  .modal_delet {
+    width: calc(100% - 24px);
+  }
+
+  .modal_add__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal_add__group {
+    width: 100%;
+  }
+
+  .modal_add__buttons,
+  .modal_detailed-view__buttons,
+  .modal_delet__buttons {
+    flex-wrap: wrap;
   }
 }
