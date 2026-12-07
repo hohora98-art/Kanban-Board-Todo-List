@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pendingList = document.querySelector("#pendingList");
   const progressList = document.querySelector("#progressList");
   const completedList = document.querySelector("#completedList");
+  const addButton = document.querySelector(".add-todo-btn");
 
   const lists = {
     pending: pendingList,
@@ -24,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedPriority = "all";
   let searchKeyword = "";
   let activeTab = "pending";
-  let editingTask = null;
 
   // ==========================================
   // 2. 공통 함수
@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. 카드 HTML 생성
   // ==========================================
 
-  // constants.js의 값으로 카드와 모달의 선택지 만들기
+  // constants.js의 값으로 카드의 선택지 만들기
   function createOptions(names, selectedValue) {
     let html = "";
     for (const value of Object.keys(names)) {
@@ -165,8 +165,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const dday = getDday(task.date);
 
-    const checklistHTML = task.checklist.length
-      ? task.checklist
+    const checklistItems = Array.isArray(task.checklist) ? task.checklist : [];
+    const checklistHTML = checklistItems.length
+      ? checklistItems
           .map(
             (item, index) => `
           <label>
@@ -291,8 +292,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const matchesSearch =
         task.title.toLowerCase().includes(searchKeyword) ||
-        task.checklist.some((item) =>
-          item.text.toLowerCase().includes(searchKeyword),
+        String(task.detail || "")
+          .toLowerCase()
+          .includes(searchKeyword) ||
+        (Array.isArray(task.checklist) ? task.checklist : []).some((item) =>
+          String(item.text || "")
+            .toLowerCase()
+            .includes(searchKeyword),
         );
 
       return matchesCategory && matchesPriority && matchesSearch;
@@ -336,9 +342,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const progress = tasks.filter((task) => task.status === "progress").length;
     const done = tasks.filter((task) => task.status === "done").length;
 
-    document.querySelector(".pending_count").textContent = pending;
-    document.querySelector(".progress_count").textContent = progress;
-    document.querySelector(".completed_count").textContent = done;
+    const pendingCount = document.querySelector(".pending_count");
+    const progressCount = document.querySelector(".progress_count");
+    const completedCount = document.querySelector(".completed_count");
+
+    if (pendingCount) pendingCount.textContent = pending;
+    if (progressCount) progressCount.textContent = progress;
+    if (completedCount) completedCount.textContent = done;
 
     document.querySelectorAll('[data-count="total"]').forEach((element) => {
       element.textContent = total;
@@ -360,14 +370,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
   // 7. 전체 진행률 계산
   // ==========================================
+
   const progressPercent = document.querySelector(".progress-percent");
   const barDone = document.querySelector(".bar-done");
 
   const circumference = 2 * Math.PI * 42;
 
   // 원형 프로그레스 바 초기 설정
-  barDone.style.strokeDasharray = circumference;
-  barDone.style.strokeDashoffset = circumference;
+  if (barDone) {
+    barDone.style.strokeDasharray = circumference;
+    barDone.style.strokeDashoffset = circumference;
+  }
 
   function updateProgress() {
     // 전체 할 일 개수
@@ -383,327 +396,159 @@ document.addEventListener("DOMContentLoaded", () => {
       totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
 
     // 원형 프로그레스 바 변경
-    barDone.style.strokeDashoffset = circumference * (1 - progress / 100);
+    if (barDone) {
+      barDone.style.strokeDashoffset = circumference * (1 - progress / 100);
+    }
 
     // 진행률 숫자 변경
-    progressPercent.textContent = `${progress}%`;
+    if (progressPercent) progressPercent.textContent = `${progress}%`;
   }
 
   // ==========================================
-  // 8. 할 일 추가 / 수정 모달 생성
+  // 8. modal.js와 데이터 연결
   // ==========================================
+  // 모달 UI와 모달 이벤트는 별도 modal.js가 전담합니다.
+  // 여기서는 modal.js가 사용하는 데이터 API만 제공합니다.
 
-  const modal = document.createElement("dialog");
-
-  modal.className = "task_modal";
-
-  modal.innerHTML = `
-    <form class="task_form">
-
-      <div class="modal_header">
-        <h2 class="modal_title">새 할 일 추가</h2>
-
-        <button type="button" class="modal_close" aria-label="닫기">
-          <img class="right_icon" src="./image/icon/icon-close.svg" alt="" width="15" height="15" />
-          <img class="dark_icon" src="./image/icon/icon-close-dark.svg" alt="" width="15" height="15" />
-        </button>
-      </div>
-
-      <div class="modal_body">
-
-        <label>
-          할 일 제목
-          <input
-            type="text"
-            name="title"
-            placeholder="할 일을 입력해주세요."
-            required
-            maxlength="60"
-          />
-        </label>
-
-        <label>
-          카테고리
-          <select name="category" required>
-            ${createOptions(CATEGORY_NAMES)}
-          </select>
-        </label>
-
-        <label>
-          우선순위
-          <select name="priority" required>
-            ${createOptions(PRIORITY_NAMES)}
-          </select>
-        </label>
-
-        <label>
-          완료 예정일
-          <input type="date" name="date" />
-        </label>
-
-        <label>
-          진행 상태
-          <select name="status">
-            ${createOptions(STATUS_NAMES)}
-          </select>
-        </label>
-
-        <div class="checklist_input_area">
-
-          <label>체크리스트</label>
-
-          <div class="checklist_input_list"></div>
-
-          <div class="checklist_add_area">
-            <input
-              type="text"
-              class="checklist_new_input"
-              placeholder="세부 할 일을 입력해주세요."
-              maxlength="80"
-            />
-
-            <button type="button" class="checklist_add_button">
-              추가
-            </button>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="modal_footer">
-        <button type="button" class="modal_cancel">취소</button>
-        <button type="submit" class="modal_submit">추가하기</button>
-      </div>
-
-    </form>
-  `;
-
-  document.body.appendChild(modal);
-
-  const form = modal.querySelector(".task_form");
-  const checklistInputList = modal.querySelector(".checklist_input_list");
-  const checklistNewInput = modal.querySelector(".checklist_new_input");
-
-  let modalChecklist = [];
-
-  // 모달 체크리스트 출력
-  function renderModalChecklist() {
-    checklistInputList.innerHTML = "";
-
-    modalChecklist.forEach((item, index) => {
-      const row = document.createElement("div");
-
-      row.className = "checklist_input_item";
-
-      row.innerHTML = `
-        <span>${escapeHTML(item.text)}</span>
-
-        <button
-          type="button"
-          class="checklist_remove_button"
-          data-index="${index}"
-        >
-          삭제
-        </button>
-      `;
-
-      checklistInputList.appendChild(row);
-    });
+  function getTodayString() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
   }
 
-  // 체크리스트 추가
-  modal.querySelector(".checklist_add_button").addEventListener("click", () => {
-    const text = checklistNewInput.value.trim();
-
-    if (!text) {
-      alert("체크리스트 내용을 입력해주세요.");
-      return;
-    }
-
-    modalChecklist.push({
-      text,
-      checked: false,
-    });
-
-    checklistNewInput.value = "";
-    renderModalChecklist();
-    checklistNewInput.focus();
-  });
-
-  // 체크리스트 입력창에서 Enter
-  checklistNewInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      modal.querySelector(".checklist_add_button").click();
-    }
-  });
-
-  // 체크리스트 삭제
-  checklistInputList.addEventListener("click", (event) => {
-    const button = event.target.closest(".checklist_remove_button");
-
-    if (!button) return;
-
-    const index = Number(button.dataset.index);
-
-    modalChecklist.splice(index, 1);
-    renderModalChecklist();
-  });
-
-  // 모달 열기
-  function openModal(task = null) {
-    editingTask = task;
-
-    form.reset();
-
-    modalChecklist = task ? task.checklist.map((item) => ({ ...item })) : [];
-
-    form.elements.title.value = task?.title || "";
-    form.elements.category.value = task?.category || DEFAULT_CATEGORY;
-    form.elements.priority.value = task?.priority || DEFAULT_PRIORITY;
-    form.elements.date.value = task?.date || "";
-    form.elements.status.value = task?.status || DEFAULT_STATUS;
-
-    modal.querySelector(".modal_title").textContent = task
-      ? "할 일 수정"
-      : "새 할 일 추가";
-
-    modal.querySelector(".modal_submit").textContent = task ? "적용" : "저장";
-
-    renderModalChecklist();
-
-    modal.showModal();
-  }
-
-  // 모달 닫기
-  function closeModal() {
-    modal.close();
-    editingTask = null;
-  }
-
-  modal.querySelector(".modal_close").addEventListener("click", closeModal);
-  modal.querySelector(".modal_cancel").addEventListener("click", closeModal);
-
-  // 바깥 영역 클릭 시 닫기
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeModal();
-    }
-  });
-
-  // 모달 저장
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const title = form.elements.title.value.trim();
-
-    if (!title) {
-      alert("할 일 제목을 입력해주세요.");
-      return;
-    }
-
-    if (addButton?.disabled) return;
-
-    if (editingTask) {
-      const current = tasks.find((task) => task.id === editingTask.id);
-      if (JSON.stringify(current) !== JSON.stringify(editingTask)) {
-        alert(
-          "다른 탭에서 이 할 일을 수정하거나 삭제했습니다. 목록을 다시 확인해주세요.",
-        );
-        return;
-      }
-    }
-
-    const task = {
-      id: editingTask ? editingTask.id : createId(),
-      title,
-      category: form.elements.category.value,
-      priority: form.elements.priority.value,
-      date: form.elements.date.value,
-      checklist: modalChecklist.map((item) => ({ ...item })),
+  function normalizeTask(task) {
+    return {
+      ...task,
+      checklist: Array.isArray(task.checklist)
+        ? task.checklist.map((item) => ({
+            text: String(item.text || ""),
+            checked: Boolean(item.checked),
+          }))
+        : [],
+      detail: String(task.detail || ""),
+      updated: task.updated || getTodayString(),
     };
+  }
 
-    setTaskStatus(task, form.elements.status.value);
-    addOrUpdateTask(tasks, task);
-    if (saveAndRender()) closeModal();
+  // modal.js에서 사용하는 데이터 API
+  window.TriplyTasks = {
+    // ID로 할 일 가져오기
+    getById(id) {
+      const task = tasks.find((item) => String(item.id) === String(id));
+      return task ? normalizeTask(task) : null;
+    },
+
+    // 새 할 일 추가
+    add(data) {
+      if (!data || !String(data.title || "").trim()) return null;
+
+      const task = normalizeTask({
+        id: createId(),
+        title: String(data.title).trim(),
+        detail: data.detail || "",
+        category:
+          data.category ||
+          (typeof DEFAULT_CATEGORY !== "undefined"
+            ? DEFAULT_CATEGORY
+            : "supplies"),
+        priority:
+          data.priority ||
+          (typeof DEFAULT_PRIORITY !== "undefined"
+            ? DEFAULT_PRIORITY
+            : "medium"),
+        date: data.date || "",
+        checklist: data.checklist || [],
+        status:
+          typeof DEFAULT_STATUS !== "undefined" ? DEFAULT_STATUS : "pending",
+        updated: getTodayString(),
+      });
+
+      if (typeof setTaskStatus === "function") {
+        setTaskStatus(task, task.status);
+      }
+
+      tasks.push(task);
+
+      return saveAndRender() ? task : null;
+    },
+
+    // 기존 할 일 수정
+    update(id, changes) {
+      const index = tasks.findIndex((item) => String(item.id) === String(id));
+
+      if (index < 0) return null;
+
+      const current = tasks[index];
+
+      const updatedTask = normalizeTask({
+        ...current,
+        ...changes,
+        id: current.id,
+        checklist: changes.checklist ?? current.checklist,
+        status: changes.status ?? current.status,
+        updated: getTodayString(),
+      });
+
+      if (typeof setTaskStatus === "function") {
+        setTaskStatus(updatedTask, updatedTask.status);
+      }
+
+      tasks[index] = updatedTask;
+
+      return saveAndRender() ? updatedTask : null;
+    },
+
+    // 할 일 삭제
+    remove(id) {
+      const nextTasks = tasks.filter((item) => String(item.id) !== String(id));
+
+      if (nextTasks.length === tasks.length) return false;
+
+      const previousTasks = tasks;
+      tasks = nextTasks;
+
+      if (!saveAndRender()) {
+        tasks = previousTasks;
+        renderTasks();
+        return false;
+      }
+
+      return true;
+    },
+  };
+
+  // ==========================================
+  // 9. 상태 변경 및 체크리스트 처리
+  // ==========================================
+
+  const todoContainer = document.querySelector(".todo_container");
+
+  todoContainer?.addEventListener("change", (event) => {
+    const card = event.target.closest(".task_card");
+
+    if (!card) return;
+
+    const id = card.dataset.id;
+    const task = tasks.find((item) => item.id === id);
+
+    if (!task) return;
+
+    if (event.target.matches(".task_status")) {
+      setTaskStatus(task, event.target.value);
+      saveAndRender();
+    }
+
+    if (event.target.matches(".checklist_checkbox")) {
+      const index = Number(event.target.dataset.index);
+      setChecklistItem(task, index, event.target.checked);
+      saveAndRender();
+    }
   });
 
   // ==========================================
-  // 9. 새 할 일 추가 버튼
-  // ==========================================
-
-  const addButton = document.querySelector(".add-todo-btn");
-
-  if (addButton) {
-    addButton.addEventListener("click", () => {
-      openModal();
-    });
-  }
-
-  // ==========================================
-  // 10. 카드 수정 및 삭제
-  // ==========================================
-
-  // document
-  //   .querySelector(".todo_container")
-  //   .addEventListener("click", (event) => {
-  //     const card = event.target.closest(".task_card");
-
-  //     if (!card) return;
-
-  //     const id = card.dataset.id;
-  //     const task = tasks.find((item) => item.id === id);
-
-  //     if (!task) return;
-
-  //     // 수정 버튼
-  //     if (event.target.closest(".edit_button")) {
-  //       openModal(task);
-  //     }
-
-  //     // 삭제 버튼
-  //     if (event.target.closest(".delete_button")) {
-  //       const confirmed = confirm("이 할 일을 삭제하시겠습니까?");
-
-  //       if (!confirmed) return;
-
-  //       tasks = tasks.filter((item) => item.id !== id);
-
-  //       saveAndRender();
-  //     }
-  //   });
-
-  // ==========================================
-  // 11. 상태 변경 및 체크리스트 처리
-  // ==========================================
-
-  document
-    .querySelector(".todo_container")
-    .addEventListener("change", (event) => {
-      const card = event.target.closest(".task_card");
-
-      if (!card) return;
-
-      const id = card.dataset.id;
-      const task = tasks.find((item) => item.id === id);
-
-      if (!task) return;
-
-      if (event.target.matches(".task_status")) {
-        setTaskStatus(task, event.target.value);
-        saveAndRender();
-      }
-
-      if (event.target.matches(".checklist_checkbox")) {
-        const index = Number(event.target.dataset.index);
-        setChecklistItem(task, index, event.target.checked);
-        saveAndRender();
-      }
-    });
-
-  // ==========================================
-  // 검색 기능
+  // 10. 검색 기능
   // ==========================================
 
   const searchInput = document.querySelector(".search-message");
@@ -711,6 +556,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 검색 실행 함수
   function searchDestination() {
+    if (!searchInput || !searchBtn) return;
+
     const keyword = searchInput.value.trim();
 
     if (keyword === "") {
@@ -729,6 +576,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 검색 초기화 함수
   function resetSearch() {
+    if (!searchInput || !searchBtn) return;
+
     // 검색어 초기화
     searchInput.value = "";
 
@@ -746,7 +595,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 검색 버튼 클릭
-  searchBtn.addEventListener("click", () => {
+  searchBtn?.addEventListener("click", () => {
     if (searchBtn.classList.contains("active")) {
       resetSearch();
     } else {
@@ -755,14 +604,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Enter 키 입력
-  searchInput.addEventListener("keydown", (event) => {
+  searchInput?.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       searchDestination();
     }
   });
 
   // ==========================================
-  // 13. 카테고리 필터
+  // 11. 카테고리 필터
   // ==========================================
 
   const categoryFilter = document.querySelector(".category-filter");
@@ -791,11 +640,19 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    buttons[0]?.classList.add("is-active");
+    const initialButton =
+      categoryFilter.querySelector('[data-category="all"]') || buttons[0];
+
+    initialButton?.classList.add("is-active");
+
+    if (initialButton) {
+      selectedCategory = initialButton.dataset.category || "all";
+      initialButton.setAttribute("aria-pressed", "true");
+    }
   }
 
   // ==========================================
-  // 14. 우선순위 필터
+  // 12. 우선순위 필터
   // ==========================================
 
   const prioritySelect = document.querySelector(".priority-filter select");
@@ -809,7 +666,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 15. 모바일 탭 전환
+  // 13. 모바일 탭 전환
   // ==========================================
 
   // 모바일 탭 버튼 가져오기
@@ -859,50 +716,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // 16. 초기 실행
+  // 14. 초기 실행
   // ==========================================
 
   refreshTasks();
   changeMobileTab("pending");
 });
-
-// 모바일 탭 버튼과 목록 요소 가져오기
-const mobileTabs = document.querySelectorAll(".mobile_tab");
-
-const todoColumns = {
-  pending: document.querySelector(".pending_column"),
-  progress: document.querySelector(".progress_column"),
-  done: document.querySelector(".completed_column"),
-};
-
-// 탭 전환 함수
-function showTodoList(selectedTab) {
-  // 모든 목록을 순회
-  Object.entries(todoColumns).forEach(([tabName, column]) => {
-    // 선택한 목록만 보이기
-    column.classList.toggle("active", tabName === selectedTab);
-  });
-
-  // 모든 버튼을 순회
-  mobileTabs.forEach((tab) => {
-    const isSelected = tab.dataset.tab === selectedTab;
-
-    // 선택된 버튼에만 active 클래스 추가
-    tab.classList.toggle("active", isSelected);
-
-    // 접근성 속성 변경
-    tab.setAttribute("aria-selected", isSelected);
-  });
-}
-
-// 각 탭 버튼에 클릭 이벤트 등록
-mobileTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const selectedTab = tab.dataset.tab;
-
-    showTodoList(selectedTab);
-  });
-});
-
-// 처음 화면은 할 일 목록으로 설정
-showTodoList("pending");
