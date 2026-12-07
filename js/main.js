@@ -130,7 +130,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // 저장 실패시 마지막으로 저장한 목록으로 화면 복구
       console.error(error);
       refreshTasks();
-      alert("저장하지 못했습니다. 최신 목록과 브라우저 저장 공간을 확인해 주세요.");
+      alert(
+        "저장하지 못했습니다. 최신 목록과 브라우저 저장 공간을 확인해 주세요.",
+      );
       return false;
     }
     renderTasks();
@@ -320,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    updateCounts();
+    updateCounts(filteredTasks);
     updateProgress();
   }
 
@@ -328,16 +330,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. 카드 개수 계산
   // ==========================================
 
-  function updateCounts() {
-    const total = tasks.length;
-    const pending = tasks.filter((task) => task.status === "pending").length;
-    const progress = tasks.filter((task) => task.status === "progress").length;
-    const done = tasks.filter((task) => task.status === "done").length;
+  function updateCounts(filteredTasks) {
+    // 현재 화면에 표시되는 필터링된 목록 기준으로 개수 계산
+    const countTasks = filteredTasks;
 
+    const total = countTasks.length;
+
+    const pending = countTasks.filter(
+      (task) => task.status === "pending",
+    ).length;
+
+    const progress = countTasks.filter(
+      (task) => task.status === "progress",
+    ).length;
+
+    const done = countTasks.filter((task) => task.status === "done").length;
+
+    // 각 구역 헤더 숫자 업데이트
     document.querySelector(".pending_count").textContent = pending;
     document.querySelector(".progress_count").textContent = progress;
     document.querySelector(".completed_count").textContent = done;
 
+    // 상단 요약 배지 숫자 업데이트
     document.querySelectorAll('[data-count="total"]').forEach((element) => {
       element.textContent = total;
     });
@@ -606,7 +620,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (editingTask) {
       const current = tasks.find((task) => task.id === editingTask.id);
       if (JSON.stringify(current) !== JSON.stringify(editingTask)) {
-        alert("다른 탭에서 이 할 일을 수정하거나 삭제했습니다. 목록을 다시 확인해주세요.");
+        alert(
+          "다른 탭에서 이 할 일을 수정하거나 삭제했습니다. 목록을 다시 확인해주세요.",
+        );
         return;
       }
     }
@@ -704,6 +720,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const searchInput = document.querySelector(".search-message");
   const searchBtn = document.querySelector("#searchBtn");
+
+  // 실시간 검색 이벤트
+  searchInput.addEventListener("input", () => {
+    searchKeyword = searchInput.value.trim().toLowerCase();
+
+    // 검색 결과 및 개수 실시간 갱신
+    renderTasks();
+
+    // 검색어 유무에 따라 아이콘 변경
+    searchBtn.classList.toggle("active", searchKeyword !== "");
+  });
 
   // 검색 실행 함수
   function searchDestination() {
