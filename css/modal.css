@@ -1,0 +1,240 @@
+.modal_add__calendar {
+  display: none;
+  padding: 12px 14px;
+  border: 1px solid var(--color-modal-border);
+  border-radius: 11px;
+  background-color: var(--color-field-bg);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.modal_add__group:focus-within .modal_add__calendar {
+  display: block;
+}
+
+.modal_add__month {
+  flex: 1;
+  width: 100%;
+}
+
+.modal_add__month caption {
+  padding-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal_add__month th {
+  padding-bottom: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-date-text-muted);
+}
+
+.modal_add__month td {
+  height: 42px;
+  padding: 2px 0;
+  text-align: center;
+}
+
+.modal_add__date {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  font-size: 14px;
+  color: var(--color-date-text);
+  cursor: pointer;
+}
+
+.modal_add__date--selected {
+  z-index: 0;
+  font-weight: 700;
+  color: var(--color-date-selected-text);
+}
+
+.modal_add__date--selected::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  border-radius: 50%;
+  background-color: var(--color-date-selected-bg);
+}
+
+.modal_detailed-view__check-item label,
+.modal_add__check-item label {
+  line-height: 1.2;
+}
+
+.modal_detailed-view__badge {
+  line-height: 1.2;
+}
+
+.modal_add__date-input {
+  background-image: url("../image/icon/icon-chevron.svg");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+}
+
+:root[data-theme="dark"] .modal_add__date-input {
+  background-image: url("../image/icon/icon-chevron-dark.svg");
+}
+
+.travel-day-dropdown {
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 0 30px;
+  border: 2px solid var(--color-modal-border);
+  background-color: var(--color-modal-bg);
+  color: var(--color-field-text);
+}
+
+.travel-day-dropdown.show {
+  display: flex;
+}
+
+.travel-day-dropdown__header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0 25px 20px;
+  border-bottom: 1px dashed var(--color-modal-border);
+}
+
+.travel-day-dropdown__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.travel-day-dropdown__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  line-height: 1.5;
+  color: var(--color-modal-title);
+}
+
+.travel-day-dropdown__close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+.travel-day-dropdown__desc {
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.travel-day-dropdown__inputs {
+  padding: 0 25px;
+}
+
+.travel-day-dropdown__label {
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-field-text);
+}
+
+.travel-day-dropdown__input {
+  height: auto;
+  padding: 13px 16px;
+  border: 1px solid var(--color-modal-border);
+  line-height: 1.5;
+  color: var(--color-field-text);
+}
+
+.travel-day-dropdown__calendar {
+  padding: 0 25px;
+}
+
+.travel-day-dropdown__month th,
+.travel-day-dropdown__guide {
+  color: var(--color-text-muted);
+}
+
+.travel-day-dropdown__guide {
+  line-height: 22px;
+}
+
+.travel-day-dropdown__summary {
+  gap: 12px;
+  margin: 0 25px;
+  background-color: var(--color-field-bg);
+  line-height: 20px;
+}
+
+.travel-day-dropdown__nights {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+}
+
+:root[data-theme="dark"] .travel-day-dropdown__label,
+:root[data-theme="dark"] .travel-day-dropdown__summary p {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .travel-day-dropdown__summary .travel-day-dropdown__nights {
+  color: var(--color-field-text);
+}
+
+.travel-day-dropdown__actions {
+  gap: 12px;
+  padding: 20px 25px 0;
+  border-top: 1px solid var(--color-modal-border);
+}
+
+.travel-day-dropdown__caption {
+  line-height: 17px;
+  color: var(--color-text-muted);
+}
+
+.travel-day-dropdown__buttons {
+  gap: 20px;
+}
+
+.travel-day-dropdown .commonbutton_ {
+  padding: 10px 35px;
+  border-radius: 13px;
+}
+
+.travel-day-dropdown .commonbutton_save {
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .travel-day-dropdown {
+    padding: 30px 0;
+  }
+
+  .travel-day-dropdown__header {
+    padding: 0 25px 20px;
+  }
+
+  .travel-day-dropdown__title {
+    font-size: 25px;
+    line-height: 1.5;
+  }
+
+  .travel-day-dropdown__inputs,
+  .travel-day-dropdown__calendar {
+    padding: 0 25px;
+  }
+
+  .travel-day-dropdown__summary {
+    margin: 0 25px;
+  }
+
+  .travel-day-dropdown__actions {
+    padding: 20px 25px 0;
+  }
+}
