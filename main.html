@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>캐리어싸</title>
+    <link rel="icon" type="image/png" href="./image/favicon.ico" />
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/theme.css" />
     <link rel="stylesheet" href="./css/dropdown.css" />
@@ -13,6 +14,7 @@
     <script src="./js/main.js" defer></script>
     <script src="./js/dropdown.js" defer></script>
     <script src="./js/storage.js" defer></script>
+    <script src="./js/modal.js"></script>
     <script src="./js/dark.js" defer></script>
   </head>
 
@@ -1901,7 +1903,32 @@
         </section>
       </main>
     </div>
+    <!-- 모달창 모음 -->
+    <!-- 삭제 모달 -->
+    <div class="modal_dim is_hidden">
+      <section class="modal_delet">
+        <div class="modal_delet__content">
+          <p class="modal_delet__icon">!</p>
+          <div class="modal_delet__text">
+            <h2 class="modal_delet__title">이 할 일을 삭제할까요?</h2>
+            <p class="modal_delet__name">
+              교토 숙소 예약하기교토 숙소 예약하기교토 숙소 예약하기교토 숙소
+              예약하기교토 숙소 예약하기...
+            </p>
+            <p class="modal_delet__notice">삭제한 할 일은 되돌릴 수 없어요.</p>
+          </div>
+        </div>
 
+        <div class="modal_delet__buttons">
+          <button class="commonbutton_ commonbutton_cancel" type="button">
+            취소
+          </button>
+          <button class="commonbutton_ commonbutton_danger" type="button">
+            삭제
+          </button>
+        </div>
+      </section>
+    </div>
     <!-- 할 일 추가 모달 -->
     <form class="modal_add">
       <header class="modal_add__header">

@@ -45,7 +45,9 @@ textarea {
   background-color: var(--color-modal-bg);
   color: var(--color-field-text);
 }
-
+.modal_delet {
+  border: none;
+}
 .modal_detailed-view__header,
 .modal_add__header,
 .country-select-dropdown__header {
@@ -251,7 +253,7 @@ textarea {
   gap: 40px;
   max-width: 360px;
   padding: 30px 40px;
-  border: 1px solid var(--color-delete-modal-border);
+  /* border: 1px solid var(--color-delete-modal-border); */
 }
 
 .modal_delet__content {
