@@ -19,33 +19,12 @@ document.addEventListener("DOMContentLoaded", () => {
     done: document.querySelector(".completed_column"),
   };
 
-  const categoryNames = {
-    transport: "교통·이동",
-    accommodation: "숙소",
-    itinerary: "여행 일정",
-    supplies: "준비물",
-  };
-
-  const priorityNames = {
-    high: "높음",
-    medium: "보통",
-    low: "낮음",
-  };
-
-  const statusNames = {
-    pending: "할 일",
-    progress: "진행 중",
-    done: "완료",
-  };
-
-  const STORAGE_KEY = "triplyTasks";
-
   let tasks = [];
   let selectedCategory = "all";
   let selectedPriority = "all";
   let searchKeyword = "";
   let activeTab = "pending";
-  let editingId = null;
+  let editingTask = null;
 
   // ==========================================
   // 2. 공통 함수
@@ -64,11 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       return entities[char];
     });
-  }
-
-  // 고유 ID 생성
-  function createId() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
 
   // 날짜를 YYYY.MM.DD 형식으로 변환
@@ -133,117 +107,59 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 3. 기존 HTML 카드 데이터 가져오기
+  // 3. 저장한 목록과 화면 동기화
   // ==========================================
 
-  function getInitialTasks() {
-    const initialTasks = [];
-
-    Object.entries(lists).forEach(([status, list]) => {
-      if (!list) return;
-
-      const cards = list.querySelectorAll(".task_card");
-
-      cards.forEach((card) => {
-        const categoryElement = card.querySelector(".category_tag");
-        const priorityElement = card.querySelector(".priority_tag");
-        const titleElement = card.querySelector(".task_title");
-        const dateElement = card.querySelector(".task_date");
-        const statusElement = card.querySelector(".task_status");
-
-        const checklist = Array.from(
-          card.querySelectorAll(".task_checklist label"),
-        ).map((label) => ({
-          text: label.querySelector("span")?.textContent.trim() || "",
-          checked: label.querySelector("input")?.checked || false,
-        }));
-
-        const categoryClass = Array.from(categoryElement?.classList || []).find(
-          (name) => name.startsWith("category_"),
-        );
-
-        const priorityClass = Array.from(priorityElement?.classList || []).find(
-          (name) => name.startsWith("priority_"),
-        );
-
-        const category = categoryClass
-          ? categoryClass.replace("category_", "")
-          : "transport";
-
-        const priority = priorityClass
-          ? priorityClass.replace("priority_", "")
-          : "medium";
-
-        let date = "";
-
-        if (dateElement) {
-          date = dateElement.textContent.trim().replace(/\./g, "-");
-
-          // YYYY-MM-DD 형식으로 정리
-          const parts = date.split("-");
-
-          if (parts.length === 3) {
-            date = [
-              parts[0],
-              parts[1].padStart(2, "0"),
-              parts[2].padStart(2, "0"),
-            ].join("-");
-          } else {
-            date = "";
-          }
-        }
-
-        initialTasks.push({
-          id: createId(),
-          title: titleElement?.textContent.trim() || "새 할 일",
-          category,
-          priority,
-          date,
-          status: statusElement?.value || status,
-          checklist,
-        });
-      });
-    });
-
-    return initialTasks;
-  }
-
-  // 저장된 데이터 불러오기
-  function loadTasks() {
+  function refreshTasks() {
     try {
-      const savedTasks = localStorage.getItem(STORAGE_KEY);
-
-      if (savedTasks) {
-        const parsedTasks = JSON.parse(savedTasks);
-
-        if (Array.isArray(parsedTasks)) {
-          tasks = parsedTasks;
-          return;
-        }
-      }
+      tasks = loadTasks();
+      if (addButton) addButton.disabled = false;
     } catch (error) {
-      console.error("할 일 데이터를 불러오지 못했습니다.", error);
+      console.error(error);
+      tasks = [];
+      if (addButton) addButton.disabled = true;
+      alert("목록을 읽을 수 없습니다. 기존 저장 데이터는 그대로 두었습니다.");
     }
-
-    // 저장 데이터가 없으면 기존 HTML 카드 사용
-    tasks = getInitialTasks();
-
-    saveTasks();
+    renderTasks();
   }
 
-  // 데이터 저장
-  function saveTasks() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  function saveAndRender() {
+    try {
+      saveTasks(tasks);
+    } catch (error) {
+      // 저장 실패시 마지막으로 저장한 목록으로 화면 복구
+      console.error(error);
+      refreshTasks();
+      alert("저장하지 못했습니다. 최신 목록과 브라우저 저장 공간을 확인해 주세요.");
+      return false;
+    }
+    renderTasks();
+    return true;
   }
+
+  // 다른 탭에서 목록을 저장하거나 저장소를 비운 경우
+  window.addEventListener("storage", (event) => {
+    if (event.key === TASKS_KEY || event.key === null) refreshTasks();
+  });
 
   // ==========================================
   // 4. 카드 HTML 생성
   // ==========================================
 
-  function createCardHTML(task) {
-    const categoryName = categoryNames[task.category] || "준비물";
+  // constants.js의 값으로 카드와 모달의 선택지 만들기
+  function createOptions(names, selectedValue) {
+    let html = "";
+    for (const value of Object.keys(names)) {
+      const selected = value === selectedValue ? "selected" : "";
+      html += `<option value="${value}" ${selected}>${names[value]}</option>`;
+    }
+    return html;
+  }
 
-    const priorityName = priorityNames[task.priority] || "보통";
+  function createCardHTML(task) {
+    const categoryName = CATEGORY_NAMES[task.category] || "준비물";
+
+    const priorityName = PRIORITY_NAMES[task.priority] || "보통";
 
     const dday = getDday(task.date);
 
@@ -346,17 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </span>
 
           <select class="task_status" aria-label="할 일 상태 변경">
-            <option value="pending" ${task.status === "pending" ? "selected" : ""}>
-              할 일
-            </option>
-
-            <option value="progress" ${task.status === "progress" ? "selected" : ""}>
-              진행 중
-            </option>
-
-            <option value="done" ${task.status === "done" ? "selected" : ""}>
-              완료
-            </option>
+            ${createOptions(STATUS_NAMES, task.status)}
           </select>
 
         </div>
@@ -496,7 +402,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <h2 class="modal_title">새 할 일 추가</h2>
 
         <button type="button" class="modal_close" aria-label="닫기">
-          ×
+          <img class="right_icon" src="./image/icon/icon-close.svg" alt="" width="15" height="15" />
+          <img class="dark_icon" src="./image/icon/icon-close-dark.svg" alt="" width="15" height="15" />
         </button>
       </div>
 
@@ -516,19 +423,14 @@ document.addEventListener("DOMContentLoaded", () => {
         <label>
           카테고리
           <select name="category" required>
-            <option value="transport">교통·이동</option>
-            <option value="accommodation">숙소</option>
-            <option value="itinerary">여행 일정</option>
-            <option value="supplies">준비물</option>
+            ${createOptions(CATEGORY_NAMES)}
           </select>
         </label>
 
         <label>
           우선순위
           <select name="priority" required>
-            <option value="high">높음</option>
-            <option value="medium" selected>보통</option>
-            <option value="low">낮음</option>
+            ${createOptions(PRIORITY_NAMES)}
           </select>
         </label>
 
@@ -540,9 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <label>
           진행 상태
           <select name="status">
-            <option value="pending">할 일</option>
-            <option value="progress">진행 중</option>
-            <option value="done">완료</option>
+            ${createOptions(STATUS_NAMES)}
           </select>
         </label>
 
@@ -651,17 +551,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 모달 열기
   function openModal(task = null) {
-    editingId = task ? task.id : null;
+    editingTask = task;
 
     form.reset();
 
     modalChecklist = task ? task.checklist.map((item) => ({ ...item })) : [];
 
     form.elements.title.value = task?.title || "";
-    form.elements.category.value = task?.category || "transport";
-    form.elements.priority.value = task?.priority || "medium";
+    form.elements.category.value = task?.category || DEFAULT_CATEGORY;
+    form.elements.priority.value = task?.priority || DEFAULT_PRIORITY;
     form.elements.date.value = task?.date || "";
-    form.elements.status.value = task?.status || "pending";
+    form.elements.status.value = task?.status || DEFAULT_STATUS;
 
     modal.querySelector(".modal_title").textContent = task
       ? "할 일 수정"
@@ -677,7 +577,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 모달 닫기
   function closeModal() {
     modal.close();
-    editingId = null;
+    editingTask = null;
   }
 
   modal.querySelector(".modal_close").addEventListener("click", closeModal);
@@ -701,34 +601,28 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const taskData = {
+    if (addButton?.disabled) return;
+
+    if (editingTask) {
+      const current = tasks.find((task) => task.id === editingTask.id);
+      if (JSON.stringify(current) !== JSON.stringify(editingTask)) {
+        alert("다른 탭에서 이 할 일을 수정하거나 삭제했습니다. 목록을 다시 확인해주세요.");
+        return;
+      }
+    }
+
+    const task = {
+      id: editingTask ? editingTask.id : createId(),
       title,
       category: form.elements.category.value,
       priority: form.elements.priority.value,
       date: form.elements.date.value,
-      status: form.elements.status.value,
       checklist: modalChecklist.map((item) => ({ ...item })),
     };
 
-    if (editingId) {
-      const index = tasks.findIndex((task) => task.id === editingId);
-
-      if (index !== -1) {
-        tasks[index] = {
-          ...tasks[index],
-          ...taskData,
-        };
-      }
-    } else {
-      tasks.push({
-        id: createId(),
-        ...taskData,
-      });
-    }
-
-    saveTasks();
-    renderTasks();
-    closeModal();
+    setTaskStatus(task, form.elements.status.value);
+    addOrUpdateTask(tasks, task);
+    if (saveAndRender()) closeModal();
   });
 
   // ==========================================
@@ -772,32 +666,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         tasks = tasks.filter((item) => item.id !== id);
 
-        saveTasks();
-        renderTasks();
+        saveAndRender();
       }
     });
 
   // ==========================================
   // 11. 상태 변경 및 체크리스트 처리
   // ==========================================
-
-  // 체크리스트 상태에 따라 카드 상태 자동 결정
-  function getStatusFromChecklist(checklist = []) {
-    const checkedCount = checklist.filter((item) => item.checked).length;
-
-    // 체크리스트가 없거나 체크한 항목이 없으면 할 일
-    if (checklist.length === 0 || checkedCount === 0) {
-      return "pending";
-    }
-
-    // 모든 항목을 체크했다면 완료
-    if (checkedCount === checklist.length) {
-      return "done";
-    }
-
-    // 일부만 체크했다면 진행 중
-    return "progress";
-  }
 
   document
     .querySelector(".todo_container")
@@ -811,48 +686,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!task) return;
 
-      // 상태 토글 변경
       if (event.target.matches(".task_status")) {
-        const newStatus = event.target.value;
-
-        // 카드 상태 변경
-        task.status = newStatus;
-
-        // 할 일 선택 시 체크리스트 전체 해제
-        if (newStatus === "pending") {
-          task.checklist.forEach((item) => {
-            item.checked = false;
-          });
-        }
-
-        // 완료 선택 시 체크리스트 전체 체크
-        else if (newStatus === "done") {
-          task.checklist.forEach((item) => {
-            item.checked = true;
-          });
-        }
-
-        // 변경된 데이터 저장 및 화면 갱신
-        saveTasks();
-        renderTasks();
-        return;
+        setTaskStatus(task, event.target.value);
+        saveAndRender();
       }
 
-      // 체크리스트 체크 상태 변경
       if (event.target.matches(".checklist_checkbox")) {
         const index = Number(event.target.dataset.index);
-
-        // 체크 상태 업데이트
-        if (task.checklist[index]) {
-          task.checklist[index].checked = event.target.checked;
-        }
-
-        // 체크리스트 상태에 따라 카드 상태 자동 변경
-        task.status = getStatusFromChecklist(task.checklist);
-
-        // 변경된 데이터 저장 및 화면 갱신
-        saveTasks();
-        renderTasks();
+        setChecklistItem(task, index, event.target.checked);
+        saveAndRender();
       }
     });
 
@@ -921,20 +763,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const categoryFilter = document.querySelector(".category-filter");
 
-  const categoryValues = [
-    "all",
-    "transport",
-    "accommodation",
-    "itinerary",
-    "supplies",
-  ];
-
   if (categoryFilter) {
     const buttons = categoryFilter.querySelectorAll("button");
 
-    buttons.forEach((button, index) => {
+    buttons.forEach((button) => {
       button.addEventListener("click", () => {
-        selectedCategory = categoryValues[index];
+        selectedCategory = button.dataset.category;
 
         buttons.forEach((item) => {
           item.setAttribute("aria-pressed", "false");
@@ -964,8 +798,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (prioritySelect) {
     prioritySelect.addEventListener("change", () => {
-      selectedPriority =
-        prioritySelect.value === "middle" ? "medium" : prioritySelect.value;
+      selectedPriority = prioritySelect.value;
 
       renderTasks();
     });
@@ -1022,40 +855,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // 16. 다크 모드
+  // 16. 초기 실행
   // ==========================================
 
-  const themeButton = document.querySelector("#themeBtn");
-
-  const savedTheme = localStorage.getItem("triplyTheme");
-
-  if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-  }
-
-  if (themeButton) {
-    themeButton.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-
-      const isDark = document.body.classList.contains("dark-mode");
-
-      localStorage.setItem("triplyTheme", isDark ? "dark" : "light");
-
-      themeButton.setAttribute(
-        "aria-label",
-        isDark ? "라이트 모드 전환" : "다크 모드 전환",
-      );
-    });
-  }
-
-  // ==========================================
-  // 17. 초기 실행
-  // ==========================================
-
-  loadTasks();
-
-  renderTasks();
-
+  refreshTasks();
   changeMobileTab("pending");
 });
 
