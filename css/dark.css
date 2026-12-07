@@ -1,0 +1,301 @@
+:root[data-theme="dark"] {
+  --color-sidebar-bg: #20485f;
+  --color-doing-accent: #f5cd7e;
+  --color-doing-accent-bg: #423925;
+  --color-pending-board-border: #162a3b;
+  --color-doing-board-border: #292821;
+  --color-done-board-border: #1b3a2e;
+}
+
+:root[data-theme="dark"] body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .side_bar {
+  --side_card_bg: var(--color-card);
+  --side_text: var(--color-text);
+  --side_muted: var(--color-card-description);
+  --side_primary: var(--color-button-bg);
+}
+
+:root[data-theme="dark"] .side_bar h1 {
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .useful_info {
+  background-color: var(--color-info-panel);
+}
+
+:root[data-theme="dark"] .side_weather h2,
+:root[data-theme="dark"] .side_weather_info p,
+:root[data-theme="dark"] .side_weather_info span {
+  color: var(--side_muted);
+}
+
+.side_cloud_dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .only-mobile-show-logo .mobile-logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .only-mobile-show-logo .mobile-logo-dark {
+  display: block;
+}
+
+:root[data-theme="dark"] #themeBtn {
+  border-color: var(--color-border);
+  background-color: var(--color-surface-soft);
+}
+
+:root[data-theme="dark"] .trip-location {
+  background-color: var(--color-destination-chip-bg);
+  color: var(--color-destination-chip-text);
+}
+
+:root[data-theme="dark"] .progress {
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+}
+
+:root[data-theme="dark"] .progress-percent {
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .circle-bg {
+  stroke: var(--color-surface-soft);
+}
+
+:root[data-theme="dark"] .bar-done {
+  stroke: var(--color-progress-ring);
+}
+
+:root[data-theme="dark"] .progress-info p:first-child {
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .progress-info p:last-child {
+  color: var(--color-card-description);
+}
+
+:root[data-theme="dark"] .status-btn.total {
+  background-color: var(--color-surface-soft);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .status-btn.todo {
+  background-color: var(--color-progress-todo-bg);
+  color: var(--color-progress-todo-text);
+}
+
+:root[data-theme="dark"] .status-btn.doing {
+  background-color: var(--color-progress-doing-bg);
+}
+
+:root[data-theme="dark"] .status-btn.done {
+  background-color: var(--color-progress-done-bg);
+}
+
+:root[data-theme="dark"] .search-plus-filter,
+:root[data-theme="dark"] .search {
+  border-color: var(--color-search-border);
+  background-color: var(--color-surface);
+}
+
+:root[data-theme="dark"] .vertical-bar::before,
+:root[data-theme="dark"] .priority-filter::before {
+  background-color: var(--color-divider);
+}
+
+:root[data-theme="dark"] .search-message {
+  color: var(--color-filter-text);
+}
+
+:root[data-theme="dark"] .search_btn,
+:root[data-theme="dark"] .close_icon {
+  background-color: var(--color-filter-selected-bg);
+}
+
+:root[data-theme="dark"] .category-filter button[aria-pressed="false"] {
+  background-color: var(--color-filter-chip-bg);
+  color: var(--color-filter-chip-text);
+}
+
+:root[data-theme="dark"] .category-filter button[aria-pressed="true"],
+:root[data-theme="dark"] .category-filter button.is-active {
+  background-color: var(--color-filter-selected-bg);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .priority-filter select {
+  border-color: var(--color-filter-border);
+  background-color: var(--color-filter-bg);
+  color: var(--color-filter-text);
+}
+
+:root[data-theme="dark"] .pending_column .todo_header h2 {
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .progress_column .todo_header h2 {
+  color: var(--color-doing-accent);
+}
+
+:root[data-theme="dark"] .completed_column .todo_header h2 {
+  color: var(--color-badge-low-text);
+}
+
+:root[data-theme="dark"] .pending_count {
+  background-color: var(--color-ticket-border);
+  color: var(--color-white);
+}
+
+:root[data-theme="dark"] .progress_count {
+  background-color: var(--color-doing-accent-bg);
+  color: var(--color-doing-accent);
+}
+
+:root[data-theme="dark"] .completed_count {
+  background-color: var(--color-badge-low-bg);
+  color: var(--color-badge-low-text);
+}
+
+:root[data-theme="dark"] .pending_list {
+  border-color: var(--color-pending-board-border);
+  background-color: var(--color-board-bg);
+}
+
+:root[data-theme="dark"] .progress_list {
+  border-color: var(--color-doing-board-border);
+  background-color: var(--color-board-bg);
+}
+
+:root[data-theme="dark"] .completed_list {
+  border-color: var(--color-done-board-border);
+  background-color: var(--color-board-bg);
+}
+
+:root[data-theme="dark"] .todo_list .empty_message {
+  color: var(--color-placeholder);
+}
+
+:root[data-theme="dark"] .task_card {
+  background-color: var(--color-card);
+}
+
+:root[data-theme="dark"] .pending_list .task_card {
+  --ticket-border: var(--color-ticket-border);
+  --ticket-bg: var(--color-board-bg);
+  border-color: var(--color-ticket-border);
+}
+
+:root[data-theme="dark"] .progress_list .task_card {
+  --ticket-border: var(--color-doing-accent);
+  --ticket-bg: var(--color-board-bg);
+  border-color: var(--color-doing-accent);
+}
+
+:root[data-theme="dark"] .completed_list .task_card {
+  --ticket-border: var(--color-badge-low-text);
+  --ticket-bg: var(--color-board-bg);
+  border-color: var(--color-badge-low-text);
+}
+
+:root[data-theme="dark"] .pending_list .task_top {
+  border-bottom: 1px dashed var(--color-ticket-border);
+}
+
+:root[data-theme="dark"] .progress_list .task_top {
+  border-bottom: 1px dashed var(--color-doing-accent);
+}
+
+:root[data-theme="dark"] .completed_list .task_top {
+  border-bottom: 1px dashed var(--color-badge-low-text);
+}
+
+:root[data-theme="dark"] .pending_list .task_bottom {
+  border-top: 1px solid var(--color-ticket-border);
+}
+
+:root[data-theme="dark"] .progress_list .task_bottom {
+  border-top: 1px solid var(--color-doing-accent);
+}
+
+:root[data-theme="dark"] .completed_list .task_bottom {
+  border-top: 1px solid var(--color-badge-low-text);
+}
+
+:root[data-theme="dark"] .category_transport,
+:root[data-theme="dark"] .category_accommodation,
+:root[data-theme="dark"] .category_itinerary,
+:root[data-theme="dark"] .category_supplies {
+  border-color: var(--color-category-border);
+  background-color: var(--color-category-bg);
+  color: var(--color-category-text);
+}
+
+:root[data-theme="dark"] .priority_low {
+  border-color: var(--color-badge-low-border);
+  background-color: var(--color-badge-low-bg);
+  color: var(--color-badge-low-text);
+}
+
+:root[data-theme="dark"] .priority_medium {
+  border-color: var(--color-doing-accent);
+  background-color: var(--color-doing-accent-bg);
+  color: var(--color-doing-accent);
+}
+
+:root[data-theme="dark"] .priority_high {
+  border-color: var(--color-tag-high-border);
+  background-color: var(--color-tag-high-bg);
+  color: var(--color-tag-high-text);
+}
+
+:root[data-theme="dark"] .edit_button path,
+:root[data-theme="dark"] .delete_button path {
+  stroke: var(--color-card-description);
+}
+
+:root[data-theme="dark"] .task_title {
+  color: var(--color-card-title);
+}
+
+:root[data-theme="dark"] .task_checklist label,
+:root[data-theme="dark"] .task_checklist input:checked + span {
+  color: var(--color-card-description);
+}
+
+:root[data-theme="dark"] .dday_0,
+:root[data-theme="dark"] .dday_1,
+:root[data-theme="dark"] .dday_2,
+:root[data-theme="dark"] .dday_3,
+:root[data-theme="dark"] .dday_4,
+:root[data-theme="dark"] .dday_5,
+:root[data-theme="dark"] .dday_6,
+:root[data-theme="dark"] .dday_7 {
+  background-color: var(--color-tag-high-bg);
+  color: var(--color-tag-high-text);
+}
+
+:root[data-theme="dark"] .task_status {
+  background-color: var(--color-card);
+  color: var(--color-text);
+}
+
+@media (min-width: 769px) {
+  :root[data-theme="dark"] .side_bar {
+    --side_bg: var(--color-sidebar-bg);
+    --side_primary: var(--color-primary);
+  }
+
+  :root[data-theme="dark"] .useful_info {
+    background: none;
+  }
+
+  :root[data-theme="dark"] .side_cloud_dark {
+    display: block;
+  }
+}
