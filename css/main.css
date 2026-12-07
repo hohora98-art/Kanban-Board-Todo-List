@@ -1051,7 +1051,8 @@ main {
 }
 
 /* 보통 */
-.priority_medium {
+.priority_medium,
+.modal_detailed-view__badge--medium {
   background-color: #fff8dc;
   border: 1px solid #f7e7a9;
   color: #cfa400;
@@ -1486,5 +1487,13 @@ body::-webkit-scrollbar {
   .mobile_tab[data-tab="done"].active {
     background-color: #10b981;
     color: white;
+  }
+}
+
+@media (max-width: 768px) {
+  .pending_column[hidden],
+  .progress_column[hidden],
+  .completed_column[hidden] {
+    display: none !important;
   }
 }

@@ -681,14 +681,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 각 컨테이너 표시 여부 설정
     Object.entries(columns).forEach(([status, column]) => {
-      if (!column) return;
-
       if (isMobile) {
         // 모바일: 선택한 컨테이너만 표시
         column.hidden = status !== tab;
+        column.classList.toggle("active", status === tab);
       } else {
         // PC: 모든 컨테이너 표시
         column.hidden = false;
+        column.classList.add("active");
       }
     });
 

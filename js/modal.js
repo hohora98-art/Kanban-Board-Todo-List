@@ -672,7 +672,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // // ========================================
-  // // 7. 삭제 확인 모달
+  // // 삭제 확인 모달
   // // ========================================
 
   const deleteName = deleteModal.querySelector(".modal_delet__name");
