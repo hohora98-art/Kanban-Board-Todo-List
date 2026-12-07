@@ -1,6 +1,7 @@
 /* =========================================
    삭제 모달 제어 영역
 ========================================= */
+
 const modalDim = document.querySelector(".modal_dim");
 const modalCancelBtn = modalDim?.querySelector(".commonbutton_cancel");
 const modalDeleteBtn = modalDim?.querySelector(".commonbutton_danger");
@@ -79,6 +80,7 @@ modalDeleteBtn?.addEventListener("click", (e) => {
       parentList.innerHTML = `<p class="empty_message">${emptyText}</p>`;
     }
 
+    // 상단 및 구역별 카운트 숫자 즉시 업데이트
     refreshDomCounts();
   }
 

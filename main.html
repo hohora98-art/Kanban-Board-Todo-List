@@ -17,7 +17,7 @@
     <script src="./js/storage.js" defer></script>
     <script src="./js/main.js" defer></script>
     <script src="./js/weather.js" defer></script>
-    <script src="./js/modal.js"></script>
+    <script src="./js/modal.js" defer></script>
     <script src="./js/dark.js" defer></script>
     <script src="./js/query.js" defer></script>
   </head>
@@ -1405,12 +1405,15 @@
                 <p class="travel-day-dropdown__caption">TRAVEL DATES</p>
                 <div class="travel-day-dropdown__buttons">
                   <button
-                    class="commonbutton_ commonbutton_cancel"
+                    class="commonbutton_ commonbutton_day-cancel"
                     type="button"
                   >
                     취소
                   </button>
-                  <button class="commonbutton_ commonbutton_save" type="button">
+                  <button
+                    class="commonbutton_ commonbutton_apply"
+                    type="button"
+                  >
                     적용
                   </button>
                 </div>
@@ -1659,16 +1662,46 @@
 
             <!-- 카테고리 필터 (목록 구조 및 선택 상태 표시) -->
             <ul class="category-filter">
-              <li><button type="button" data-category="all" aria-pressed="true">전체</button></li>
               <li>
-                <button type="button" data-category="transport" aria-pressed="false">교통 · 이동</button>
-              </li>
-              <li><button type="button" data-category="accommodation" aria-pressed="false">숙소</button></li>
-              <li>
-                <button type="button" data-category="itinerary" aria-pressed="false">여행 일정</button>
+                <button type="button" data-category="all" aria-pressed="true">
+                  전체
+                </button>
               </li>
               <li>
-                <button type="button" data-category="supplies" aria-pressed="false">준비물</button>
+                <button
+                  type="button"
+                  data-category="transport"
+                  aria-pressed="false"
+                >
+                  교통 · 이동
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-category="accommodation"
+                  aria-pressed="false"
+                >
+                  숙소
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-category="itinerary"
+                  aria-pressed="false"
+                >
+                  여행 일정
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-category="supplies"
+                  aria-pressed="false"
+                >
+                  준비물
+                </button>
               </li>
             </ul>
 
@@ -1728,7 +1761,6 @@
               <div class="todo_header">
                 <span class="todo_icon pending_icon">
                   <svg
-                    class="right_icon"
                     width="22"
                     height="21"
                     viewBox="0 0 22 21"
@@ -1741,22 +1773,6 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       stroke="#0EA5E9"
-                    />
-                  </svg>
-                  <svg
-                    class="dark_icon"
-                    width="22"
-                    height="21"
-                    viewBox="0 0 22 21"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M1 3.22888L2.06811 4.34332L4.20432 1M7.40863 3.22888H20.2259M1 11.03L2.06811 12.1444L4.20432 8.80107M7.40863 11.03H20.2259M1 18.831L2.06811 19.9455L4.20432 16.6021M7.40863 18.831H20.2259"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#7CC7E7"
                     />
                   </svg>
                 </span>
