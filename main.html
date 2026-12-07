@@ -11,9 +11,12 @@
     <link rel="stylesheet" href="./css/modal.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/dark.css" />
-    <script src="./js/main.js" defer></script>
+    <script src="./js/constants.js" defer></script>
+    <script src="./js/todos.js" defer></script>
     <script src="./js/dropdown.js" defer></script>
     <script src="./js/storage.js" defer></script>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/weather.js" defer></script>
     <script src="./js/modal.js"></script>
     <script src="./js/dark.js" defer></script>
   </head>
@@ -1655,16 +1658,16 @@
 
             <!-- 카테고리 필터 (목록 구조 및 선택 상태 표시) -->
             <ul class="category-filter">
-              <li><button type="button" aria-pressed="true">전체</button></li>
+              <li><button type="button" data-category="all" aria-pressed="true">전체</button></li>
               <li>
-                <button type="button" aria-pressed="false">교통 · 이동</button>
+                <button type="button" data-category="transport" aria-pressed="false">교통 · 이동</button>
               </li>
-              <li><button type="button" aria-pressed="false">숙소</button></li>
+              <li><button type="button" data-category="accommodation" aria-pressed="false">숙소</button></li>
               <li>
-                <button type="button" aria-pressed="false">여행 일정</button>
+                <button type="button" data-category="itinerary" aria-pressed="false">여행 일정</button>
               </li>
               <li>
-                <button type="button" aria-pressed="false">준비물</button>
+                <button type="button" data-category="supplies" aria-pressed="false">준비물</button>
               </li>
             </ul>
 
@@ -1673,7 +1676,7 @@
               <select aria-label="우선순위 선택" id="">
                 <option value="all">전체 우선순위</option>
                 <option value="high">높음</option>
-                <option value="middle">보통</option>
+                <option value="medium">보통</option>
                 <option value="low">낮음</option>
               </select>
             </div>

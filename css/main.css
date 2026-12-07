@@ -1491,10 +1491,13 @@ main {
 }
 
 .modal_close {
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
   border: none;
   background: transparent;
-  font-size: 27px;
-  color: #71869b;
   cursor: pointer;
 }
 
