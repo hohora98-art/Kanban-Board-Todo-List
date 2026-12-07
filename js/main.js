@@ -667,9 +667,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ? "할 일 수정"
       : "새 할 일 추가";
 
-    modal.querySelector(".modal_submit").textContent = task
-      ? "수정하기"
-      : "추가하기";
+    modal.querySelector(".modal_submit").textContent = task ? "적용" : "저장";
 
     renderModalChecklist();
 
@@ -859,7 +857,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   // ==========================================
-  // 12. 검색 기능
+  // 검색 기능
   // ==========================================
 
   const searchInput = document.querySelector(".search-message");
@@ -867,14 +865,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 검색 실행 함수
   function searchDestination() {
-    searchKeyword = searchInput.value.trim().toLowerCase();
+    const keyword = searchInput.value.trim();
 
-    // 검색어를 적용하여 목록 다시 그리기
+    if (keyword === "") {
+      searchInput.focus();
+      return;
+    }
+
+    searchKeyword = keyword.toLowerCase();
+
+    // 검색 결과 출력
     renderTasks();
+
+    // 돋보기 -> X 아이콘 변경
+    searchBtn.classList.add("active");
+  }
+
+  // 검색 초기화 함수
+  function resetSearch() {
+    // 검색어 초기화
+    searchInput.value = "";
+
+    // 검색 조건 초기화
+    searchKeyword = "";
+
+    // 전체 목록 다시 출력
+    renderTasks();
+
+    // X -> 돋보기 아이콘 변경
+    searchBtn.classList.remove("active");
+
+    // 검색창에 포커스
+    searchInput.focus();
   }
 
   // 검색 버튼 클릭
-  searchBtn.addEventListener("click", searchDestination);
+  searchBtn.addEventListener("click", () => {
+    if (searchBtn.classList.contains("active")) {
+      resetSearch();
+    } else {
+      searchDestination();
+    }
+  });
 
   // Enter 키 입력
   searchInput.addEventListener("keydown", (event) => {
