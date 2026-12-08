@@ -243,7 +243,7 @@
         </div>
 
         <h1>현지 유용한 정보</h1>
-        <section class="useful_info">
+        <div class="useful_info">
           <!-- 환율 계산기 -->
           <section class="exchange side_card side_exchange">
             <h2>환율 계산기</h2>
@@ -385,12 +385,12 @@
               </span>
             </a>
           </section>
-        </section>
+        </div>
       </aside>
 
       <!-- 오른쪽 메인 화면 -->
       <main class="main">
-        <header class="trip-header">
+        <div class="trip-header">
           <!-- 모바일에서만 노출될 로고 -->
           <a href="#" class="only-mobile-show-logo" aria-label="캐리어싹">
             <!-- 라이트 모드용 로고 -->
@@ -567,7 +567,7 @@
             </div>
             <!-- 국가 선택 드롭다운 옵션창 -->
             <form class="country-select-dropdown">
-              <header class="country-select-dropdown__header">
+              <div class="country-select-dropdown__header">
                 <div class="country-select-dropdown__heading">
                   <h2 class="country-select-dropdown__title">
                     <svg
@@ -640,7 +640,7 @@
                     width="13"
                   />
                 </button>
-              </header>
+              </div>
 
               <div class="country-select-dropdown__body">
                 <p class="country-select-dropdown__current">
@@ -769,7 +769,7 @@
             </div>
             <!-- 날짜 설정 드롭다운 옵션창 -->
             <div class="travel-day-dropdown">
-              <header class="travel-day-dropdown__header">
+              <div class="travel-day-dropdown__header">
                 <div class="travel-day-dropdown__heading">
                   <h2 class="travel-day-dropdown__title">
                     <img
@@ -808,7 +808,7 @@
                     width="13"
                   />
                 </button>
-              </header>
+              </div>
 
               <div class="travel-day-dropdown__inputs">
                 <div class="travel-day-dropdown__field">
@@ -1457,9 +1457,9 @@
               />
             </svg>
           </button>
-        </header>
+        </div>
 
-        <section class="progress">
+        <div class="progress">
           <div class="progress-status">
             <div class="progress-circle">
               <svg viewBox="0 0 100 100">
@@ -1494,7 +1494,7 @@
               완료 <span data-count="done">0</span>
             </li>
           </ul>
-        </section>
+        </div>
 
         <!-- 검색 및 필터 -->
         <div class="toolbar">
@@ -1709,7 +1709,7 @@
 
             <!-- 우선순위 필터 -->
             <div class="priority-filter">
-              <select aria-label="우선순위 선택" id="">
+              <select aria-label="우선순위 선택" id="priority-select">
                 <option value="all">전체 우선순위</option>
                 <option value="high">높음</option>
                 <option value="medium">보통</option>
@@ -1723,43 +1723,62 @@
           </button>
         </div>
 
-        <section class="main_content">
+        <div class="main_content">
           <section class="todo_container">
             <!-- 모바일 목록 선택 버튼 -->
-            <div class="mobile_todo_tabs" role="tablist">
+            <div
+              class="mobile_todo_tabs"
+              role="tablist"
+              aria-label="할 일 목록"
+            >
               <button
                 type="button"
+                id="tab-pending"
                 class="mobile_tab active"
                 data-tab="pending"
                 role="tab"
+                aria-controls="panel-pending"
                 aria-selected="true"
+                tabindex="0"
               >
                 할 일
               </button>
 
               <button
                 type="button"
+                id="tab-progress"
                 class="mobile_tab"
                 data-tab="progress"
                 role="tab"
+                aria-controls="panel-progress"
                 aria-selected="false"
+                tabindex="-1"
               >
                 진행 중
               </button>
 
               <button
                 type="button"
+                id="tab-done"
                 class="mobile_tab"
                 data-tab="done"
                 role="tab"
+                aria-controls="panel-done"
                 aria-selected="false"
+                tabindex="-1"
               >
                 완료
               </button>
             </div>
 
             <!-- 할 일 -->
-            <div class="todo_column pending_column active">
+            <div
+              class="todo_column pending_column active"
+              id="panel-pending"
+              role="tabpanel"
+              aria-labelledby="tab-pending"
+              tabindex="0"
+            >
               <div class="todo_header">
                 <span class="todo_icon pending_icon">
                   <svg
@@ -1782,16 +1801,18 @@
                 <span class="count pending_count">0</span>
               </div>
 
-              <div
-                class="todo_list pending_list"
-                id="pendingList"
-                role="tabpanel"
-                aria-labelledby="tab-pending"
-              ></div>
+              <div class="todo_list pending_list" id="pendingList"></div>
+              <!-- 현재 할 일 카드들 -->
             </div>
 
             <!-- 진행 중 -->
-            <div class="todo_column progress_column">
+            <div
+              class="todo_column progress_column"
+              id="panel-progress"
+              role="tabpanel"
+              aria-labelledby="tab-progress"
+              tabindex="0"
+            >
               <div class="todo_header">
                 <span class="todo_icon progress_icon">
                   <svg
@@ -1845,18 +1866,19 @@
                 <span class="count progress_count">0</span>
               </div>
 
-              <div
-                class="todo_list progress_list"
-                id="progressList"
-                role="tabpanel"
-                aria-labelledby="tab-progress"
-              >
+              <div class="todo_list progress_list" id="progressList">
                 <p class="empty_message">진행 중인 할 일이 없습니다.</p>
               </div>
             </div>
 
             <!-- 완료 -->
-            <div class="todo_column completed_column">
+            <div
+              class="todo_column completed_column"
+              id="panel-done"
+              role="tabpanel"
+              aria-labelledby="tab-done"
+              tabindex="0"
+            >
               <div class="todo_header">
                 <span class="todo_icon completed_icon">
                   <svg
@@ -1910,17 +1932,12 @@
                 <span class="count completed_count">0</span>
               </div>
 
-              <div
-                class="todo_list completed_list"
-                id="completedList"
-                role="tabpanel"
-                aria-labelledby="tab-completed"
-              >
+              <div class="todo_list completed_list" id="completedList">
                 <p class="empty_message">완료된 할 일이 없습니다.</p>
               </div>
             </div>
           </section>
-        </section>
+        </div>
       </main>
     </div>
     <!-- 모달창 모음 -->
@@ -2089,7 +2106,6 @@
                 type="date"
                 id="add-date"
                 name="date"
-                placeholder="YYYY.MM.DD"
                 required
               />
             </div>
@@ -2261,7 +2277,7 @@
               <input
                 class="modal_add__field modal_add__input modal_add__date-input"
                 type="date"
-                id="add-date"
+                id="edit-date"
                 name="date"
                 required
               />
