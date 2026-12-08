@@ -614,7 +614,10 @@ document.addEventListener("DOMContentLoaded", () => {
   deleteConfirmButton?.addEventListener("click", () => {
     if (!deleteTaskId) return;
 
-    window.TriplyTasks.remove(deleteTaskId);
+    const result = window.TriplyTasks.remove(deleteTaskId);
+
+    // 삭제 실패시 모달 유지
+    if (!result) return;
 
     deleteTaskId = null;
 
