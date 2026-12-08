@@ -158,9 +158,8 @@ document.addEventListener("DOMContentLoaded", () => {
         updated: getTodayString(),
       });
 
-      if (typeof setTaskStatus === "function") {
-        setTaskStatus(task, task.status);
-      }
+      // 새 할일 등록시 체크리스트 기준으로 진행상태 설정
+      updateStatusFromChecklist(task);
 
       tasks.push(task);
 
@@ -189,8 +188,12 @@ document.addEventListener("DOMContentLoaded", () => {
         updated: getTodayString(),
       });
 
-      if (typeof setTaskStatus === "function") {
-        setTaskStatus(updatedTask, updatedTask.status);
+      // 체크리스트 변경시에만 진행상태 다시 계산
+      if (
+        JSON.stringify(current.checklist) !==
+        JSON.stringify(updatedTask.checklist)
+      ) {
+        updateStatusFromChecklist(updatedTask);
       }
 
       tasks[index] = updatedTask;
@@ -206,19 +209,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      const previousTasks = tasks;
-
       tasks = nextTasks;
 
-      if (!saveAndRender()) {
-        tasks = previousTasks;
-
-        renderTasks();
-
-        return false;
-      }
-
-      return true;
+      return saveAndRender();
     },
   };
 

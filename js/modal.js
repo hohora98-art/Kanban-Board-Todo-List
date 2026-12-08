@@ -1,107 +1,3 @@
-/* =========================================
-   삭제 모달 제어 영역
-========================================= */
-
-const modalDim = document.querySelector(".modal_dim");
-const modalCancelBtn = modalDim?.querySelector(".commonbutton_cancel");
-const modalDeleteBtn = modalDim?.querySelector(".commonbutton_danger");
-
-let targetTaskCard = null;
-
-// 상단 및 각 구역의 카운트 숫자를 현재 화면에 남은 카드 기준으로 재계산하는 함수
-function refreshDomCounts() {
-  const pending = document.querySelectorAll(".pending_list .task_card").length;
-  const progress = document.querySelectorAll(
-    ".progress_list .task_card",
-  ).length;
-  // 완료 목록 클래스명이 done_list 또는 completed_list 둘 중 무엇이든 대응
-  const done = document.querySelectorAll(
-    ".done_list .task_card, .completed_list .task_card",
-  ).length;
-  const total = pending + progress + done;
-
-  // 각 구역 헤더 숫자 업데이트
-  const pendingEl = document.querySelector(".pending_count");
-  const progressEl = document.querySelector(".progress_count");
-  const completedEl = document.querySelector(".completed_count");
-
-  if (pendingEl) pendingEl.textContent = pending;
-  if (progressEl) progressEl.textContent = progress;
-  if (completedEl) completedEl.textContent = done;
-
-  // 상단 요약 배지([data-count]) 숫자 업데이트
-  document
-    .querySelectorAll('[data-count="total"]')
-    .forEach((el) => (el.textContent = total));
-  document
-    .querySelectorAll('[data-count="todo"]')
-    .forEach((el) => (el.textContent = pending));
-  document
-    .querySelectorAll('[data-count="doing"]')
-    .forEach((el) => (el.textContent = progress));
-  document
-    .querySelectorAll('[data-count="done"]')
-    .forEach((el) => (el.textContent = done));
-}
-
-// .delete_button 클릭 시 -> 대상 카드를 기억해 두고 모달 열기
-document.addEventListener("click", (e) => {
-  const deleteBtn = e.target.closest(".delete_button");
-  if (deleteBtn) {
-    e.stopPropagation();
-    targetTaskCard = deleteBtn.closest(".task_card");
-    modalDim?.classList.remove("is_hidden");
-  }
-});
-
-// 모달 내 [삭제] 버튼(.commonbutton_danger) 클릭 시 -> 카드 삭제 + 빈 문구 출력 + 카운트 갱신
-modalDeleteBtn?.addEventListener("click", (e) => {
-  e.stopPropagation();
-
-  if (targetTaskCard) {
-    const parentList = targetTaskCard.parentElement;
-
-    // 카드 삭제
-    targetTaskCard.remove();
-    targetTaskCard = null;
-
-    // 남은 카드가 0개면 빈 안내 문구 삽입
-    if (parentList && parentList.querySelectorAll(".task_card").length === 0) {
-      let emptyText = "할 일이 없습니다.";
-      if (parentList.classList.contains("progress_list")) {
-        emptyText = "진행 중인 할 일이 없습니다.";
-      } else if (
-        parentList.classList.contains("done_list") ||
-        parentList.classList.contains("completed_list")
-      ) {
-        emptyText = "완료된 할 일이 없습니다.";
-      }
-
-      parentList.innerHTML = `<p class="empty_message">${emptyText}</p>`;
-    }
-
-    // 상단 및 구역별 카운트 숫자 즉시 업데이트
-    refreshDomCounts();
-  }
-
-  modalDim?.classList.add("is_hidden");
-});
-
-// [취소] 버튼 클릭 시 -> 초기화 후 모달 닫기
-modalCancelBtn?.addEventListener("click", (e) => {
-  e.stopPropagation();
-  targetTaskCard = null;
-  modalDim?.classList.add("is_hidden");
-});
-
-// 어두운 배경 바깥 클릭 시 -> 초기화 후 모달 닫기
-modalDim?.addEventListener("click", (e) => {
-  if (e.target === modalDim) {
-    targetTaskCard = null;
-    modalDim?.classList.add("is_hidden");
-  }
-});
-
 document.addEventListener("DOMContentLoaded", () => {
   // ========================================
   // 모달 요소 가져오기
@@ -129,6 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentTaskId = null;
   let deleteTaskId = null;
+  let originalTask = null; // 수정 전 데이터: 수정 창 열때 기존 데이터 기억해두는 용도
+  let originalDeleteTask = null; // 삭제창 열때 기존 데이터 보관
 
   // ========================================
   // 공통 함수
@@ -596,15 +494,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!task) return;
 
     currentTaskId = id;
+    originalTask = JSON.stringify(task);
 
     resetForm(editModal);
 
     editModal.elements.title.value = task.title || "";
     editModal.elements.detail.value = task.detail || "";
-    editModal.elements.category.value =
-      task.category === "accommodation" || task.category === "stay"
-        ? "stay"
-        : task.category;
+    editModal.elements.category.value = task.category;
     editModal.elements.date.value = task.date || "";
 
     const priorityInput = editModal.querySelector(
@@ -632,14 +528,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return {
       title: form.querySelector('[name="title"]').value.trim(),
       detail: form.querySelector('[name="detail"]').value.trim(),
-
-      category: category === "stay" ? "accommodation" : category,
-
+      category,
       priority:
         form.querySelector('input[name="priority"]:checked')?.value || "medium",
-
       date: normalizeDate(form.querySelector('[name="date"]').value),
-
       checklist: checklist ? checklist.getItems() : [],
     };
   }
@@ -656,7 +548,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    window.TriplyTasks.add(data);
+    const result = window.TriplyTasks.add(data);
+
+    // 저장 실패시 입력값 유지 하도록 로직 추가
+    if (!result) return;
 
     hideModal(addModal);
     resetForm(addModal);
@@ -677,10 +572,22 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    window.TriplyTasks.update(currentTaskId, data);
+    // 현재 저장되어있는 데이터 가져오기
+    const currentTask = getTask(currentTaskId);
+
+    // 수정창 열었을때랑 데이터가 달라졌는지 확인
+    if (originalTask !== JSON.stringify(currentTask)) {
+      alert("다른 탭에서 수정하거나 삭제한 할 일입니다. 다시 확인해주세요.");
+      return;
+    }
+
+    const result = window.TriplyTasks.update(currentTaskId, data);
+
+    if (!result) return;
 
     hideModal(editModal);
     currentTaskId = null;
+    originalTask = null;
   });
 
   // // ========================================
@@ -697,6 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!task) return;
 
     deleteTaskId = id;
+    originalDeleteTask = JSON.stringify(task);
 
     if (deleteName) {
       deleteName.textContent = task.title;
@@ -708,7 +616,26 @@ document.addEventListener("DOMContentLoaded", () => {
   deleteConfirmButton?.addEventListener("click", () => {
     if (!deleteTaskId) return;
 
-    window.TriplyTasks.remove(deleteTaskId);
+    const currentTask = getTask(deleteTaskId);
+
+    // 다른 탭에서 이미 삭제한 경우
+    if (!currentTask) {
+      alert("이미 삭제된 할 일입니다.");
+    }
+
+    // 삭제창을 열어둔 사이에 내용이 변경된 경우
+    else if (originalDeleteTask !== JSON.stringify(currentTask)) {
+      alert("다른 탭에서 수정한 할 일입니다. 다시 확인해주세요.");
+    }
+
+    // 변경사항이 없으면 삭제 진행
+    else {
+      const result = window.TriplyTasks.remove(deleteTaskId);
+
+      if (!result) return;
+    }
+
+    originalDeleteTask = null;
 
     deleteTaskId = null;
 
@@ -745,6 +672,16 @@ document.addEventListener("DOMContentLoaded", () => {
       deleteTaskId = null;
       hideModal(deleteModal);
     });
+
+  // 삭제 모달 배경 클릭시 닫기
+  const deleteDim = deleteModal.closest(".modal_dim");
+
+  deleteDim.addEventListener("click", (event) => {
+    if (event.target === deleteDim) {
+      deleteTaskId = null;
+      hideModal(deleteModal);
+    }
+  });
 
   // 수정 모달 안의 삭제 버튼
   editModal

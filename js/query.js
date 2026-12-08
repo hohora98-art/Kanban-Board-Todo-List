@@ -19,12 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // 마지막으로 선택한 국가를 브라우저에 저장
-  const SAVED_COUNTRY_KEY = "carrier_country";
-
-  const savedCountry = localStorage.getItem(SAVED_COUNTRY_KEY);
+  const savedCountry = loadTravelCountry();
 
   // 저장된 국가가 있으면 불러오고, 없으면 대한민국으로 설정
-  let currentCountry = COUNTRY_DATA[savedCountry] ? savedCountry : "KR";
+  let currentCountry = COUNTRY_DATA[savedCountry] ? savedCountry : DEFAULT_COUNTRY;
   // 1외화당 원화 환율
   let currentRate = 1;
 
@@ -529,7 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     currentCountry = countryCode;
     // 선택한 국가 브라우저에 저장
-    localStorage.setItem(SAVED_COUNTRY_KEY, countryCode);
+    localStorage.setItem(TRAVEL_COUNTRY_KEY, countryCode);
 
     // 국가명 먼저 변경
     updateCountryName();
