@@ -729,114 +729,6 @@ main {
   display: none;
 }
 
-/* 태블릿 */
-@media (min-width: 769px) {
-  .priority-filter::before {
-    display: none;
-  }
-  .add-todo-btn {
-    max-width: 100%;
-  }
-}
-
-/* 모바일 */
-@media (max-width: 768px) {
-  .container {
-    flex-direction: column;
-  }
-  h1 {
-    display: flex;
-    font-size: 20px;
-    font-weight: 600;
-    color: #2592c5;
-  }
-  .useful_info {
-    background-color: #82c5ee;
-    border-radius: 20px;
-    padding: 20px 20px 4px 20px;
-  }
-  .sidebar {
-    order: 2;
-    width: 100%;
-    padding: 0 15px 20px 15px;
-    --side_bg: none;
-  }
-  .side_bar {
-    border-radius: 20px;
-  }
-  .side_card {
-    margin-bottom: 16px;
-  }
-  .side_cloud {
-    display: none;
-  }
-  .side_logo {
-    display: none;
-  }
-  main {
-    order: 1;
-    padding: 24px 16px;
-  }
-  .trip-header {
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 18px;
-  }
-  .only-mobile-show-logo {
-    display: inline-block;
-    align-items: center;
-    order: 1;
-  }
-  .only-mobile-show-logo svg {
-    width: 140px;
-    height: auto;
-  }
-
-  .only-mobile-show-logo .mobile-logo-light {
-    display: block;
-  }
-
-  .only-mobile-show-logo .mobile-logo-dark {
-    display: none;
-  }
-  #themeBtn {
-    order: 2;
-    margin-left: auto;
-  }
-  .progress {
-    display: flex;
-    align-items: center;
-    padding: 25px 15px;
-  }
-
-  .trip-info {
-    order: 3;
-    width: 100%;
-    align-items: flex-start;
-    gap: 15px;
-  }
-
-  /* 모바일 여행 날짜 표시 */
-  .select-travel-date {
-    max-width: 100%;
-  }
-
-  .select-travel-date .date-btn span {
-    overflow-wrap: anywhere;
-  }
-
-  .search-plus-filter {
-    padding: 20px 16px;
-  }
-
-  .add-todo-btn {
-    max-width: 100%;
-  }
-  .priority-filter::before {
-    display: none;
-  }
-}
-
 /* taskbar */
 /* 전체 */
 .todo_container {
@@ -1502,6 +1394,39 @@ body::-webkit-scrollbar {
 
 /* 모바일 */
 @media (max-width: 768px) {
+  /* 드롭다운 모바일 (여행국가, 여행 날짜 설정) */
+
+  .country-select-dropdown,
+  .travel-day-dropdown {
+    width: 90%;
+    top: 120px;
+    border-radius: 20px;
+  }
+  .country-select-dropdown__title,
+  .travel-day-dropdown__title {
+    font-size: 18px;
+  }
+  .country-select-dropdown__heading {
+    gap: 3px;
+  }
+  .country-select-dropdown__code {
+    width: 18px;
+    font-size: 8px;
+  }
+  .search-message {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .travel-day-dropdown::before {
+    display: none;
+  }
+  .travel-day-dropdown__header {
+    padding: 30px 25px 20px;
+  }
+  .modal_add__title {
+    font-size: 20px;
+  }
+
   /* 모바일 탭 표시 */
   .mobile_todo_tabs {
     display: flex;
@@ -1545,6 +1470,106 @@ body::-webkit-scrollbar {
   }
 }
 
+/* ========================================= */
+/* 태블릿 및 모바일 */
+/* ========================================= */
+
+/* 태블릿 */
+@media (min-width: 769px) {
+  .priority-filter::before {
+    display: none;
+  }
+  .add-todo-btn {
+    max-width: 100%;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  h1 {
+    display: flex;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2592c5;
+  }
+  .useful_info {
+    background-color: #82c5ee;
+    border-radius: 20px;
+    padding: 20px 20px 4px 20px;
+  }
+  .sidebar {
+    order: 2;
+    width: 100%;
+    padding: 0 15px 20px 15px;
+    --side_bg: none;
+  }
+  .side_bar {
+    border-radius: 20px;
+  }
+  .side_card {
+    margin-bottom: 16px;
+  }
+  .side_cloud {
+    display: none;
+  }
+  .side_logo {
+    display: none;
+  }
+  main {
+    order: 1;
+    padding: 24px 16px;
+  }
+  .trip-header {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 18px;
+  }
+  .only-mobile-show-logo {
+    display: inline-block;
+    align-items: center;
+    order: 1;
+  }
+  .only-mobile-show-logo svg {
+    width: 140px;
+    height: auto;
+  }
+
+  .only-mobile-show-logo .mobile-logo-light {
+    display: block;
+  }
+  .only-mobile-show-logo .mobile-logo-dark {
+    display: none;
+  }
+  #themeBtn {
+    order: 2;
+    margin-left: auto;
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    padding: 25px 15px;
+  }
+
+  .trip-info {
+    order: 3;
+    width: 100%;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .search-plus-filter {
+    padding: 20px 16px;
+  }
+
+  .add-todo-btn {
+    max-width: 100%;
+  }
+  .priority-filter::before {
+    display: none;
+  }
+}
 @media (max-width: 768px) {
   .pending_column[hidden],
   .progress_column[hidden],
