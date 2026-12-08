@@ -310,8 +310,8 @@ window.TriplyRender = (() => {
     });
 
     // 개수와 진행률은 필터링 전 전체 데이터 기준
-    updateCounts(allTasks);
-    updateProgress(allTasks);
+    updateCounts(filteredTasks);
+    updateProgress(filteredTasks);
   }
 
   return {
