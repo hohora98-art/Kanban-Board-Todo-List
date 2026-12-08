@@ -1,111 +1,3 @@
-/* =========================================
-   삭제 모달 제어 영역
-========================================= */
-
-const modalDim = document.querySelector(".modal_dim");
-const modalCancelBtn = modalDim?.querySelector(".commonbutton_cancel");
-const modalDeleteBtn = modalDim?.querySelector(".commonbutton_danger");
-
-let targetTaskCard = null;
-
-// 상단 및 각 구역의 카운트 숫자를 현재 화면에 남은 카드 기준으로 재계산하는 함수
-function refreshDomCounts() {
-  // 실제 화면에 보이는 카드만 카운트
-  const getVisibleCount = (selector) => {
-    return [...document.querySelectorAll(selector)].filter((card) => {
-      return card.getClientRects().length > 0;
-    }).length;
-  };
-
-  const pending = getVisibleCount(".pending_list .task_card");
-  const progress = getVisibleCount(".progress_list .task_card");
-  const done = getVisibleCount(
-    ".done_list .task_card, .completed_list .task_card",
-  );
-  const total = pending + progress + done;
-
-  // 각 구역 헤더 숫자 업데이트
-  const pendingEl = document.querySelector(".pending_count");
-  const progressEl = document.querySelector(".progress_count");
-  const completedEl = document.querySelector(".completed_count");
-
-  if (pendingEl) pendingEl.textContent = pending;
-  if (progressEl) progressEl.textContent = progress;
-  if (completedEl) completedEl.textContent = done;
-
-  // 상단 요약 배지([data-count]) 숫자 업데이트
-  document
-    .querySelectorAll('[data-count="total"]')
-    .forEach((el) => (el.textContent = total));
-  document
-    .querySelectorAll('[data-count="todo"]')
-    .forEach((el) => (el.textContent = pending));
-  document
-    .querySelectorAll('[data-count="doing"]')
-    .forEach((el) => (el.textContent = progress));
-  document
-    .querySelectorAll('[data-count="done"]')
-    .forEach((el) => (el.textContent = done));
-}
-
-// .delete_button 클릭 시 -> 대상 카드를 기억해 두고 모달 열기
-document.addEventListener("click", (e) => {
-  const deleteBtn = e.target.closest(".delete_button");
-  if (deleteBtn) {
-    e.stopPropagation();
-    targetTaskCard = deleteBtn.closest(".task_card");
-    modalDim?.classList.remove("is_hidden");
-  }
-});
-
-// 모달 내 [삭제] 버튼(.commonbutton_danger) 클릭 시 -> 카드 삭제 + 빈 문구 출력 + 카운트 갱신
-modalDeleteBtn?.addEventListener("click", (e) => {
-  e.stopPropagation();
-
-  if (targetTaskCard) {
-    const parentList = targetTaskCard.parentElement;
-
-    // 카드 삭제
-    targetTaskCard.remove();
-    targetTaskCard = null;
-
-    // 남은 카드가 0개면 빈 안내 문구 삽입
-    if (parentList && parentList.querySelectorAll(".task_card").length === 0) {
-      let emptyText = "할 일이 없습니다.";
-      if (parentList.classList.contains("progress_list")) {
-        emptyText = "진행 중인 할 일이 없습니다.";
-      } else if (
-        parentList.classList.contains("done_list") ||
-        parentList.classList.contains("completed_list")
-      ) {
-        emptyText = "완료된 할 일이 없습니다.";
-      }
-
-      parentList.innerHTML = `<p class="empty_message">${emptyText}</p>`;
-    }
-
-    // 상단 및 구역별 카운트 숫자 즉시 업데이트
-    refreshDomCounts();
-  }
-
-  modalDim?.classList.add("is_hidden");
-});
-
-// [취소] 버튼 클릭 시 -> 초기화 후 모달 닫기
-modalCancelBtn?.addEventListener("click", (e) => {
-  e.stopPropagation();
-  targetTaskCard = null;
-  modalDim?.classList.add("is_hidden");
-});
-
-// 어두운 배경 바깥 클릭 시 -> 초기화 후 모달 닫기
-modalDim?.addEventListener("click", (e) => {
-  if (e.target === modalDim) {
-    targetTaskCard = null;
-    modalDim?.classList.add("is_hidden");
-  }
-});
-
 document.addEventListener("DOMContentLoaded", () => {
   // ========================================
   // 모달 요소 가져오기
@@ -450,9 +342,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function setupChecklist(form) {
     const input = form.querySelector(".modal_add__checklist-new");
+
     const addCheckbox = form.querySelector(
       ".modal_add__checklist-new-checkbox",
     );
+
     const checklist = form.querySelector(".modal_add__checklist");
     const inputRow = form.querySelector(".modal_add__checklist-add");
 
@@ -469,20 +363,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // 완료 체크박스
       const checkbox = document.createElement("input");
+
       checkbox.type = "checkbox";
-      checkbox.checked = Boolean(item.checked);
+
+      checkbox.checked =
+        Boolean(item.checked) && Boolean(String(item.text || "").trim());
+
       checkbox.className = "modal_add__check-item-checkbox";
+
+      checkbox.setAttribute("aria-label", "체크리스트 항목 완료 여부");
 
       // 텍스트 입력창
       const textInput = document.createElement("input");
+
       textInput.type = "text";
       textInput.className = "modal_add__check-item-input";
       textInput.placeholder = "체크리스트 항목을 입력하세요.";
       textInput.maxLength = 80;
       textInput.value = item.text || "";
 
+      // 체크리스트 내용이 없으면 체크박스 비활성화
+      checkbox.disabled = !textInput.value.trim();
+
+      // 내용 입력 및 삭제에 따라 체크 가능 여부 변경
+      textInput.addEventListener("input", () => {
+        checkbox.disabled = !textInput.value.trim();
+
+        if (checkbox.disabled) {
+          checkbox.checked = false;
+        }
+      });
+
       // 삭제 버튼
       const removeButton = document.createElement("button");
+
       removeButton.type = "button";
       removeButton.className = "modal_add__remove";
       removeButton.textContent = "삭제";
@@ -578,14 +492,27 @@ document.addEventListener("DOMContentLoaded", () => {
   // 추가 / 수정 모달 열기
   // ========================================
 
+  // 현재 입력값을 기준으로 글자 수 표시
+  function updateFieldCounts(form) {
+    const fields = form.querySelectorAll(
+      'input[name="title"], textarea[name="detail"]',
+    );
+
+    fields.forEach((field) => {
+      const count = field
+        .closest(".modal_add__group")
+        ?.querySelector(".modal_add__count");
+
+      if (!count) return;
+
+      count.textContent = `${field.value.length}/${field.maxLength}자`;
+    });
+  }
+
   function resetForm(form) {
     form.reset();
 
-    const counts = form.querySelectorAll(".modal_add__count");
-
-    counts.forEach((count) => {
-      count.textContent = "0/" + (count.textContent.split("/")[1] || "50자");
-    });
+    updateFieldCounts(form);
   }
 
   function openAddModal() {
@@ -610,6 +537,9 @@ document.addEventListener("DOMContentLoaded", () => {
     editModal.elements.detail.value = task.detail || "";
     editModal.elements.category.value = task.category;
     editModal.elements.date.value = task.date || "";
+
+    // 기존에 저장된 내용의 글자 수 표시
+    updateFieldCounts(editModal);
 
     const priorityInput = editModal.querySelector(
       `input[name="priority"][value="${task.priority}"]`,
@@ -637,9 +567,12 @@ document.addEventListener("DOMContentLoaded", () => {
       title: form.querySelector('[name="title"]').value.trim(),
       detail: form.querySelector('[name="detail"]').value.trim(),
       category,
+
       priority:
         form.querySelector('input[name="priority"]:checked')?.value || "medium",
+
       date: normalizeDate(form.querySelector('[name="date"]').value),
+
       checklist: checklist ? checklist.getItems() : [],
     };
   }
@@ -662,7 +595,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!result) return;
 
     hideModal(addModal);
+
     resetForm(addModal);
+
     addChecklist?.render([]);
   });
 
@@ -694,13 +629,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!result) return;
 
     hideModal(editModal);
+
     currentTaskId = null;
     originalTask = null;
   });
 
-  // // ========================================
-  // // 삭제 확인 모달
-  // // ========================================
+  // ========================================
+  // 삭제 확인 모달
+  // ========================================
 
   const deleteName = deleteModal.querySelector(".modal_delet__name");
 
@@ -778,6 +714,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelector(".commonbutton_cancel")
     .addEventListener("click", () => {
       deleteTaskId = null;
+
       hideModal(deleteModal);
     });
 
@@ -787,6 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
   deleteDim.addEventListener("click", (event) => {
     if (event.target === deleteDim) {
       deleteTaskId = null;
+
       hideModal(deleteModal);
     }
   });
@@ -825,14 +763,18 @@ document.addEventListener("DOMContentLoaded", () => {
     // 수정 버튼
     if (target.closest(".edit_button")) {
       event.stopPropagation();
+
       openEditModal(id);
+
       return;
     }
 
     // 삭제 버튼
     if (target.closest(".delete_button")) {
       event.stopPropagation();
+
       openDeleteModal(id);
+
       return;
     }
 
@@ -876,20 +818,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================
 
   [addModal, editModal].forEach((form) => {
+    // HTML에서 누락된 제목 최대 글자 수 복구
+    form.elements.title.maxLength = 50;
+
     const fields = form.querySelectorAll(
       'input[name="title"], textarea[name="detail"]',
     );
 
     fields.forEach((field) => {
       field.addEventListener("input", () => {
-        const count = field
-          .closest(".modal_add__group")
-          ?.querySelector(".modal_add__count");
-
-        if (!count) return;
-
-        count.textContent = `${field.value.length}/${field.maxLength}자`;
+        updateFieldCounts(form);
       });
     });
+
+    updateFieldCounts(form);
   });
 });
