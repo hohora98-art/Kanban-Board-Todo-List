@@ -224,7 +224,7 @@ window.TriplyRender = (() => {
     `;
   }
 
-  // 카드 개수 갱신
+  // 검색 및 필터 결과의 카드 개수 갱신
   function updateCounts(tasks) {
     const total = tasks.length;
 
@@ -242,21 +242,29 @@ window.TriplyRender = (() => {
     if (progressCount) progressCount.textContent = progress;
     if (completedCount) completedCount.textContent = done;
 
-    document.querySelectorAll('[data-count="total"]').forEach((element) => {
-      element.textContent = total;
-    });
+    document
+      .querySelectorAll('.progress-todo-status [data-count="total"]')
+      .forEach((element) => {
+        element.textContent = total;
+      });
 
-    document.querySelectorAll('[data-count="todo"]').forEach((element) => {
-      element.textContent = pending;
-    });
+    document
+      .querySelectorAll('.progress-todo-status [data-count="todo"]')
+      .forEach((element) => {
+        element.textContent = pending;
+      });
 
-    document.querySelectorAll('[data-count="doing"]').forEach((element) => {
-      element.textContent = progress;
-    });
+    document
+      .querySelectorAll('.progress-todo-status [data-count="doing"]')
+      .forEach((element) => {
+        element.textContent = progress;
+      });
 
-    document.querySelectorAll('[data-count="done"]').forEach((element) => {
-      element.textContent = done;
-    });
+    document
+      .querySelectorAll('.progress-todo-status [data-count="done"]')
+      .forEach((element) => {
+        element.textContent = done;
+      });
   }
 
   // 전체 진행률 갱신
@@ -277,6 +285,14 @@ window.TriplyRender = (() => {
     if (progressPercent) {
       progressPercent.textContent = `${progress}%`;
     }
+
+    // 진행률 옆 요약 문구는 전체 데이터 기준
+    const total = document.querySelector('.progress-info [data-count="total"]');
+
+    const done = document.querySelector('.progress-info [data-count="done"]');
+
+    if (total) total.textContent = totalTasks;
+    if (done) done.textContent = completedTasks;
   }
 
   // 목록 화면 출력
@@ -294,7 +310,7 @@ window.TriplyRender = (() => {
 
       if (statusTasks.length === 0) {
         const messages = {
-          pending: "할 일이 없습니다.",
+          pending: "작성된 할 일이 없습니다.",
           progress: "진행 중인 할 일이 없습니다.",
           done: "완료된 할 일이 없습니다.",
         };
@@ -309,9 +325,11 @@ window.TriplyRender = (() => {
       }
     });
 
-    // 개수와 진행률은 필터링 전 전체 데이터 기준
+    // 카드 개수는 검색 및 필터 결과 기준
     updateCounts(filteredTasks);
-    updateProgress(filteredTasks);
+
+    // 진행률은 전체 데이터 기준
+    updateProgress(allTasks);
   }
 
   return {

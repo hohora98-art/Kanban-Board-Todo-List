@@ -51,29 +51,23 @@ window.TriplyQuery = (() => {
       searchInput.focus();
     }
 
-    // 검색 실행
+    // 검색 실행 및 실시간 검색
     function searchDestination() {
       if (!searchInput || !searchBtn) return;
 
-      const keyword = searchInput.value.trim();
-
-      // 검색어가 비어 있으면 초기 화면으로 복원
-      if (keyword === "") {
-        resetSearch();
-        return;
-      }
-
-      searchKeyword = keyword.toLowerCase();
+      searchKeyword = searchInput.value.trim().toLowerCase();
 
       onChange();
-      searchBtn.classList.add("active");
+
+      searchBtn.classList.toggle("active", searchKeyword !== "");
     }
+
+    // 실시간 검색
+    searchInput?.addEventListener("input", searchDestination);
 
     // 검색 버튼
     searchBtn?.addEventListener("click", () => {
-      if (searchInput.value.trim() === "") {
-        resetSearch();
-      } else if (searchBtn.classList.contains("active")) {
+      if (searchBtn.classList.contains("active")) {
         resetSearch();
       } else {
         searchDestination();
@@ -83,6 +77,8 @@ window.TriplyQuery = (() => {
     // Enter 키
     searchInput?.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
+        event.preventDefault();
+
         searchDestination();
       }
     });
@@ -125,6 +121,7 @@ window.TriplyQuery = (() => {
 
     prioritySelect?.addEventListener("change", () => {
       selectedPriority = prioritySelect.value;
+
       onChange();
     });
   }
