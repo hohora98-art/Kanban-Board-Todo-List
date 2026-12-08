@@ -1,0 +1,453 @@
+/* =========================================
+   상태별 선택 삭제 버튼
+========================================= */
+
+.todo_header.bulk-delete-header {
+  height: auto;
+  min-height: 30px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bulk-delete-header h2 {
+  white-space: nowrap;
+}
+
+.bulk-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  margin-left: auto;
+  padding: 5px 8px;
+
+  border: 1px solid var(--color-button-border, #c9dded);
+  border-radius: 8px;
+
+  background-color: var(--color-modal-bg, #ffffff);
+  color: var(--color-text-muted, #526d86);
+
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+/* 할 일 버튼 */
+.pending_column .bulk-delete-button {
+  border-color: #98daf7;
+}
+
+/* 진행 중 버튼 */
+.progress_column .bulk-delete-button {
+  border-color: #f7e7a9;
+}
+
+/* 완료 버튼 */
+.completed_column .bulk-delete-button {
+  border-color: #b7e1cc;
+}
+
+/* 활성화된 버튼 호버 */
+
+.bulk-delete-button:hover:not(:disabled) {
+  background-color: var(--color-field-bg, #eff8ff);
+}
+
+/* 카드 또는 선택 항목이 없는 경우 */
+
+.bulk-delete-button:disabled,
+.bulk-delete-dim button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   선택 삭제 모달 공통
+========================================= */
+
+.bulk-delete-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px;
+
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* 모달 숨김 */
+
+.bulk-delete-dim[hidden],
+.bulk-delete-modal[hidden] {
+  display: none;
+}
+
+/* 모달 기본 디자인 */
+
+.bulk-delete-modal {
+  display: flex;
+  flex-direction: column;
+
+  width: min(560px, 100%);
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  border: 1px solid var(--color-modal-border, #82c5ee);
+  border-radius: 18px;
+
+  background-color: var(--color-modal-bg, #ffffff);
+  color: var(--color-field-text, #183452);
+
+  box-shadow: 0 8px 30px rgba(15, 35, 55, 0.24);
+}
+
+/* =========================================
+   선택 삭제 모달 헤더
+========================================= */
+
+.bulk-delete-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 24px;
+
+  border-bottom: 1px dashed var(--color-modal-border, #82c5ee);
+}
+
+.bulk-delete-modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-modal-title, #078bcc);
+
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 쓰레기통 아이콘 */
+
+.bulk-delete-modal-header h2 svg {
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+}
+
+/* 모달 설명 */
+
+.bulk-delete-modal-header p {
+  margin-top: 8px;
+
+  color: var(--color-text-muted, #526d86);
+
+  font-size: 14px;
+}
+
+/* 닫기 및 초기화 버튼 */
+
+.bulk-delete-close,
+.bulk-delete-reset {
+  border: none;
+
+  background: transparent;
+  color: var(--color-text-muted, #526d86);
+
+  cursor: pointer;
+}
+
+.bulk-delete-close {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.bulk-delete-reset {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   선택 삭제 모달 본문
+========================================= */
+
+.bulk-delete-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 20px 24px;
+}
+
+/* 전체 선택 및 초기화 */
+
+.bulk-delete-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.bulk-delete-all,
+.bulk-delete-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  cursor: pointer;
+}
+
+/* 체크박스 */
+
+.bulk-delete-dim input[type="checkbox"] {
+  appearance: auto;
+
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+
+  accent-color: var(--color-button-save-bg, #078bcc);
+
+  cursor: pointer;
+}
+
+/* =========================================
+   선택 삭제 목록
+========================================= */
+
+.bulk-delete-list {
+  max-height: 280px;
+
+  overflow-y: auto;
+
+  padding: 0 12px;
+
+  border: 1px solid #98daf7;
+  border-radius: 11px;
+
+  background-color: #e7f5ff;
+}
+
+/* 진행 중 목록 */
+
+.bulk-delete-list[data-status="progress"] {
+  background-color: #fff8de;
+  border-color: #f7e7a9;
+}
+
+/* 완료 목록 */
+
+.bulk-delete-list[data-status="done"] {
+  background-color: #effff7;
+  border-color: #b7e1cc;
+}
+
+/* 할 일 한 줄 */
+
+.bulk-delete-item {
+  padding: 14px 0;
+
+  font-size: 14px;
+}
+
+/* 항목 구분선 */
+
+.bulk-delete-item + .bulk-delete-item {
+  border-top: 1px solid var(--color-button-border, #c9dded);
+}
+
+/* 할 일 제목 */
+
+.bulk-delete-name {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* 완료 예정일 */
+
+.bulk-delete-date {
+  flex-shrink: 0;
+
+  color: var(--color-text-muted, #526d86);
+
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* 선택된 개수 */
+
+.bulk-delete-count {
+  color: var(--color-text-muted, #526d86);
+
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================
+   모달 하단 버튼
+========================================= */
+
+.bulk-delete-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  padding: 20px 24px;
+
+  border-top: 1px solid var(--color-modal-border, #82c5ee);
+}
+
+.bulk-delete-actions button {
+  min-width: 90px;
+
+  padding: 12px 16px;
+
+  border: 1px solid var(--color-button-border, #c9dded);
+  border-radius: 12px;
+
+  background-color: var(--color-button-cancel-bg, #ffffff);
+  color: var(--color-field-text, #183452);
+
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+/* 삭제 버튼 */
+
+.bulk-delete-actions .bulk-delete-danger {
+  border-color: transparent;
+
+  background-color: var(--color-button-danger-bg, #c85a50);
+  color: var(--color-button-danger-text, #ffffff);
+}
+
+/* 버튼 호버 */
+
+.bulk-delete-actions button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+/* =========================================
+   최종 삭제 확인 모달
+========================================= */
+
+.bulk-delete-confirm {
+  align-items: center;
+  gap: 26px;
+
+  width: min(440px, 100%);
+
+  padding: 32px 24px;
+
+  text-align: center;
+}
+
+.bulk-delete-confirm h2 {
+  color: var(--color-text-strong, #17354d);
+
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 최종 확인 모달 버튼 */
+
+.bulk-delete-confirm .bulk-delete-actions {
+  border: none;
+
+  padding: 0;
+}
+
+/* =========================================
+   다크 모드
+   기존 theme.css의 색상 변수 사용
+========================================= */
+
+:root[data-theme="dark"] .bulk-delete-list {
+  background-color: var(--color-field-bg, #0c172a);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .bulk-delete-dim {
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .bulk-delete-modal-header h2 {
+  color: var(--color-primary, #91ccff);
+}
+
+/* 다크 모드 할 일 버튼 및 목록 */
+
+:root[data-theme="dark"] .pending_column .bulk-delete-button,
+:root[data-theme="dark"] .bulk-delete-list[data-status="pending"] {
+  border-color: var(--color-pending-board-border, #326b8d);
+}
+
+/* 다크 모드 진행 중 버튼 및 목록 */
+
+:root[data-theme="dark"] .progress_column .bulk-delete-button,
+:root[data-theme="dark"] .bulk-delete-list[data-status="progress"] {
+  border-color: var(--color-doing-board-border, #806b36);
+}
+
+/* 다크 모드 완료 버튼 및 목록 */
+
+:root[data-theme="dark"] .completed_column .bulk-delete-button,
+:root[data-theme="dark"] .bulk-delete-list[data-status="done"] {
+  border-color: var(--color-done-board-border, #326e60);
+}
+
+/* =========================================
+   모바일 반응형
+========================================= */
+
+@media (max-width: 768px) {
+  .bulk-delete-modal-header,
+  .bulk-delete-body,
+  .bulk-delete-actions {
+    padding: 16px;
+  }
+
+  .bulk-delete-modal-header h2 {
+    font-size: 18px;
+  }
+
+  .bulk-delete-confirm h2 {
+    font-size: 21px;
+  }
+
+  .bulk-delete-item {
+    flex-wrap: wrap;
+  }
+
+  .bulk-delete-date {
+    margin-left: auto;
+  }
+
+  .bulk-delete-confirm {
+    padding: 28px 16px;
+  }
+}
+/* 선택 삭제 버튼 모서리 잘림 방지 */
+.todo_container .todo_column {
+  overflow: visible;
+}
