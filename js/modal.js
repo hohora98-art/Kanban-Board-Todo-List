@@ -603,10 +603,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     editModal.elements.title.value = task.title || "";
     editModal.elements.detail.value = task.detail || "";
-    editModal.elements.category.value =
-      task.category === "accommodation" || task.category === "stay"
-        ? "stay"
-        : task.category;
+    editModal.elements.category.value = task.category;
     editModal.elements.date.value = task.date || "";
 
     const priorityInput = editModal.querySelector(
@@ -634,14 +631,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return {
       title: form.querySelector('[name="title"]').value.trim(),
       detail: form.querySelector('[name="detail"]').value.trim(),
-
-      category: category === "stay" ? "accommodation" : category,
-
+      category,
       priority:
         form.querySelector('input[name="priority"]:checked')?.value || "medium",
-
       date: normalizeDate(form.querySelector('[name="date"]').value),
-
       checklist: checklist ? checklist.getItems() : [],
     };
   }
