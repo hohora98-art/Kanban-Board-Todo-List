@@ -651,7 +651,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    window.TriplyTasks.add(data);
+    const result = window.TriplyTasks.add(data);
+
+    // 저장 실패시 입력값 유지 하도록 로직 추가
+    if (!result) return;
 
     hideModal(addModal);
     resetForm(addModal);
