@@ -158,9 +158,8 @@ document.addEventListener("DOMContentLoaded", () => {
         updated: getTodayString(),
       });
 
-      if (typeof setTaskStatus === "function") {
-        setTaskStatus(task, task.status);
-      }
+      // 새 할일 등록시 체크리스트 기준으로 진행상태 설정
+      updateStatusFromChecklist(task);
 
       tasks.push(task);
 
