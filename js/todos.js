@@ -15,10 +15,18 @@ function setTaskStatus(task, status) {
   }
 }
 
+// 체크리스트 항목 변경
 function setChecklistItem(task, index, checked) {
   task.checklist[index].checked = checked;
+  updateStatusFromChecklist(task);
+}
+
+// 체크한 개수에 따라 진행상태 변경
+function updateStatusFromChecklist(task) {
+  if (task.checklist.length === 0) return;
 
   const count = task.checklist.filter((item) => item.checked).length;
+
   if (count === 0) {
     task.status = "pending";
   } else if (count === task.checklist.length) {
