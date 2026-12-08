@@ -189,8 +189,12 @@ document.addEventListener("DOMContentLoaded", () => {
         updated: getTodayString(),
       });
 
-      if (typeof setTaskStatus === "function") {
-        setTaskStatus(updatedTask, updatedTask.status);
+      // 체크리스트 변경시에만 진행상태 다시 계산
+      if (
+        JSON.stringify(current.checklist) !==
+        JSON.stringify(updatedTask.checklist)
+      ) {
+        updateStatusFromChecklist(updatedTask);
       }
 
       tasks[index] = updatedTask;
