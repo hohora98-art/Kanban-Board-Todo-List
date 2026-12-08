@@ -1064,3 +1064,194 @@ textarea {
     font-size: 14px;
   }
 }
+/* ==========================================
+   여행 날짜 설정 기능 보완
+========================================== */
+
+.travel-day-dropdown__field {
+  min-width: 0;
+}
+
+.travel-day-dropdown__months {
+  position: relative;
+}
+
+.travel-day-dropdown__month {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+/* 선택한 날짜의 원형 배경 */
+.travel-day-dropdown__date--start::after,
+.travel-day-dropdown__date--end::after {
+  top: 50%;
+  left: 50%;
+
+  width: min(42px, 100%);
+  height: auto;
+  margin-left: 0;
+
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* ==========================================
+   여행 날짜 설정 색상
+========================================== */
+
+/* 기존 공통 색상 #078BCC 재사용 */
+:root:not([data-theme="dark"]) .travel-day-dropdown {
+  --color-date-selected-bg: var(--color-button-save-bg);
+  --color-date-apply-bg: var(--color-button-save-bg);
+}
+
+/* 기존 달력 아이콘 모양 유지 및 색상 변경 */
+:root:not([data-theme="dark"]) .travel-day-dropdown__title .right_icon {
+  display: none;
+}
+
+:root:not([data-theme="dark"]) .travel-day-dropdown__title::before {
+  content: "";
+
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+
+  background-color: var(--color-modal-title);
+
+  mask: url("../image/icon/icon-calendar.svg") center / contain no-repeat;
+}
+
+/* ==========================================
+   피그마 좌우 화살표
+========================================== */
+
+.travel-month-arrow {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 24px;
+
+  cursor: pointer;
+}
+
+/* 이전 달 화살표 */
+.travel-month-prev {
+  left: 0;
+}
+
+/* 다음 달 화살표 */
+.travel-month-next {
+  right: 0;
+}
+
+/* 피그마 SVG 크기 */
+.travel-month-prev svg {
+  width: 28px;
+  height: 28px;
+}
+
+.travel-month-next svg {
+  width: auto;
+  height: 18px;
+}
+
+/* 과거 날짜 및 이동 범위 비활성화 */
+.travel-month-arrow:disabled,
+.travel-day-dropdown__date:disabled,
+.travel-day-dropdown .commonbutton_apply:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 하루만 선택한 경우 범위 배경 제거 */
+.travel-day-dropdown__date--single::before {
+  display: none;
+}
+
+/* ==========================================
+   달력 월 이동 애니메이션
+========================================== */
+
+/* 다음 달 */
+.travel-slide-next .travel-day-dropdown__month {
+  animation: travel-next 0.25s ease-out;
+}
+
+/* 이전 달 */
+.travel-slide-prev .travel-day-dropdown__month {
+  animation: travel-prev 0.25s ease-out;
+}
+
+@keyframes travel-next {
+  from {
+    transform: translateX(24px);
+    opacity: 0.2;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes travel-prev {
+  from {
+    transform: translateX(-24px);
+    opacity: 0.2;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   여행 날짜 설정창 반응형
+========================================== */
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .travel-day-dropdown {
+    max-width: min(390px, calc(100vw - 32px));
+  }
+
+  .travel-day-dropdown .travel-day-dropdown__input {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+}
+
+/* PC 및 태블릿 */
+@media (min-width: 769px) {
+  .travel-day-dropdown {
+    max-width: min(760px, calc(100vw - 356px));
+  }
+}
+
+/* 달력 두 개를 나란히 배치하기 어려운 화면 */
+@media (max-width: 1000px) {
+  .travel-day-dropdown__months {
+    flex-direction: column;
+  }
+
+  .travel-day-dropdown__calendar {
+    height: 346px;
+    overflow: auto;
+  }
+}
+
+/* 애니메이션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .travel-slide-next .travel-day-dropdown__month,
+  .travel-slide-prev .travel-day-dropdown__month {
+    animation: none;
+  }
+}

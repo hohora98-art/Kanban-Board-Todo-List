@@ -3,16 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. 기본 설정 및 요소 가져오기
   // ==========================================
 
-  const pendingList = document.querySelector("#pendingList");
-  const progressList = document.querySelector("#progressList");
-  const completedList = document.querySelector("#completedList");
   const addButton = document.querySelector(".add-todo-btn");
-
-  const lists = {
-    pending: pendingList,
-    progress: progressList,
-    done: completedList,
-  };
 
   const columns = {
     pending: document.querySelector(".pending_column"),
@@ -21,105 +12,50 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let tasks = [];
-  let selectedCategory = "all";
-  let selectedPriority = "all";
-  let searchKeyword = "";
   let activeTab = "pending";
 
   // ==========================================
-  // 2. 공통 함수
+  // 2. query.js 및 render.js 연결 확인
   // ==========================================
 
-  // HTML에 안전하게 표시하기 위한 문자열 처리
-  function escapeHTML(value = "") {
-    return String(value).replace(/[&<>"']/g, (char) => {
-      const entities = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;",
-      };
-
-      return entities[char];
-    });
-  }
-
-  // 날짜를 YYYY.MM.DD 형식으로 변환
-  function formatDate(dateString) {
-    if (!dateString) return "";
-
-    const date = new Date(`${dateString}T00:00:00`);
-
-    if (Number.isNaN(date.getTime())) return "";
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}.${month}.${day}`;
-  }
-
-  // 날짜로부터 D-day 계산
-  function getDday(dateString) {
-    if (!dateString) return null;
-
-    const match = dateString.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-
-    if (!match) return null;
-
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-
-    const target = new Date(year, month - 1, day);
-
-    if (
-      target.getFullYear() !== year ||
-      target.getMonth() !== month - 1 ||
-      target.getDate() !== day
-    ) {
-      return null;
-    }
-
-    const today = new Date();
-
-    const todayDate = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate(),
-    );
-
-    const difference = Math.round(
-      (target.getTime() - todayDate.getTime()) / 86400000,
-    );
-
-    // 7일 전부터 D-Day까지만 표시
-    if (difference < 0 || difference > 7) {
-      return null;
-    }
-
-    return {
-      number: difference,
-      text: difference === 0 ? "D-Day" : `D-${difference}`,
-      className: `dday_${difference}`,
-    };
+  if (!window.TriplyQuery || !window.TriplyRender) {
+    console.error("query.js 또는 render.js가 정상적으로 로드되지 않았습니다.");
+    return;
   }
 
   // ==========================================
-  // 3. 저장한 목록과 화면 동기화
+  // 3. 화면 출력 연결
+  // ==========================================
+
+  function renderTasks() {
+    const filteredTasks = window.TriplyQuery.filterTasks(tasks);
+
+    window.TriplyRender.renderTasks(filteredTasks, tasks);
+  }
+
+  // ==========================================
+  // 4. 저장한 목록과 화면 동기화
   // ==========================================
 
   function refreshTasks() {
     try {
       tasks = loadTasks();
-      if (addButton) addButton.disabled = false;
+
+      if (addButton) {
+        addButton.disabled = false;
+      }
     } catch (error) {
       console.error(error);
+
       tasks = [];
-      if (addButton) addButton.disabled = true;
+
+      if (addButton) {
+        addButton.disabled = true;
+      }
+
       alert("목록을 읽을 수 없습니다. 기존 저장 데이터는 그대로 두었습니다.");
     }
+
     renderTasks();
   }
 
@@ -127,25 +63,32 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       saveTasks(tasks);
     } catch (error) {
-      // 저장 실패시 마지막으로 저장한 목록으로 화면 복구
+      // 저장 실패 시 마지막으로 저장한 목록으로 화면 복구
       console.error(error);
+
       refreshTasks();
+
       alert(
         "저장하지 못했습니다. 최신 목록과 브라우저 저장 공간을 확인해 주세요.",
       );
+
       return false;
     }
+
     renderTasks();
+
     return true;
   }
 
   // 다른 탭에서 목록을 저장하거나 저장소를 비운 경우
   window.addEventListener("storage", (event) => {
-    if (event.key === TASKS_KEY || event.key === null) refreshTasks();
+    if (event.key === TASKS_KEY || event.key === null) {
+      refreshTasks();
+    }
   });
 
   // ==========================================
-  // 4. 카드 HTML 생성
+  // 5. modal.js와 데이터 연결
   // ==========================================
 
   // constants.js의 값으로 카드의 선택지 만들기
@@ -440,21 +383,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getTodayString() {
     const today = new Date();
+
     const year = today.getFullYear();
     const month = String(today.getMonth() + 1).padStart(2, "0");
     const day = String(today.getDate()).padStart(2, "0");
+
     return `${year}-${month}-${day}`;
   }
 
   function normalizeTask(task) {
     return {
       ...task,
+
       checklist: Array.isArray(task.checklist)
         ? task.checklist.map((item) => ({
             text: String(item.text || ""),
             checked: Boolean(item.checked),
           }))
         : [],
+
       detail: String(task.detail || ""),
       updated: task.updated || getTodayString(),
     };
@@ -465,37 +412,44 @@ document.addEventListener("DOMContentLoaded", () => {
     // ID로 할 일 가져오기
     getById(id) {
       const task = tasks.find((item) => String(item.id) === String(id));
+
       return task ? normalizeTask(task) : null;
     },
 
     // 새 할 일 추가
     add(data) {
-      if (!data || !String(data.title || "").trim()) return null;
+      if (!data || !String(data.title || "").trim()) {
+        return null;
+      }
 
       const task = normalizeTask({
         id: createId(),
         title: String(data.title).trim(),
         detail: data.detail || "",
+
         category:
           data.category ||
           (typeof DEFAULT_CATEGORY !== "undefined"
             ? DEFAULT_CATEGORY
             : "supplies"),
+
         priority:
           data.priority ||
           (typeof DEFAULT_PRIORITY !== "undefined"
             ? DEFAULT_PRIORITY
             : "medium"),
+
         date: data.date || "",
         checklist: data.checklist || [],
+
         status:
           typeof DEFAULT_STATUS !== "undefined" ? DEFAULT_STATUS : "pending",
+
         updated: getTodayString(),
       });
 
-      if (typeof setTaskStatus === "function") {
-        setTaskStatus(task, task.status);
-      }
+      // 새 할일 등록시 체크리스트 기준으로 진행상태 설정
+      updateStatusFromChecklist(task);
 
       tasks.push(task);
 
@@ -506,21 +460,30 @@ document.addEventListener("DOMContentLoaded", () => {
     update(id, changes) {
       const index = tasks.findIndex((item) => String(item.id) === String(id));
 
-      if (index < 0) return null;
+      if (index < 0) {
+        return null;
+      }
 
       const current = tasks[index];
 
       const updatedTask = normalizeTask({
         ...current,
         ...changes,
+
         id: current.id,
+
         checklist: changes.checklist ?? current.checklist,
         status: changes.status ?? current.status,
+
         updated: getTodayString(),
       });
 
-      if (typeof setTaskStatus === "function") {
-        setTaskStatus(updatedTask, updatedTask.status);
+      // 체크리스트 변경시에만 진행상태 다시 계산
+      if (
+        JSON.stringify(current.checklist) !==
+        JSON.stringify(updatedTask.checklist)
+      ) {
+        updateStatusFromChecklist(updatedTask);
       }
 
       tasks[index] = updatedTask;
@@ -532,23 +495,18 @@ document.addEventListener("DOMContentLoaded", () => {
     remove(id) {
       const nextTasks = tasks.filter((item) => String(item.id) !== String(id));
 
-      if (nextTasks.length === tasks.length) return false;
-
-      const previousTasks = tasks;
-      tasks = nextTasks;
-
-      if (!saveAndRender()) {
-        tasks = previousTasks;
-        renderTasks();
+      if (nextTasks.length === tasks.length) {
         return false;
       }
 
-      return true;
+      tasks = nextTasks;
+
+      return saveAndRender();
     },
   };
 
   // ==========================================
-  // 9. 상태 변경 및 체크리스트 처리
+  // 6. 상태 변경 및 체크리스트 처리
   // ==========================================
 
   const todoContainer = document.querySelector(".todo_container");
@@ -559,24 +517,30 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!card) return;
 
     const id = card.dataset.id;
-    const task = tasks.find((item) => item.id === id);
+
+    const task = tasks.find((item) => String(item.id) === String(id));
 
     if (!task) return;
 
+    // 상태 변경
     if (event.target.matches(".task_status")) {
       setTaskStatus(task, event.target.value);
+
       saveAndRender();
     }
 
+    // 체크리스트 변경
     if (event.target.matches(".checklist_checkbox")) {
       const index = Number(event.target.dataset.index);
+
       setChecklistItem(task, index, event.target.checked);
+
       saveAndRender();
     }
   });
 
   // ==========================================
-  // 10. 검색 기능
+  // 7. 모바일 탭 전환
   // ==========================================
 
   const searchInput = document.querySelector(".search-message");
@@ -711,22 +675,24 @@ document.addEventListener("DOMContentLoaded", () => {
   // 모바일 탭 버튼 가져오기
   const mobileTabButtons = document.querySelectorAll(".mobile_tab");
 
-  // 선택한 탭에 해당하는 컨테이너만 표시
   function changeMobileTab(tab) {
+    if (!columns[tab]) return;
+
     activeTab = tab;
 
-    // 모바일과 PC 구분
     const isMobile = window.innerWidth <= 768;
 
     // 각 컨테이너 표시 여부 설정
     Object.entries(columns).forEach(([status, column]) => {
+      if (!column) return;
+
       if (isMobile) {
-        // 모바일: 선택한 컨테이너만 표시
         column.hidden = status !== tab;
+
         column.classList.toggle("active", status === tab);
       } else {
-        // PC: 모든 컨테이너 표시
         column.hidden = false;
+
         column.classList.add("active");
       }
     });
@@ -742,7 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 버튼 클릭 이벤트
+  // 모바일 탭 버튼 이벤트
   mobileTabButtons.forEach((button) => {
     button.addEventListener("click", () => {
       changeMobileTab(button.dataset.tab);
@@ -755,9 +721,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // 14. 초기 실행
+  // 8. 검색 및 필터 이벤트 연결
+  // ==========================================
+
+  window.TriplyQuery.init(renderTasks);
+
+  // ==========================================
+  // 9. 초기 실행
   // ==========================================
 
   refreshTasks();
+
   changeMobileTab("pending");
 });

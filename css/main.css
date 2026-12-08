@@ -28,12 +28,13 @@ main {
 .side_card {
   margin-bottom: 16px;
 }
+
 .side_bar {
   --side_bg: #82c5ee;
   --side_card_bg: #ffffff;
   --side_text: #263c4a;
   --side_muted: #7b8993;
-  --side_primary: #216f90;
+  --side_primary: var(--color-primary);
   --side_logo_color: #123c66;
 
   width: 260px;
@@ -186,7 +187,7 @@ main {
   width: 100%;
   table-layout: fixed;
   border-collapse: separate;
-  border-spacing: 2px;
+  border-spacing: 1px 2px;
 }
 
 .side_calendar th {
@@ -198,7 +199,7 @@ main {
 }
 
 .side_calendar td {
-  height: 25px;
+  height: 26px;
   font-size: 10px;
   font-weight: 600;
   text-align: center;
@@ -209,8 +210,21 @@ main {
 
 .side_calendar .side_travel_day {
   background-color: var(--side_primary);
-  color: #ffffff;
+  color: var(--color-on-button);
   border-radius: 6px;
+}
+
+/* JS에서 생성한 날짜 span의 크기와 중앙 정렬 */
+
+.side_calendar span.side_travel_day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+
+  width: 26px;
+  height: 26px;
+  line-height: 1;
 }
 
 /* 여행지 둘러보기 */
@@ -275,9 +289,13 @@ main {
   justify-content: center;
   position: relative;
   gap: 5px;
-  width: 142px;
+
+  width: max-content;
+  min-width: 142px;
   height: 28px;
-  padding: 6px;
+  padding: 6px 10px;
+  align-self: flex-start;
+
   background: #ffed8e;
   color: #3a482e;
   border-radius: 15px;
@@ -285,6 +303,8 @@ main {
 .trip-location .location-text {
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .location-text .dot::before {
   content: "\00B7";
@@ -297,7 +317,7 @@ main {
   gap: 5px;
 }
 .select-travel-date .date-btn span {
-  color: #2389c1;
+  color: var(--color-button-save-bg);
   font-size: 15px;
   font-weight: 600;
 }
@@ -315,6 +335,24 @@ main {
   color: inherit;
   cursor: pointer;
 }
+
+/* 여행지 버튼 너비와 아이콘 크기 유지 */
+
+.trip-location .location-btn {
+  width: auto;
+}
+
+.location-btn svg,
+.date-btn svg {
+  flex-shrink: 0;
+}
+
+/* 기존 달력 아이콘 색상 */
+
+.date-btn svg path {
+  stroke: var(--color-button-save-bg);
+}
+
 .trip-location,
 .date-btn,
 .add-todo-btn {
@@ -466,13 +504,6 @@ main {
   white-space: nowrap;
   cursor: pointer;
   transition: transform 0.15s ease;
-}
-
-/* 데스크탑 화면(1025px 이상)에서만 hover 적용 */
-@media (min-width: 1025px) {
-  .status-btn:hover {
-    transform: translateY(-1px);
-  }
 }
 
 /* 뱃지별 배경 및 글자색 */
@@ -677,106 +708,15 @@ main {
   align-items: center;
   z-index: 9999;
 }
+
+/* 삭제 확인창을 다른 모달보다 위에 표시 */
+.modal_dim:has(> .modal_delet) {
+  z-index: 10000;
+}
+
 /* 모달 숨김 처리용 클래스 */
 .modal_dim.is_hidden {
   display: none;
-}
-
-/* 태블릿 */
-@media (min-width: 769px) {
-  .priority-filter::before {
-    display: none;
-  }
-  .add-todo-btn {
-    max-width: 100%;
-  }
-}
-
-/* 모바일 */
-@media (max-width: 768px) {
-  .container {
-    flex-direction: column;
-  }
-  h1 {
-    display: flex;
-    font-size: 20px;
-    font-weight: 600;
-    color: #2592c5;
-  }
-  .useful_info {
-    background-color: #82c5ee;
-    border-radius: 20px;
-    padding: 20px 20px 4px 20px;
-  }
-  .sidebar {
-    order: 2;
-    width: 100%;
-    padding: 0 15px 20px 15px;
-    --side_bg: none;
-  }
-  .side_bar {
-    border-radius: 20px;
-  }
-  .side_card {
-    margin-bottom: 16px;
-  }
-  .side_cloud {
-    display: none;
-  }
-  .side_logo {
-    display: none;
-  }
-  main {
-    order: 1;
-    padding: 24px 16px;
-  }
-  .trip-header {
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 18px;
-  }
-  .only-mobile-show-logo {
-    display: inline-block;
-    align-items: center;
-    order: 1;
-  }
-  .only-mobile-show-logo svg {
-    width: 140px;
-    height: auto;
-  }
-
-  .only-mobile-show-logo .mobile-logo-light {
-    display: block;
-  }
-  .only-mobile-show-logo .mobile-logo-dark {
-    display: none;
-  }
-  #themeBtn {
-    order: 2;
-    margin-left: auto;
-  }
-  .progress {
-    display: flex;
-    align-items: center;
-    padding: 25px 15px;
-  }
-
-  .trip-info {
-    order: 3;
-    width: 100%;
-    align-items: flex-start;
-    gap: 15px;
-  }
-  .search-plus-filter {
-    padding: 20px 16px;
-  }
-
-  .add-todo-btn {
-    max-width: 100%;
-  }
-  .priority-filter::before {
-    display: none;
-  }
 }
 
 /* taskbar */
@@ -1245,14 +1185,44 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-/* taskbar 모바일 반응형(768px 미만) */
+[hidden] {
+  display: none !important;
+}
+
+/* PC에서는 모바일 탭 숨기기 */
+.mobile_todo_tabs {
+  display: none;
+}
+
+/* ======================================================= */
+/* 미디어쿼리 데스크탑/태블릿 및 모바일 */
+/* ======================================================= */
+/* 데스크탑 화면(1025px 이상)에서만 hover 적용 */
+@media (min-width: 1025px) {
+  .status-btn:hover {
+    transform: translateY(-1px);
+  }
+}
+/* 태블릿 */
+@media (min-width: 769px) {
+  .priority-filter::before {
+    display: none;
+  }
+  .add-todo-btn {
+    max-width: 100%;
+  }
+}
+
+/* 모바일 */
 @media (max-width: 768px) {
   /* 전체 */
   body {
     width: 100%;
     overflow-x: hidden;
   }
-
+  .container {
+    flex-direction: column;
+  }
   /* 모바일 목록 버튼 */
   .mobile_todo_tabs {
     display: grid;
@@ -1431,19 +1401,138 @@ body::-webkit-scrollbar {
   .todo_list .empty_message {
     font-size: 14px;
   }
-}
 
-[hidden] {
-  display: none !important;
-}
+  h1 {
+    display: flex;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2592c5;
+  }
+  .useful_info {
+    background-color: #82c5ee;
+    border-radius: 20px;
+    padding: 20px 20px 4px 20px;
+  }
+  .sidebar {
+    order: 2;
+    width: 100%;
+    padding: 0 15px 20px 15px;
+    --side_bg: none;
+  }
+  .side_bar {
+    border-radius: 20px;
+  }
+  .side_card {
+    margin-bottom: 16px;
+  }
+  .side_cloud {
+    display: none;
+  }
+  .side_logo {
+    display: none;
+  }
+  main {
+    order: 1;
+    padding: 24px 16px;
+  }
+  .trip-header {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 18px;
+  }
+  .only-mobile-show-logo {
+    display: inline-block;
+    align-items: center;
+    order: 1;
+  }
+  .only-mobile-show-logo svg {
+    width: 140px;
+    height: auto;
+  }
 
-/* PC에서는 모바일 탭 숨기기 */
-.mobile_todo_tabs {
-  display: none;
-}
+  .only-mobile-show-logo .mobile-logo-light {
+    display: block;
+  }
+  .only-mobile-show-logo .mobile-logo-dark {
+    display: none;
+  }
+  #themeBtn {
+    order: 2;
+    margin-left: auto;
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    padding: 25px 15px;
+  }
 
-/* 모바일 */
-@media (max-width: 768px) {
+  .trip-info {
+    order: 3;
+    width: 100%;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .search-plus-filter {
+    padding: 20px 16px;
+  }
+
+  .add-todo-btn {
+    max-width: 100%;
+  }
+  .priority-filter::before {
+    display: none;
+  }
+  .pending_column[hidden],
+  .progress_column[hidden],
+  .completed_column[hidden] {
+    display: none !important;
+  }
+  /* 드롭다운 모바일 (여행국가, 여행 날짜 설정) */
+  .country-select-dropdown {
+    width: 90%;
+    top: 120px;
+  }
+  .country-select-dropdown__title {
+    font-size: 15px;
+  }
+  .right_icon {
+    width: 20px;
+    height: 20px;
+  }
+  .travel-day-dropdown {
+    border-radius: 20px;
+  }
+  :root:not([data-theme="dark"]) .travel-day-dropdown__title::before {
+    width: 20px;
+    height: 20px;
+  }
+  .travel-day-dropdown__title {
+    width: 90%;
+    top: 170px;
+    border-radius: 20px;
+    font-size: 15px;
+  }
+  .country-select-dropdown__heading {
+    gap: 3px;
+  }
+  .country-select-dropdown__code {
+    width: 18px;
+    font-size: 8px;
+  }
+  .search-message {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .travel-day-dropdown::before {
+    display: none;
+  }
+  .travel-day-dropdown__header {
+    padding: 30px 25px 20px;
+  }
+  .modal_add__title {
+    font-size: 18px;
+  }
+
   /* 모바일 탭 표시 */
   .mobile_todo_tabs {
     display: flex;
@@ -1484,13 +1573,5 @@ body::-webkit-scrollbar {
   .mobile_tab[data-tab="done"].active {
     background-color: #10b981;
     color: white;
-  }
-}
-
-@media (max-width: 768px) {
-  .pending_column[hidden],
-  .progress_column[hidden],
-  .completed_column[hidden] {
-    display: none !important;
   }
 }

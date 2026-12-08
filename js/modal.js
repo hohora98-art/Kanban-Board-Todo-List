@@ -133,6 +133,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentTaskId = null;
   let deleteTaskId = null;
+  let originalTask = null; // 수정 전 데이터: 수정 창 열때 기존 데이터 기억해두는 용도
+  let originalDeleteTask = null; // 삭제창 열때 기존 데이터 보관
 
   // ========================================
   // 공통 함수
@@ -600,15 +602,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!task) return;
 
     currentTaskId = id;
+    originalTask = JSON.stringify(task);
 
     resetForm(editModal);
 
     editModal.elements.title.value = task.title || "";
     editModal.elements.detail.value = task.detail || "";
-    editModal.elements.category.value =
-      task.category === "accommodation" || task.category === "stay"
-        ? "stay"
-        : task.category;
+    editModal.elements.category.value = task.category;
     editModal.elements.date.value = task.date || "";
 
     const priorityInput = editModal.querySelector(
@@ -636,14 +636,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return {
       title: form.querySelector('[name="title"]').value.trim(),
       detail: form.querySelector('[name="detail"]').value.trim(),
-
-      category: category === "stay" ? "accommodation" : category,
-
+      category,
       priority:
         form.querySelector('input[name="priority"]:checked')?.value || "medium",
-
       date: normalizeDate(form.querySelector('[name="date"]').value),
-
       checklist: checklist ? checklist.getItems() : [],
     };
   }
@@ -660,7 +656,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    window.TriplyTasks.add(data);
+    const result = window.TriplyTasks.add(data);
+
+    // 저장 실패시 입력값 유지 하도록 로직 추가
+    if (!result) return;
 
     hideModal(addModal);
     resetForm(addModal);
@@ -681,10 +680,22 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    window.TriplyTasks.update(currentTaskId, data);
+    // 현재 저장되어있는 데이터 가져오기
+    const currentTask = getTask(currentTaskId);
+
+    // 수정창 열었을때랑 데이터가 달라졌는지 확인
+    if (originalTask !== JSON.stringify(currentTask)) {
+      alert("다른 탭에서 수정하거나 삭제한 할 일입니다. 다시 확인해주세요.");
+      return;
+    }
+
+    const result = window.TriplyTasks.update(currentTaskId, data);
+
+    if (!result) return;
 
     hideModal(editModal);
     currentTaskId = null;
+    originalTask = null;
   });
 
   // // ========================================
@@ -701,6 +712,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!task) return;
 
     deleteTaskId = id;
+    originalDeleteTask = JSON.stringify(task);
 
     if (deleteName) {
       deleteName.textContent = task.title;
@@ -712,7 +724,26 @@ document.addEventListener("DOMContentLoaded", () => {
   deleteConfirmButton?.addEventListener("click", () => {
     if (!deleteTaskId) return;
 
-    window.TriplyTasks.remove(deleteTaskId);
+    const currentTask = getTask(deleteTaskId);
+
+    // 다른 탭에서 이미 삭제한 경우
+    if (!currentTask) {
+      alert("이미 삭제된 할 일입니다.");
+    }
+
+    // 삭제창을 열어둔 사이에 내용이 변경된 경우
+    else if (originalDeleteTask !== JSON.stringify(currentTask)) {
+      alert("다른 탭에서 수정한 할 일입니다. 다시 확인해주세요.");
+    }
+
+    // 변경사항이 없으면 삭제 진행
+    else {
+      const result = window.TriplyTasks.remove(deleteTaskId);
+
+      if (!result) return;
+    }
+
+    originalDeleteTask = null;
 
     deleteTaskId = null;
 
@@ -749,6 +780,16 @@ document.addEventListener("DOMContentLoaded", () => {
       deleteTaskId = null;
       hideModal(deleteModal);
     });
+
+  // 삭제 모달 배경 클릭시 닫기
+  const deleteDim = deleteModal.closest(".modal_dim");
+
+  deleteDim.addEventListener("click", (event) => {
+    if (event.target === deleteDim) {
+      deleteTaskId = null;
+      hideModal(deleteModal);
+    }
+  });
 
   // 수정 모달 안의 삭제 버튼
   editModal

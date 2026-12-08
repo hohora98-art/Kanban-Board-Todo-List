@@ -73,29 +73,9 @@ function getWeather(countryCode) {
     .catch((error) => {
       if (request !== weatherRequest) return;
 
-      console.log(error);
+      console.error("날씨 조회 실패:", error);
       weatherTemp.textContent = "날씨 조회 실패";
       weatherIcon.textContent = "";
       weatherRange.textContent = "-";
     });
 }
-
-// 국가 선택창 가져오기
-const weatherCountryForm = document.querySelector(".country-select-dropdown");
-
-// 국가 선택 후 저장 버튼을 누르면 날씨 변경
-weatherCountryForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const selectedCountry = weatherCountryForm.querySelector(
-    'input[name="country"]:checked',
-  );
-
-  if (selectedCountry) {
-    getWeather(selectedCountry.value);
-    weatherCountryForm.classList.remove("show");
-  }
-});
-
-// 처음 화면은 대한민국 날씨 표시
-getWeather("KR");
