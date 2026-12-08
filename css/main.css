@@ -28,12 +28,13 @@ main {
 .side_card {
   margin-bottom: 16px;
 }
+
 .side_bar {
   --side_bg: #82c5ee;
   --side_card_bg: #ffffff;
   --side_text: #263c4a;
   --side_muted: #7b8993;
-  --side_primary: #216f90;
+  --side_primary: var(--color-primary);
   --side_logo_color: #123c66;
 
   width: 260px;
@@ -189,7 +190,7 @@ main {
   width: 100%;
   table-layout: fixed;
   border-collapse: separate;
-  border-spacing: 2px;
+  border-spacing: 1px 2px;
 }
 
 .side_calendar th {
@@ -201,7 +202,7 @@ main {
 }
 
 .side_calendar td {
-  height: 25px;
+  height: 26px;
   font-size: 10px;
   font-weight: 600;
   text-align: center;
@@ -212,8 +213,21 @@ main {
 
 .side_calendar .side_travel_day {
   background-color: var(--side_primary);
-  color: #ffffff;
+  color: var(--color-on-button);
   border-radius: 6px;
+}
+
+/* JS에서 생성한 날짜 span의 크기와 중앙 정렬 */
+
+.side_calendar span.side_travel_day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+
+  width: 26px;
+  height: 26px;
+  line-height: 1;
 }
 
 /* 여행지 둘러보기 */
@@ -278,9 +292,13 @@ main {
   justify-content: center;
   position: relative;
   gap: 5px;
-  width: 142px;
+
+  width: max-content;
+  min-width: 142px;
   height: 28px;
-  padding: 6px;
+  padding: 6px 10px;
+  align-self: flex-start;
+
   background: #ffed8e;
   color: #3a482e;
   border-radius: 15px;
@@ -288,6 +306,8 @@ main {
 .trip-location .location-text {
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .location-text .dot::before {
   content: "\00B7";
@@ -300,7 +320,7 @@ main {
   gap: 5px;
 }
 .select-travel-date .date-btn span {
-  color: #2389c1;
+  color: var(--color-button-save-bg);
   font-size: 15px;
   font-weight: 600;
 }
@@ -318,6 +338,24 @@ main {
   color: inherit;
   cursor: pointer;
 }
+
+/* 여행지 버튼 너비와 아이콘 크기 유지 */
+
+.trip-location .location-btn {
+  width: auto;
+}
+
+.location-btn svg,
+.date-btn svg {
+  flex-shrink: 0;
+}
+
+/* 기존 달력 아이콘 색상 */
+
+.date-btn svg path {
+  stroke: var(--color-button-save-bg);
+}
+
 .trip-location,
 .date-btn,
 .add-todo-btn {
@@ -751,6 +789,7 @@ main {
   .only-mobile-show-logo .mobile-logo-light {
     display: block;
   }
+
   .only-mobile-show-logo .mobile-logo-dark {
     display: none;
   }
@@ -770,6 +809,16 @@ main {
     align-items: flex-start;
     gap: 15px;
   }
+
+  /* 모바일 여행 날짜 표시 */
+  .select-travel-date {
+    max-width: 100%;
+  }
+
+  .select-travel-date .date-btn span {
+    overflow-wrap: anywhere;
+  }
+
   .search-plus-filter {
     padding: 20px 16px;
   }

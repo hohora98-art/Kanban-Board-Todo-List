@@ -46,3 +46,17 @@ function saveTasks(tasks) {
   localStorage.setItem(TASKS_KEY, saved);
   lastSavedTasks = saved;
 }
+
+// 환율 코드에서 저장한 국가를 공통으로 불러오기
+function loadTravelCountry() {
+  try {
+    const country = localStorage.getItem(TRAVEL_COUNTRY_KEY);
+
+    return Object.keys(WEATHER_COUNTRIES).includes(country)
+      ? country
+      : DEFAULT_COUNTRY;
+  } catch (error) {
+    console.warn("여행 국가를 읽지 못했습니다.", error);
+    return DEFAULT_COUNTRY;
+  }
+}
