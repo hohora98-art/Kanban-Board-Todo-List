@@ -570,7 +570,7 @@
   overflow-y: auto;
   flex-direction: column;
   gap: 22px;
-  border: 1px solid var(--color-modal-border, #d8e1ea);
+  /* border: 1px solid var(--color-modal-border, #d8e1ea); */
   border-radius: 18px;
   background: var(--color-modal-bg, #fff);
   color: var(--color-field-text, #263c4a);
