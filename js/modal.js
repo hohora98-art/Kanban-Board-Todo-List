@@ -129,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentTaskId = null;
   let deleteTaskId = null;
+  let originalTask = null; // 수정 전 데이터: 수정 창 열때 기존 데이터 기억해두는 용도
 
   // ========================================
   // 공통 함수
@@ -596,6 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!task) return;
 
     currentTaskId = id;
+    originalTask = JSON.stringify(task);
 
     resetForm(editModal);
 
@@ -677,10 +679,22 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    window.TriplyTasks.update(currentTaskId, data);
+    // 현재 저장되어있는 데이터 가져오기
+    const currentTask = getTask(currentTaskId);
+
+    // 수정창 열었을때랑 데이터가 달라졌는지 확인
+    if (originalTask !== JSON.stringify(currentTask)) {
+      alert("다른 탭에서 수정하거나 삭제한 할 일입니다. 다시 확인해주세요.");
+      return;
+    }
+
+    const result = window.TriplyTasks.update(currentTaskId, data);
+
+    if (!result) return;
 
     hideModal(editModal);
     currentTaskId = null;
+    originalTask = null;
   });
 
   // // ========================================
