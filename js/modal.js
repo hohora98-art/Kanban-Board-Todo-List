@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentTaskId = null;
   let deleteTaskId = null;
   let originalTask = null; // 수정 전 데이터: 수정 창 열때 기존 데이터 기억해두는 용도
+  let originalDeleteTask = null; // 삭제창 열때 기존 데이터 보관
 
   // ========================================
   // 공통 함수
@@ -603,6 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!task) return;
 
     deleteTaskId = id;
+    originalDeleteTask = JSON.stringify(task);
 
     if (deleteName) {
       deleteName.textContent = task.title;
@@ -614,10 +616,26 @@ document.addEventListener("DOMContentLoaded", () => {
   deleteConfirmButton?.addEventListener("click", () => {
     if (!deleteTaskId) return;
 
-    const result = window.TriplyTasks.remove(deleteTaskId);
+    const currentTask = getTask(deleteTaskId);
 
-    // 삭제 실패시 모달 유지
-    if (!result) return;
+    // 다른 탭에서 이미 삭제한 경우
+    if (!currentTask) {
+      alert("이미 삭제된 할 일입니다.");
+    }
+
+    // 삭제창을 열어둔 사이에 내용이 변경된 경우
+    else if (originalDeleteTask !== JSON.stringify(currentTask)) {
+      alert("다른 탭에서 수정한 할 일입니다. 다시 확인해주세요.");
+    }
+
+    // 변경사항이 없으면 삭제 진행
+    else {
+      const result = window.TriplyTasks.remove(deleteTaskId);
+
+      if (!result) return;
+    }
+
+    originalDeleteTask = null;
 
     deleteTaskId = null;
 
