@@ -113,13 +113,13 @@ main {
 }
 
 .side_card h2 {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
 }
 
 .side_card p {
-  font-size: 11px;
+  font-size: 1em;
   color: var(--side_muted);
 }
 
@@ -131,7 +131,8 @@ main {
 }
 
 .side_exchange p {
-  margin-top: 6px;
+  margin-top: 8px;
+  text-align: center;
 }
 
 .side_exchange button {
@@ -148,10 +149,6 @@ main {
 
 .side_weather {
   min-height: 108px;
-}
-
-.side_weather h2 {
-  font-size: 14px;
 }
 
 .side_weather_info {

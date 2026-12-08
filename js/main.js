@@ -283,6 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (list) list.innerHTML = "";
     });
 
+    // 검색어 및 카테고리, 우선순위 필터링
     const filteredTasks = tasks.filter((task) => {
       const matchesCategory =
         selectedCategory === "all" || task.category === selectedCategory;
@@ -290,20 +291,26 @@ document.addEventListener("DOMContentLoaded", () => {
       const matchesPriority =
         selectedPriority === "all" || task.priority === selectedPriority;
 
+      const keyword = searchKeyword.trim().toLowerCase();
+
       const matchesSearch =
-        task.title.toLowerCase().includes(searchKeyword) ||
+        !keyword ||
+        String(task.title || "")
+          .toLowerCase()
+          .includes(keyword) ||
         String(task.detail || "")
           .toLowerCase()
-          .includes(searchKeyword) ||
+          .includes(keyword) ||
         (Array.isArray(task.checklist) ? task.checklist : []).some((item) =>
           String(item.text || "")
             .toLowerCase()
-            .includes(searchKeyword),
+            .includes(keyword),
         );
 
       return matchesCategory && matchesPriority && matchesSearch;
     });
 
+    // 상태별 카드 출력
     Object.entries(lists).forEach(([status, list]) => {
       if (!list) return;
 
@@ -319,16 +326,19 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         list.innerHTML = `
-          <p class="empty_message">
-            ${messages[status]}
-          </p>
-        `;
+        <p class="empty_message">
+          ${messages[status]}
+        </p>
+      `;
       } else {
         list.innerHTML = statusTasks.map(createCardHTML).join("");
       }
     });
 
-    updateCounts();
+    // 개수 업데이트
+    updateCounts(filteredTasks);
+
+    // 진행률 업데이트
     updateProgress();
   }
 
@@ -336,24 +346,33 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. 카드 개수 계산
   // ==========================================
 
-  function updateCounts() {
-    const total = tasks.length;
-    const pending = tasks.filter((task) => task.status === "pending").length;
-    const progress = tasks.filter((task) => task.status === "progress").length;
-    const done = tasks.filter((task) => task.status === "done").length;
+  function updateCounts(filteredTasks) {
+    // 전체 할 일 개수 (검색 및 필터 적용 전)
+    const totalTasks = tasks;
 
-    const pendingCount = document.querySelector(".pending_count");
-    const progressCount = document.querySelector(".progress_count");
-    const completedCount = document.querySelector(".completed_count");
+    // 현재 화면에 표시되는 할 일 개수
+    const countTasks = filteredTasks;
 
-    if (pendingCount) pendingCount.textContent = pending;
-    if (progressCount) progressCount.textContent = progress;
-    if (completedCount) completedCount.textContent = done;
+    // 전체 개수
+    const total = totalTasks.length;
 
+    // 현재 필터링된 개수
+    const pending = countTasks.filter(
+      (task) => task.status === "pending",
+    ).length;
+
+    const progress = countTasks.filter(
+      (task) => task.status === "progress",
+    ).length;
+
+    const done = countTasks.filter((task) => task.status === "done").length;
+
+    // 전체 할 일 개수
     document.querySelectorAll('[data-count="total"]').forEach((element) => {
       element.textContent = total;
     });
 
+    // 상태별 개수
     document.querySelectorAll('[data-count="todo"]').forEach((element) => {
       element.textContent = pending;
     });
@@ -365,6 +384,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('[data-count="done"]').forEach((element) => {
       element.textContent = done;
     });
+
+    // 칸반보드 상태별 개수
+    document.querySelector(".pending_count").textContent = countTasks.filter(
+      (task) => task.status === "pending",
+    ).length;
+
+    document.querySelector(".progress_count").textContent = progress;
+
+    document.querySelector(".completed_count").textContent = done;
   }
 
   // ==========================================
@@ -553,6 +581,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const searchInput = document.querySelector(".search-message");
   const searchBtn = document.querySelector("#searchBtn");
+
+  // 실시간 검색 이벤트
+  searchInput?.addEventListener("input", () => {
+    searchKeyword = searchInput.value.trim().toLowerCase();
+
+    // 검색 결과 및 개수 실시간 갱신
+    renderTasks();
+
+    // 검색어 유무에 따라 아이콘 변경
+    searchBtn?.classList.toggle("active", searchKeyword !== "");
+  });
 
   // 검색 실행 함수
   function searchDestination() {
