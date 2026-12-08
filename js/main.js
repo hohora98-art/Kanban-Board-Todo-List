@@ -209,19 +209,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      const previousTasks = tasks;
-
       tasks = nextTasks;
 
-      if (!saveAndRender()) {
-        tasks = previousTasks;
-
-        renderTasks();
-
-        return false;
-      }
-
-      return true;
+      return saveAndRender();
     },
   };
 
