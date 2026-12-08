@@ -31,6 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const filteredTasks = window.TriplyQuery.filterTasks(tasks);
 
     window.TriplyRender.renderTasks(filteredTasks, tasks);
+
+    // 선택 삭제 버튼 상태 갱신
+    window.TriplyBulkDelete?.refresh(filteredTasks);
   }
 
   // ==========================================
@@ -201,6 +204,32 @@ document.addEventListener("DOMContentLoaded", () => {
       tasks[index] = updatedTask;
 
       return saveAndRender() ? updatedTask : null;
+    },
+
+    // 선택한 할 일 일괄 삭제
+    removeSelected(selectedTasks) {
+      if (!Array.isArray(selectedTasks) || selectedTasks.length === 0) {
+        return false;
+      }
+
+      // 모달을 연 뒤 다른 탭에서 수정하거나 삭제한 데이터인지 확인
+      const changed = selectedTasks.some((selectedTask) => {
+        const current = this.getById(selectedTask.id);
+
+        return JSON.stringify(current) !== JSON.stringify(selectedTask);
+      });
+
+      if (changed) {
+        alert("다른 탭에서 변경된 할 일이 있습니다. 목록을 다시 확인해주세요.");
+        return false;
+      }
+
+      const ids = selectedTasks.map((task) => String(task.id));
+
+      tasks = tasks.filter((task) => !ids.includes(String(task.id)));
+
+      // 한 번만 저장하고 화면을 갱신
+      return saveAndRender();
     },
 
     // 할 일 삭제
