@@ -1,107 +1,3 @@
-/* =========================================
-   삭제 모달 제어 영역
-========================================= */
-
-const modalDim = document.querySelector(".modal_dim");
-const modalCancelBtn = modalDim?.querySelector(".commonbutton_cancel");
-const modalDeleteBtn = modalDim?.querySelector(".commonbutton_danger");
-
-let targetTaskCard = null;
-
-// 상단 및 각 구역의 카운트 숫자를 현재 화면에 남은 카드 기준으로 재계산하는 함수
-function refreshDomCounts() {
-  const pending = document.querySelectorAll(".pending_list .task_card").length;
-  const progress = document.querySelectorAll(
-    ".progress_list .task_card",
-  ).length;
-  // 완료 목록 클래스명이 done_list 또는 completed_list 둘 중 무엇이든 대응
-  const done = document.querySelectorAll(
-    ".done_list .task_card, .completed_list .task_card",
-  ).length;
-  const total = pending + progress + done;
-
-  // 각 구역 헤더 숫자 업데이트
-  const pendingEl = document.querySelector(".pending_count");
-  const progressEl = document.querySelector(".progress_count");
-  const completedEl = document.querySelector(".completed_count");
-
-  if (pendingEl) pendingEl.textContent = pending;
-  if (progressEl) progressEl.textContent = progress;
-  if (completedEl) completedEl.textContent = done;
-
-  // 상단 요약 배지([data-count]) 숫자 업데이트
-  document
-    .querySelectorAll('[data-count="total"]')
-    .forEach((el) => (el.textContent = total));
-  document
-    .querySelectorAll('[data-count="todo"]')
-    .forEach((el) => (el.textContent = pending));
-  document
-    .querySelectorAll('[data-count="doing"]')
-    .forEach((el) => (el.textContent = progress));
-  document
-    .querySelectorAll('[data-count="done"]')
-    .forEach((el) => (el.textContent = done));
-}
-
-// .delete_button 클릭 시 -> 대상 카드를 기억해 두고 모달 열기
-document.addEventListener("click", (e) => {
-  const deleteBtn = e.target.closest(".delete_button");
-  if (deleteBtn) {
-    e.stopPropagation();
-    targetTaskCard = deleteBtn.closest(".task_card");
-    modalDim?.classList.remove("is_hidden");
-  }
-});
-
-// 모달 내 [삭제] 버튼(.commonbutton_danger) 클릭 시 -> 카드 삭제 + 빈 문구 출력 + 카운트 갱신
-modalDeleteBtn?.addEventListener("click", (e) => {
-  e.stopPropagation();
-
-  if (targetTaskCard) {
-    const parentList = targetTaskCard.parentElement;
-
-    // 카드 삭제
-    targetTaskCard.remove();
-    targetTaskCard = null;
-
-    // 남은 카드가 0개면 빈 안내 문구 삽입
-    if (parentList && parentList.querySelectorAll(".task_card").length === 0) {
-      let emptyText = "할 일이 없습니다.";
-      if (parentList.classList.contains("progress_list")) {
-        emptyText = "진행 중인 할 일이 없습니다.";
-      } else if (
-        parentList.classList.contains("done_list") ||
-        parentList.classList.contains("completed_list")
-      ) {
-        emptyText = "완료된 할 일이 없습니다.";
-      }
-
-      parentList.innerHTML = `<p class="empty_message">${emptyText}</p>`;
-    }
-
-    // 상단 및 구역별 카운트 숫자 즉시 업데이트
-    refreshDomCounts();
-  }
-
-  modalDim?.classList.add("is_hidden");
-});
-
-// [취소] 버튼 클릭 시 -> 초기화 후 모달 닫기
-modalCancelBtn?.addEventListener("click", (e) => {
-  e.stopPropagation();
-  targetTaskCard = null;
-  modalDim?.classList.add("is_hidden");
-});
-
-// 어두운 배경 바깥 클릭 시 -> 초기화 후 모달 닫기
-modalDim?.addEventListener("click", (e) => {
-  if (e.target === modalDim) {
-    targetTaskCard = null;
-    modalDim?.classList.add("is_hidden");
-  }
-});
-
 document.addEventListener("DOMContentLoaded", () => {
   // ========================================
   // 모달 요소 가져오기
@@ -755,6 +651,16 @@ document.addEventListener("DOMContentLoaded", () => {
       deleteTaskId = null;
       hideModal(deleteModal);
     });
+
+  // 삭제 모달 배경 클릭시 닫기
+  const deleteDim = deleteModal.closest(".modal_dim");
+
+  deleteDim.addEventListener("click", (event) => {
+    if (event.target === deleteDim) {
+      deleteTaskId = null;
+      hideModal(deleteModal);
+    }
+  });
 
   // 수정 모달 안의 삭제 버튼
   editModal
