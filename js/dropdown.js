@@ -79,14 +79,51 @@ function restoreCountrySelection(countryCode) {
   });
 }
 
-// 환율 코드에서 저장한 국가로 여행지와 날씨 동기화
+/* =========================================
+   여행지 지도 위치 및 Google Maps 연결
+========================================= */
+
+const destinationMap = document.querySelector(".side_map");
+
+function updateDestinationMap(country) {
+  if (!destinationMap || !country) return;
+
+  const { lat, lon, name, city } = country;
+
+  // 위도와 경도를 세계지도 백분율 좌표로 변환
+  const mapX = ((lon + 180) / 360) * 100;
+  const mapY = ((90 - lat) / 180) * 100;
+
+  // 밝은 모드와 어두운 모드 지도에 각각 마커 적용
+  const markers = destinationMap.querySelectorAll(".destination-map-marker");
+
+  markers.forEach((marker) => {
+    marker.style.left = `${mapX}%`;
+    marker.style.top = `${mapY}%`;
+  });
+
+  // 선택한 국가의 좌표로 Google Maps 연결
+  destinationMap.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+
+  // 접근성 및 마우스 오버 설명
+  destinationMap.setAttribute(
+    "aria-label",
+    `${name} ${city} 위치 보기. Google 지도 새 창 열기`,
+  );
+
+  destinationMap.title = `${name} ${city} 지도 보기`;
+}
+
 function syncTravelCountry() {
   const countryCode = loadTravelCountry();
   const country = WEATHER_COUNTRIES[countryCode];
+
+  if (!country) return;
+
   const locationText = locationBtn.querySelector(".location-text");
   const chip = countryDropdown.querySelector(".country-select-dropdown__chip");
 
-  // 기존 위치 아이콘과 구분점 유지
+  // 상단 여행 국가명 변경
   locationText.innerHTML = `${country.name}<span class="dot" aria-hidden="true"></span>${country.city} ${countryCode}`;
 
   locationBtn.setAttribute(
@@ -94,10 +131,17 @@ function syncTravelCountry() {
     `여행 국가 변경 (현재: ${country.name} ${country.city} ${countryCode})`,
   );
 
+  // 국가 선택 드롭다운 표시 변경
   chip.lastChild.textContent = ` ${country.name} · ${country.city} ${countryCode}`;
 
+  // 기존 국가 선택 표시 유지
   restoreCountrySelection(countryCode);
+
+  // 기존 날씨 API 연동 유지
   getWeather(countryCode);
+
+  // 지도 위치 및 Google Maps 링크 변경
+  updateDestinationMap(country);
 }
 
 // query.js의 기존 캡처 단계 저장 이벤트가 먼저 실행됨

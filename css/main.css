@@ -237,28 +237,129 @@ main {
   margin-top: 4px;
 }
 
-/* 지도 영역 */
+/* =========================================
+   여행지 지도
+========================================= */
 
+/* 지도 카드 안쪽 영역 */
 .side_map {
-  height: 95px;
-  margin-top: 14px;
-
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 87px;
+
+  margin-top: 14px;
+  box-sizing: border-box;
+  overflow: hidden;
 
   color: #9ebbc9;
   cursor: pointer;
 }
 
-.side_map svg {
+/* 라이트모드 / 다크모드 지도 영역 */
+.side_map .right_icon,
+.side_map .dark_icon {
+  position: relative;
+  width: 100%;
+  max-width: 188px;
+  min-width: 0;
+  flex: 0 1 188px;
+}
+/* =========================================
+   라이트모드 / 다크모드 지도 표시 제어
+========================================= */
+
+/* 기본 라이트모드 */
+:root:not([data-theme="dark"]) .side_map .right_icon {
   display: block;
 }
 
-.side_map img {
+:root:not([data-theme="dark"]) .side_map .dark_icon {
+  display: none;
+}
+
+/* 다크모드 */
+:root[data-theme="dark"] .side_map .right_icon {
+  display: none;
+}
+
+:root[data-theme="dark"] .side_map .dark_icon {
+  display: block;
+}
+
+/* 지도 SVG */
+.side_map svg {
+  display: block;
+
   width: 100%;
+  max-width: 100%;
   height: auto;
+}
+
+/* 지도 이미지 */
+.side_map img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 선택한 국가 위치 마커 */
+.destination-map-marker {
+  position: absolute;
+
+  width: 12px;
+  height: 12px;
+
+  background-color: #ff6969;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow: 0 0 0 4px rgba(255, 105, 105, 0.25);
+
+  z-index: 10;
+  pointer-events: none;
+
+  transition:
+    left 0.3s ease,
+    top 0.3s ease;
+}
+
+/* 마커 주변 애니메이션 */
+.destination-map-marker::after {
+  content: "";
+
+  position: absolute;
+  inset: -5px;
+
+  border: 1px solid #ff6969;
+  border-radius: 50%;
+
+  animation: mapMarkerPulse 1.5s infinite;
+}
+
+@keyframes mapMarkerPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* 지도 클릭 효과 */
+.side_map:hover {
+  opacity: 0.85;
 }
 
 /* 헤더 */
@@ -1430,22 +1531,7 @@ body::-webkit-scrollbar {
   .add-todo-btn {
     max-width: 100%;
   }
-  /* 맵 사이즈 조절 */
-  .side_map {
-    /* height: 200px; */
-    height: clamp(190px, 24vw, 230px);
-  }
-  .side_map .right_icon {
-    width: auto;
-    height: auto;
-    display: inline-flex;
-  }
-  .side_map .right_icon svg {
-    /* width: 300px; */
-    width: clamp(280px, 38vw, 340px);
-    height: auto;
-    height: auto;
-  }
+
   /* 메인 */
   main {
     order: 1;
@@ -1818,21 +1904,30 @@ body::-webkit-scrollbar {
     display: none;
   }
   /* 맵 사이즈 조절 */
+  /* 모바일 지도 크기 */
+
   .side_map {
-    height: clamp(210px, 27vw, 270px);
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 14px;
   }
 
-  .side_map .right_icon {
-    width: auto;
+  .side_map .right_icon,
+  .side_map .dark_icon {
+    width: 100%;
     max-width: 100%;
     height: auto;
-    display: inline-flex;
+    justify-content: center;
+    align-items: center;
   }
 
-  .side_map .right_icon svg {
+  .side_map .right_icon svg,
+  .side_map .dark_icon svg {
     width: clamp(170px, 52vw, 280px);
     max-width: 100%;
     height: auto;
+    display: block;
   }
   main {
     order: 1;
@@ -1977,5 +2072,12 @@ body::-webkit-scrollbar {
   .side_calendar td {
     font-size: 18px;
     font-weight: 500;
+  }
+}
+
+/* 현지 유용한 정보 위쪽 여백 */
+@media (max-width: 1023px) {
+  .sidebar > h1 {
+    margin-top: 24px;
   }
 }
