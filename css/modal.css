@@ -144,10 +144,6 @@
   background-repeat: no-repeat;
 }
 
-:root[data-theme="dark"] .modal_add__date-input {
-  background-image: url("../image/icon/icon-chevron-dark.svg");
-}
-
 .travel-day-dropdown {
   flex-direction: column;
   gap: 20px;
