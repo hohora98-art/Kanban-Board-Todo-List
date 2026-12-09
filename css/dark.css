@@ -285,7 +285,15 @@
   color: var(--color-text);
 }
 
+:root[data-theme="dark"] .country-select-dropdown__search {
+  display: none;
+}
+
 @media (min-width: 769px) {
+  .mobile_todo_tabs {
+    display: none;
+  }
+
   :root[data-theme="dark"] .side_bar {
     --side_bg: var(--color-sidebar-bg);
     --side_primary: var(--color-primary);
