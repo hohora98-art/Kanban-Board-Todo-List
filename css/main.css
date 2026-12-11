@@ -795,9 +795,11 @@ main {
   font-weight: 600;
   cursor: pointer;
 }
-.add-new-todo-icon::before {
-  content: "+";
-  display: block;
+.add-new-todo-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 /* 삭제 모달창 */
 .modal_dim {
@@ -837,7 +839,7 @@ main {
   gap: 20px;
   border-radius: 18px;
   overflow: hidden;
-  min-width: 0;
+  /* min-width: 0; */
 }
 
 /* 헤더 */
@@ -867,11 +869,12 @@ main {
 
 /* 헤더 숫자 */
 .count {
+  padding: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 27px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   font-size: 15px;
   font-weight: 600;
