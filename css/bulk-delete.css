@@ -6,7 +6,7 @@
   height: auto;
   min-height: 30px;
   gap: 8px;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
 }
 
 .bulk-delete-header h2 {
